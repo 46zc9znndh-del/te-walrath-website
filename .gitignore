@@ -2,8 +2,11 @@ node_modules/
 .DS_Store
 *.log
 .vercel
-
-.vercel
-
-.vercel
-.env*
+.env
+.env.local
+.env.*.local
+web/node_modules/
+web/.next/
+web/.env.local
+_qa/
+package-lock.json

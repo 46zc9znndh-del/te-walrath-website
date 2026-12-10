@@ -15,7 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles-v9.css?v=10" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,8 +33,6 @@
             <a href="about.html">About Us</a>
             <div class="nav-menu">
               <a href="about.html">Our Story</a>
-              <a href="meet-the-team.html">Meet the Team</a>
-              <a href="join.html">Join the Team</a>
             </div>
           </div>
           <div class="nav-drop">
@@ -63,12 +62,12 @@
             </div>
           </div>
           <div class="nav-drop order">
-            <a class="order-link" href="supply.html#order">Order Home Delivery</a>
-            <div class="nav-menu">
-              <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor catalog</a>
-              <a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma catalog</a>
-              <a href="olympia/index.html">Olympia catalog</a>
-              <a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia live order</a>
+            <button type="button" class="order-link" aria-haspopup="true" aria-expanded="false">Buy</button>
+            <div class="nav-menu" role="menu">
+              <a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor catalog</a>
+              <a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma catalog</a>
+              <a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia Line</a>
+              <a role="menuitem" href="olympia/index.html">Olympia product guide</a>
             </div>
           </div>
         </div>
@@ -94,19 +93,21 @@
         <div class="hero-guide" id="hero-guide">
           <div class="hero-copy guide-copy" id="guide-copy">
             <div class="hero-kicker" id="guide-kicker">Start here</div>
-            <h2 id="guide-question" tabindex="-1">Who is this for?</h2>
-            <p class="hero-lede" id="guide-help">Answer a few questions. We’ll send you to order delivery, visit a yard, or the right Walrath division.</p>
+            <h2 id="guide-question" tabindex="-1">What’s going on?</h2>
+            <p class="hero-lede" id="guide-help">Pick the closest one. You can always step back.</p>
           </div>
           <div class="guide-sheet">
             <div class="hero-panel">
               <div id="guide-options" class="guide-options" role="group" aria-labelledby="guide-question">
-                <button type="button" class="guide-option" data-index="0"><span class="guide-label">Homeowner or renter</span><span class="guide-go" aria-hidden="true">→</span></button>
-                <button type="button" class="guide-option" data-index="1"><span class="guide-label">Landscape contractor or builder</span><span class="guide-go" aria-hidden="true">→</span></button>
-                <button type="button" class="guide-option" data-index="2"><span class="guide-label">I’m not sure</span><span class="guide-go" aria-hidden="true">→</span></button>
+                <button type="button" class="guide-option" data-index="0" style="--i:0"><span class="guide-index">01</span><span class="guide-label">I’m working on my yard</span><span class="guide-go" aria-hidden="true">→</span></button>
+                <button type="button" class="guide-option" data-index="1" style="--i:1"><span class="guide-index">02</span><span class="guide-label">I’m looking for plants</span><span class="guide-go" aria-hidden="true">→</span></button>
+                <button type="button" class="guide-option" data-index="2" style="--i:2"><span class="guide-index">03</span><span class="guide-label">I need a machine for a few days</span><span class="guide-go" aria-hidden="true">→</span></button>
+                <button type="button" class="guide-option" data-index="3" style="--i:3"><span class="guide-index">04</span><span class="guide-label">Something needs to be hauled</span><span class="guide-go" aria-hidden="true">→</span></button>
+                <button type="button" class="guide-option" data-index="4" style="--i:4"><span class="guide-index">05</span><span class="guide-label">Not sure yet</span><span class="guide-go" aria-hidden="true">→</span></button>
               </div>
               <div class="guide-bar">
-                <button type="button" class="guide-text" id="guide-back">Back</button>
-                <ol id="guide-path" class="guide-chips" aria-live="polite"></ol>
+                <button type="button" class="guide-text" id="guide-back">← Back</button>
+                <ol id="guide-path" class="guide-trail" aria-live="polite"></ol>
                 <button type="button" class="guide-text" id="guide-reset" hidden>Start over</button>
               </div>
             </div>
@@ -235,7 +236,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
-  <script src="guide.js?v=6"></script>
+  <script src="app.js?v=10"></script>
+  <script src="guide.js?v=7"></script>
 </body>
 </html>

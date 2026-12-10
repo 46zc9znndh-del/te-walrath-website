@@ -1,49 +1,64 @@
 (() => {
 const YARDS = {
   tacoma: {
+    short: "Tacoma",
     name: "Walrath Landscape Supply — Tacoma",
-    area: "Tacoma and greater Tacoma",
     addr: "4810 Portland Ave E, Tacoma, WA 98404",
     phone: "(253) 472-1252",
     tel: "tel:2534721252",
     catalog: "https://tacoma.tewalrath.com/catalog",
     login: "https://tacoma.tewalrath.com",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
-    note: "Serving since 2000. Hours are on Google. Bagged mulch, compost, and soil in 40–50 lb bags; select aggregates in 50–60 lb bags.",
+    host: "tacoma.tewalrath.com",
   },
   gig: {
+    short: "Gig Harbor",
     name: "Walrath Landscape Supply — Gig Harbor",
-    area: "Gig Harbor",
     addr: "4521 56th St NW, Gig Harbor, WA 98335",
     phone: "(253) 858-8184",
     tel: "tel:2538588184",
     catalog: "https://gigharbor.tewalrath.com/catalog",
     login: "https://gigharbor.tewalrath.com",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
-    note: "Since 2014. Bulk materials, nursery, hardscape, and the only equipment rental.",
+    host: "gigharbor.tewalrath.com",
   },
   olympia: {
+    short: "Olympia",
     name: "Walrath Landscape Supply — Olympia",
-    area: "Olympia and Tumwater",
     addr: "9418 Old Highway 99 SE, Olympia, WA 98501",
     phone: "(360) 754-3722",
     tel: "tel:3607543722",
     catalog: "https://olympia.tewalrath.com/catalog",
     login: "https://olympia.tewalrath.com",
     maps: "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
-    note: "Serving since 2023. Hours are on Google.",
+    host: "olympia.tewalrath.com",
   },
 };
 
-const PROJECTS = {
-  lawn: "For a new or patched lawn, start with soil and amendments. TURF Booster Mix is the blend for topdressing and new lawn installation.",
-  garden: "For beds and pots, start with soil and amendments. Premium Garden Blend is for raised beds. House Blend potting soil is for containers.",
-  drive: "For a driveway, path, or drainage, start with aggregates.",
-  mulch: "To cover beds or a play area, start with mulch.",
-  unsure: "Aggregates, mulches, and soil and amendments are all stocked. The yard can confirm the right product.",
+const PROJECT = {
+  lawn: {
+    help: "Start with TURF Booster Mix for topdressing or a new lawn.",
+    olympia: "olympia/turf-booster.html",
+  },
+  garden: {
+    help: "Premium Garden Blend for beds. House Blend potting soil for pots.",
+    olympia: "olympia/premium-garden-blend.html",
+  },
+  drive: {
+    help: "Sand and gravel — drain rock, minus rock, or pea gravel for the job.",
+    olympia: "olympia/sand-gravel.html",
+  },
+  mulch: {
+    help: "Bark, chips, and ground cover for beds or a play area.",
+    olympia: "olympia/mulch.html",
+  },
+  unsure: {
+    help: "Browse the catalog — the yard can confirm the right product.",
+    olympia: "olympia/index.html",
+  },
 };
 
-const trail = [{ id: "who" }];
+const trail = [{ id: "start" }];
 
 function choice(key) {
   for (let i = trail.length - 1; i >= 0; i -= 1) {
@@ -53,207 +68,165 @@ function choice(key) {
   return null;
 }
 
-function choseOutside() {
-  return trail.some((entry) => entry.id === "yard" && entry.choice?.id === "outside");
-}
-
-const steps = {
-  who: {
-    key: "who",
-    question: "Who is this for?",
-    help: "Answer a few questions. We’ll send you to order delivery, visit a yard, or the right Walrath division.",
-    options: [
-      { id: "homeowner", label: "Homeowner or renter", summary: "Homeowner or renter", next: "need-home" },
-      { id: "contractor", label: "Landscape contractor or builder", summary: "Contractor or builder", next: "need-pro" },
-      { id: "unsure", label: "I’m not sure", summary: "Not sure yet", next: "need-unsure" },
-    ],
-  },
-  "need-home": {
-    key: "need",
-    question: "What do you need?",
-    help: "Most yard projects start with bulk material. Plants and equipment rental are separate.",
-    options: [
-      { id: "bulk", label: "Bulk material for a yard project", summary: "Bulk material", next: "project" },
-      { id: "plants", label: "Plants or nursery", summary: "Plants or nursery", next: "nursery" },
-      { id: "rental", label: "Equipment rental", summary: "Equipment rental", next: "result-rental" },
-      { id: "other", label: "Something else", summary: "Something else", next: "other" },
-    ],
-  },
-  "need-pro": {
-    key: "need",
-    question: "What is the job?",
-    help: "Retail yards handle bulk material and plants. Specialty specs go to another division.",
-    options: [
-      { id: "bulk", label: "Bulk material, pickup or delivery", summary: "Bulk material", next: "project" },
-      { id: "plants", label: "Plants for a job", summary: "Plants for a job", next: "nursery" },
-      { id: "rental", label: "Equipment rental", summary: "Equipment rental", next: "result-rental" },
-      { id: "specialty", label: "Specialty work, not a retail yard order", summary: "Specialty work", next: "other" },
-    ],
-  },
-  "need-unsure": {
-    key: "need",
-    question: "Which of these sounds closest?",
-    help: "Pick the nearest match. You can go back if it is wrong.",
-    options: [
-      { id: "bulk", label: "I need dirt, bark, rock, or compost", summary: "Dirt, bark, rock, or compost", next: "project" },
-      { id: "plants", label: "I need plants", summary: "Plants", next: "nursery" },
-      { id: "truck", label: "I need a truck to haul something", summary: "A truck to haul something", next: "result-trucking" },
-      { id: "spec", label: "I have a technical soil or sand spec", summary: "Technical soil or sand spec", next: "spec" },
-    ],
-  },
-  project: {
-    key: "project",
-    question: "What are you working on?",
-    help: "You don’t need the product name. We’ll match the project to a material.",
-    options: [
-      { id: "lawn", label: "New or patched lawn", summary: "Lawn", next: "fulfill" },
-      { id: "garden", label: "Garden beds or pots", summary: "Garden beds or pots", next: "fulfill" },
-      { id: "drive", label: "Driveway, path, or drainage", summary: "Driveway, path, or drainage", next: "fulfill" },
-      { id: "mulch", label: "Cover beds or a play area", summary: "Cover or play area", next: "fulfill" },
-      { id: "unsure", label: "I’m not sure", summary: "Material not chosen yet", next: "fulfill" },
-    ],
-  },
-  fulfill: {
-    key: "fulfill",
-    question: "Pickup or delivery?",
-    help: "Delivery is available from each yard. The catalog shows that yard’s zone.",
-    options: [
-      { id: "delivery", label: "Deliver it", summary: "Delivery", next: "yard" },
-      { id: "pickup", label: "I’ll pick it up", summary: "Pickup", next: "yard" },
-    ],
-  },
-  yard: {
-    key: "yard",
-    question: "Which area are you in?",
-    help: "Choose the closest yard. If you are farther out, we can still open a catalog — that yard confirms the delivery zone.",
-    options: [
-      { id: "tacoma", label: "Tacoma and greater Tacoma", summary: "Tacoma", next: "result-bulk" },
-      { id: "gig", label: "Gig Harbor", summary: "Gig Harbor", next: "result-bulk" },
-      { id: "olympia", label: "Olympia and Tumwater", summary: "Olympia", next: "result-bulk" },
-      { id: "outside", label: "Somewhere else", summary: "Outside the three yard areas", next: "yard-outside" },
-    ],
-  },
-  "yard-outside": {
-    key: "yard",
-    question: "Which catalog should we open?",
-    help: "Delivery may still be available. The yard confirms the zone and the truck in its catalog.",
-    options: [
-      { id: "tacoma", label: "Tacoma catalog", summary: "Tacoma catalog", next: "result-bulk" },
-      { id: "gig", label: "Gig Harbor catalog", summary: "Gig Harbor catalog", next: "result-bulk" },
-      { id: "olympia", label: "Olympia catalog", summary: "Olympia catalog", next: "result-bulk" },
-    ],
-  },
-  nursery: {
-    key: "nursery",
-    question: "Where do you need plants?",
-    help: "Gig Harbor, The Barn Nursery, and Portland Avenue Nursery are the three nursery locations. Plants are not in the bulk catalogs.",
-    options: [
-      { id: "gig", label: "Gig Harbor", summary: "Gig Harbor nursery", next: "result-nursery" },
-      { id: "olympia", label: "Olympia", summary: "Olympia nursery", next: "result-nursery" },
-      { id: "tacoma", label: "Tacoma", summary: "Tacoma nursery", next: "result-nursery" },
-    ],
-  },
-  other: {
-    key: "other",
-    question: "Which of these is it?",
-    help: "These are not retail yard orders.",
-    options: [
-      { id: "truck", label: "Hauling, moving equipment, poles, or cement", summary: "Trucking", next: "result-trucking" },
-      { id: "soil", label: "Green roof, stormwater, or a custom soil spec", summary: "Soil Technologies", next: "result-soil" },
-      { id: "sand", label: "Golf course or sports-field sand", summary: "Sand Products", next: "result-sand" },
-    ],
-  },
-  spec: {
-    key: "other",
-    question: "Which spec is it?",
-    help: "Soil Technologies and Sand Products are separate from the retail yards.",
-    options: [
-      { id: "soil", label: "Green roof, stormwater, bioretention, or a custom soil blend", summary: "Soil Technologies", next: "result-soil" },
-      { id: "sand", label: "Golf course sand, divot mix, or sports-field infield", summary: "Sand Products", next: "result-sand" },
-    ],
-  },
-};
-
-function stepId() {
-  return trail[trail.length - 1].id;
-}
-
-function isContractor() {
-  return choice("who")?.id === "contractor";
+function choseFar() {
+  return trail.some((entry) => entry.id === "area-delivery" && entry.choice?.id === "far");
 }
 
 function isDelivery() {
   return choice("fulfill")?.id === "delivery";
 }
 
-function bulkCopy(yard) {
-  const project = PROJECTS[choice("project")?.id] || PROJECTS.unsure;
-  const zone = choseOutside()
-    ? " This yard confirms whether your address is in its delivery zone."
-    : "";
-  const load = isDelivery() ? " We deliver any size load." : "";
-  const pro = isContractor()
-    ? " Delivery zones and contractor account login are in that yard’s catalog."
-    : "";
-  return `${project}${load}${zone}${pro} ${yard.name} — ${yard.area}.`;
+function yardId() {
+  return choice("area")?.id || "tacoma";
 }
 
-function results() {
-  const yard = YARDS[choice("yard")?.id] || YARDS.tacoma;
+function stepId() {
+  return trail[trail.length - 1].id;
+}
 
+const steps = {
+  start: {
+    key: "start",
+    kicker: "Start here",
+    question: "What’s going on?",
+    help: "Pick the closest one. You can always step back.",
+    options: [
+      { id: "yard", label: "I’m working on my yard", summary: "Yard project", next: "project" },
+      { id: "plants", label: "I’m looking for plants", summary: "Plants", next: "nursery" },
+      { id: "machine", label: "I need a machine for a few days", summary: "Equipment rental", next: "result-rental" },
+      { id: "haul", label: "Something needs to be hauled", summary: "Hauling", next: "haul" },
+      { id: "unsure", label: "Not sure yet", summary: "Not sure", next: "other" },
+    ],
+  },
+  project: {
+    key: "project",
+    kicker: "Your yard",
+    question: "What are you fixing up?",
+    help: "No product names needed — just the job.",
+    options: [
+      { id: "lawn", label: "A lawn — new or patchy", summary: "Lawn", next: "fulfill" },
+      { id: "garden", label: "Garden beds or pots", summary: "Beds or pots", next: "fulfill" },
+      { id: "drive", label: "A path, driveway, or soggy spot", summary: "Path or driveway", next: "fulfill" },
+      { id: "mulch", label: "Covering bare ground or a play area", summary: "Cover or play area", next: "fulfill" },
+      { id: "unsure", label: "Not sure what it needs", summary: "Not sure", next: "fulfill" },
+    ],
+  },
+  fulfill: {
+    key: "fulfill",
+    kicker: "Getting it home",
+    question: "How do you want to get it?",
+    help: "We deliver any size load. Pickup is fine too.",
+    options: [
+      { id: "delivery", label: "Bring it to me", summary: "Delivery", next: "area-delivery" },
+      { id: "pickup", label: "I’ll come get it", summary: "Pickup", next: "area-pickup" },
+    ],
+  },
+  "area-delivery": {
+    key: "area",
+    kicker: "Where",
+    question: "Where’s the job?",
+    help: "We’ll open that yard’s catalog. Zones live there.",
+    options: [
+      { id: "tacoma", label: "Around Tacoma", summary: "Tacoma", next: "result-bulk" },
+      { id: "gig", label: "Around Gig Harbor", summary: "Gig Harbor", next: "result-bulk" },
+      { id: "olympia", label: "Around Olympia", summary: "Olympia", next: "result-bulk" },
+      { id: "far", label: "Somewhere farther out", summary: "Farther out", next: "area-far" },
+    ],
+  },
+  "area-far": {
+    key: "area",
+    kicker: "Where",
+    question: "Which yard is closest to you?",
+    help: "The yard confirms your address is in its zone when you order.",
+    options: [
+      { id: "tacoma", label: "Tacoma", summary: "Tacoma", next: "result-bulk" },
+      { id: "gig", label: "Gig Harbor", summary: "Gig Harbor", next: "result-bulk" },
+      { id: "olympia", label: "Olympia", summary: "Olympia", next: "result-bulk" },
+    ],
+  },
+  "area-pickup": {
+    key: "area",
+    kicker: "Where",
+    question: "Which yard is closest?",
+    help: "Grab directions and the catalog for that yard.",
+    options: [
+      { id: "tacoma", label: "Tacoma — Portland Ave E", summary: "Tacoma", next: "result-bulk" },
+      { id: "gig", label: "Gig Harbor — 56th St NW", summary: "Gig Harbor", next: "result-bulk" },
+      { id: "olympia", label: "Olympia — Old Hwy 99 SE", summary: "Olympia", next: "result-bulk" },
+    ],
+  },
+  nursery: {
+    key: "nursery",
+    kicker: "Nursery",
+    question: "Where are you shopping?",
+    help: "Plants come from our nurseries, not the bulk yards.",
+    options: [
+      { id: "gig", label: "Gig Harbor", summary: "Gig Harbor", next: "result-nursery" },
+      { id: "tacoma", label: "Tacoma", summary: "Tacoma", next: "result-nursery" },
+      { id: "olympia", label: "Olympia", summary: "Olympia", next: "result-nursery" },
+    ],
+  },
+  haul: {
+    key: "haul",
+    kicker: "Hauling",
+    question: "What needs to move?",
+    help: "Yard materials stay with Landscape Supply. Job-site loads go to Trucking.",
+    options: [
+      { id: "yard", label: "Dirt, rock, or bark for my yard", summary: "Yard materials", next: "project" },
+      { id: "job", label: "Equipment, poles, logs, or a job-site load", summary: "Job-site load", next: "result-trucking" },
+      { id: "else", label: "Something else", summary: "Something else", next: "result-trucking" },
+    ],
+  },
+  other: {
+    key: "other",
+    kicker: "Not sure",
+    question: "Which of these is closest?",
+    help: "Pick one — you can step back anytime.",
+    options: [
+      { id: "bulk", label: "Dirt, bark, rock, or compost", summary: "Bulk material", next: "project" },
+      { id: "soil", label: "A green roof, rain garden, or soil spec", summary: "Soil Technologies", next: "result-soil" },
+      { id: "sand", label: "Sand for a golf course or ball field", summary: "Sand Products", next: "result-sand" },
+      { id: "office", label: "Still not sure", summary: "Call the office", next: "result-office" },
+    ],
+  },
+};
+
+function bulkResult() {
+  const yard = YARDS[yardId()] || YARDS.tacoma;
+  const project = PROJECT[choice("project")?.id] || PROJECT.unsure;
+  const delivery = isDelivery();
+  const far = choseFar();
+  const links = [];
+  links.push('<a class="guide-calc" href="supply.html#calc">How much do I need?</a>');
+  if (yardId() === "olympia") {
+    links.push(`<a class="guide-calc" href="${project.olympia}">Olympia product pages</a>`);
+  }
   return {
-    "result-bulk": {
-      question: isDelivery() ? "Order delivery" : "Pick up at the yard",
-      help: bulkCopy(yard),
-      place: yard.name,
-      meta: `${yard.addr} · ${yard.phone}`,
-      calc: true,
-      primary: {
-        href: yard.catalog,
-        label: isDelivery() ? "Order home delivery" : "View this yard’s catalog",
-        external: true,
-      },
-      secondary: isDelivery()
-        ? { href: yard.tel, label: `Call ${yard.phone}` }
-        : { href: yard.maps, label: "Directions", external: true },
+    kicker: delivery ? "Delivery" : "Pickup",
+    question: delivery
+      ? `${yard.short} can bring it to you.`
+      : `Swing by the ${yard.short} yard.`,
+    help: [
+      project.help,
+      delivery ? "We deliver any size load." : "",
+      far ? "The yard confirms your address is in its zone when you order." : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
+    place: yard.name,
+    meta: delivery
+      ? `${yard.addr}`
+      : `${yard.addr} · <a href="${yard.tel}">${yard.phone}</a>`,
+    links,
+    note: `Ordering for a crew? Your account is at ${yard.host}.`,
+    primary: {
+      href: yard.catalog,
+      label: delivery ? "Order delivery" : "View the catalog",
+      external: true,
     },
-    "result-nursery": nurseryResult(),
-    "result-rental": {
-      question: "Rent equipment in Gig Harbor",
-      help: "John Deere 17G compact excavator from $240/day, 35G from $330/day, and 323E track skid steer from $370/day. Available by the day, week, or month. Call Gig Harbor for pricing and reservations.",
-      place: YARDS.gig.name,
-      meta: YARDS.gig.addr,
-      primary: { href: YARDS.gig.tel, label: "Call (253) 858-8184" },
-      secondary: { href: YARDS.gig.maps, label: "Directions", external: true },
-    },
-    "result-trucking": {
-      question: "This is a trucking job",
-      help: "Hauling, equipment moving, poles, and cement go to Walrath Trucking. Call dispatch at the main office.",
-      place: "Trucking",
-      meta: "Main office · (253) 531-7499",
-      primary: { href: "tel:2535317499", label: "Call dispatch" },
-      secondary: { href: "trucking.html", label: "Trucking services" },
-    },
-    "result-soil": {
-      question: "This is a Soil Technologies project",
-      help: "Green roof media, stormwater, bioretention, and custom spec blends are handled by Soil Technologies. Walrath is a rooflite certified blender.",
-      place: "Soil Technologies",
-      meta: "Not a retail yard order",
-      primary: {
-        href: "https://soiltech.tewalrath.com/",
-        label: "Soil Technologies",
-        external: true,
-      },
-      secondary: { href: "tel:2535317499", label: "Call (253) 531-7499" },
-    },
-    "result-sand": {
-      question: "This is a Sand Products job",
-      help: "Golf course sand, divot mix, and sports-field infield go to Sand Products. Call the main office and they’ll route it.",
-      place: "Sand Products",
-      meta: "Main office · (253) 531-7499 · support@tewalrath.com",
-      primary: { href: "tel:2535317499", label: "Call the main office" },
-      secondary: { href: "mailto:support@tewalrath.com", label: "Email support" },
-    },
+    secondary: delivery
+      ? { href: yard.tel, label: `Call ${yard.phone}` }
+      : { href: yard.maps, label: "Directions", external: true },
   };
 }
 
@@ -261,8 +234,9 @@ function nurseryResult() {
   const where = choice("nursery")?.id;
   if (where === "olympia") {
     return {
-      question: "The Barn Nursery",
-      help: "Olympia plants are at The Barn Nursery, one of Walrath’s three nursery locations. Plants are not sold in the bulk catalog.",
+      kicker: "Nursery",
+      question: "The Barn Nursery is ready for you.",
+      help: "Olympia plants are at The Barn Nursery, at the Old Hwy 99 yard. Plants are not in the bulk catalog.",
       place: "The Barn Nursery — Olympia",
       meta: "thebarnnurseryolympia.com",
       primary: {
@@ -275,8 +249,9 @@ function nurseryResult() {
   }
   if (where === "tacoma") {
     return {
-      question: "Portland Avenue Nursery",
-      help: "Tacoma plants are at Portland Avenue Nursery, one of Walrath’s three nursery locations. Plants are not sold in the bulk catalog.",
+      kicker: "Nursery",
+      question: "Portland Avenue Nursery has the plants.",
+      help: "Tacoma plants are at Portland Avenue Nursery. Plants are not in the bulk catalog.",
       place: "Portland Avenue Nursery — Tacoma",
       meta: "portlandavenursery.com",
       primary: {
@@ -288,12 +263,70 @@ function nurseryResult() {
     };
   }
   return {
-    question: "Nursery at Gig Harbor",
-    help: "The Gig Harbor yard has the nursery on site. It is one of three Walrath nursery locations. Plants are not sold in the bulk catalog.",
+    kicker: "Nursery",
+    question: "The Gig Harbor nursery is on site.",
+    help: "One of three Walrath nursery locations. Plants are not in the bulk catalog.",
     place: YARDS.gig.name,
-    meta: `${YARDS.gig.addr} · ${YARDS.gig.phone}`,
+    meta: `${YARDS.gig.addr} · <a href="${YARDS.gig.tel}">${YARDS.gig.phone}</a>`,
     primary: { href: YARDS.gig.maps, label: "Directions", external: true },
     secondary: { href: YARDS.gig.tel, label: `Call ${YARDS.gig.phone}` },
+  };
+}
+
+function results() {
+  return {
+    "result-bulk": bulkResult(),
+    "result-nursery": nurseryResult(),
+    "result-rental": {
+      kicker: "Rental",
+      question: "Rent from Gig Harbor.",
+      help: "John Deere 17G from $240/day, 35G from $330/day, and 333G compact track loader — day, week, or month. Call Gig Harbor for current rates.",
+      place: YARDS.gig.name,
+      meta: YARDS.gig.addr,
+      links: ['<a class="guide-calc" href="supply.html#rentals">See equipment rental</a>'],
+      primary: { href: YARDS.gig.tel, label: "Call to reserve" },
+      secondary: { href: YARDS.gig.maps, label: "Directions", external: true },
+    },
+    "result-trucking": {
+      kicker: "Trucking",
+      question: "This one’s for dispatch.",
+      help: "Equipment, poles, logs, and job-site loads go to Walrath Trucking.",
+      place: "Trucking",
+      meta: "Main office · <a href=\"tel:2535317499\">(253) 531-7499</a>",
+      primary: { href: "tel:2535317499", label: "Call dispatch" },
+      secondary: { href: "trucking.html", label: "Trucking services" },
+    },
+    "result-soil": {
+      kicker: "Soil Technologies",
+      question: "That’s a Soil Technologies job.",
+      help: "Green roof, rain garden, and custom soil specs. Walrath is a rooflite certified blender.",
+      place: "Soil Technologies",
+      meta: "Not a retail yard order",
+      primary: { href: "soil.html", label: "Soil Technologies" },
+      secondary: {
+        href: "https://soiltech.tewalrath.com/",
+        label: "soiltech.tewalrath.com",
+        external: true,
+      },
+    },
+    "result-sand": {
+      kicker: "Sand Products",
+      question: "Call the main office for sand.",
+      help: "Golf course and sports-field sands — fairway, green, divot, and infield mixes.",
+      place: "Sand Products",
+      meta: "Main office · <a href=\"tel:2535317499\">(253) 531-7499</a> · <a href=\"mailto:support@tewalrath.com\">support@tewalrath.com</a>",
+      primary: { href: "tel:2535317499", label: "Call the main office" },
+      secondary: { href: "mailto:support@tewalrath.com", label: "Email support" },
+    },
+    "result-office": {
+      kicker: "Talk to us",
+      question: "We’ll point you the right way.",
+      help: "Call the main office and someone will get you to the right yard or division.",
+      place: "Main office",
+      meta: "11405 24th Ave East, Tacoma, WA 98445",
+      primary: { href: "tel:2535317499", label: "Call (253) 531-7499" },
+      secondary: { href: "supply.html#yards", label: "Find a yard" },
+    },
   };
 }
 
@@ -303,21 +336,20 @@ function linkAttrs(action) {
 }
 
 const SCENES = {
-  who: "img/hero/hero.jpg",
-  "need-home": "img/bands/supply.jpg",
-  "need-pro": "img/yards/gigharbor.jpg",
-  "need-unsure": "img/hero/hero.jpg",
+  start: "img/hero/hero.jpg",
   project: "img/bands/supply.jpg",
-  fulfill: "img/hero/hero.jpg",
-  yard: "img/bands/supply.jpg",
-  "yard-outside": "img/hero/hero.jpg",
-  nursery: "img/bands/supply.jpg",
-  other: "img/bands/trucking.jpg",
-  spec: "img/soil/production.jpg",
-  "result-rental": "img/rentals/17g.jpg",
+  fulfill: "img/bands/supply.jpg",
+  "area-delivery": "img/bands/trucking.jpg",
+  "area-far": "img/bands/trucking.jpg",
+  "area-pickup": "img/yards/gigharbor.jpg",
+  nursery: "img/yards/gigharbor-storefront.jpg",
+  haul: "img/bands/trucking.jpg",
+  other: "img/hero/hero.jpg",
+  "result-rental": "img/rentals/35g.jpg",
   "result-trucking": "img/bands/trucking.jpg",
   "result-soil": "img/bands/soil.jpg",
-  "result-sand": "img/bulk/aggregates.jpg",
+  "result-sand": "img/soil/production.jpg",
+  "result-office": "img/yards/gigharbor-storefront.jpg",
 };
 
 const YARD_PHOTO = {
@@ -336,26 +368,26 @@ const PROJECT_PHOTO = {
 
 function sceneSrc() {
   const id = stepId();
-  if (id === "fulfill" || id === "yard" || id === "yard-outside") {
-    return PROJECT_PHOTO[choice("project")?.id] || SCENES[id];
-  }
-  if (id === "result-bulk") {
-    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.jpg";
-  }
-  if (id === "result-nursery") {
-    return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.jpg";
-  }
+  if (id === "fulfill") return PROJECT_PHOTO[choice("project")?.id] || SCENES.fulfill;
+  if (id === "result-bulk") return YARD_PHOTO[yardId()] || "img/hero/hero.jpg";
+  if (id === "result-nursery") return YARD_PHOTO[choice("nursery")?.id] || SCENES.nursery;
   return SCENES[id] || "img/hero/hero.jpg";
 }
 
 let shown = "a";
 let sceneToken = 0;
+let motion = "forward";
+let busy = false;
+let firstPaint = true;
+
+function reduceMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 function setScene(src) {
   const current = document.getElementById(`hero-${shown}`);
   if (!current || current.dataset.src === src) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) {
+  if (reduceMotion()) {
     current.src = src;
     current.dataset.src = src;
     return;
@@ -365,20 +397,26 @@ function setScene(src) {
   const photos = document.querySelector(".hero-photos");
   if (!next || !photos) return;
   const token = ++sceneToken;
+  const from = getComputedStyle(current).transform;
+  current.style.setProperty("--from", from === "none" ? "scale(1.04)" : from);
   next.src = src;
   next.dataset.src = src;
-  next.classList.remove("is-settled");
+  next.classList.remove("is-settled", "is-leaving");
+  current.classList.remove("is-settled");
   photos.classList.remove("is-forward", "is-back");
   void photos.offsetWidth;
   photos.classList.add(motion === "back" ? "is-back" : "is-forward");
+  current.classList.add("is-leaving");
   current.classList.remove("is-on");
   next.classList.add("is-on");
   shown = nextId;
   window.setTimeout(() => {
     if (token !== sceneToken) return;
+    current.classList.remove("is-leaving");
+    current.style.removeProperty("--from");
     photos.classList.remove("is-forward", "is-back");
     next.classList.add("is-settled");
-  }, 1150);
+  }, 1100);
 }
 
 function preloadScenes() {
@@ -394,12 +432,9 @@ function preloadScenes() {
 }
 
 function optionButton(opt, i) {
-  return `<button type="button" class="guide-option" data-index="${i}"><span class="guide-label">${opt.label}</span><span class="guide-go" aria-hidden="true">→</span></button>`;
+  const n = String(i + 1).padStart(2, "0");
+  return `<button type="button" class="guide-option" data-index="${i}" style="--i:${i}"><span class="guide-index">${n}</span><span class="guide-label">${opt.label}</span><span class="guide-go" aria-hidden="true">→</span></button>`;
 }
-
-let motion = "forward";
-let busy = false;
-let firstPaint = true;
 
 function playStep() {
   if (firstPaint) {
@@ -416,6 +451,32 @@ function playStep() {
   });
 }
 
+function renderResult(result, options) {
+  const links = (result.links || []).join("");
+  const note = result.note ? `<p class="guide-note">${result.note}</p>` : "";
+  options.innerHTML = `<div class="guide-result">
+    <p class="guide-place">${result.place || ""}</p>
+    <p class="guide-meta">${result.meta || ""}</p>
+    <div class="guide-links">${links}</div>
+    ${note}
+    <div class="guide-buttons">
+      <a class="btn btn-primary btn-sm" ${linkAttrs(result.primary)}>${result.primary.label}</a>
+      <a class="btn btn-outline" ${linkAttrs(result.secondary)}>${result.secondary.label}</a>
+    </div>
+  </div>`;
+}
+
+function renderTrail(path) {
+  const crumbs = [];
+  trail.forEach((entry, i) => {
+    if (!entry.choice || !steps[entry.id]) return;
+    crumbs.push(
+      `<li><button type="button" class="guide-crumb" data-depth="${i}">${entry.choice.summary}</button></li>`
+    );
+  });
+  path.innerHTML = crumbs.join("");
+}
+
 function render() {
   const id = stepId();
   const question = document.getElementById("guide-question");
@@ -430,42 +491,36 @@ function render() {
   options.classList.remove("is-leaving");
   back.disabled = false;
   reset.hidden = trail.length <= 1;
-  if (kicker) kicker.textContent = trail.length <= 1 ? "Start here" : `Step ${trail.length}`;
-  document.querySelector(".hero")?.classList.toggle("is-started", trail.length > 1);
 
   const result = results()[id];
   if (result) {
+    if (kicker) kicker.textContent = result.kicker || "Next step";
     question.textContent = result.question;
     help.textContent = result.help;
-    const calc = result.calc
-      ? '<a class="guide-calc" href="supply.html#calc">How much do I need?</a>'
-      : "";
-    options.innerHTML = `<div class="guide-result">
-      <p class="guide-place">${result.place}</p>
-      <p class="guide-meta">${result.meta}</p>
-      ${calc}
-      <div class="guide-buttons">
-        <a class="btn btn-primary btn-sm" ${linkAttrs(result.primary)}>${result.primary.label}</a>
-        <a class="btn btn-outline" ${linkAttrs(result.secondary)}>${result.secondary.label}</a>
-      </div>
-    </div>`;
+    renderResult(result, options);
   } else {
     const step = steps[id];
+    if (kicker) kicker.textContent = step.kicker || "Start here";
     question.textContent = step.question;
     help.textContent = step.help;
     options.innerHTML = step.options.map(optionButton).join("");
   }
 
-  const items = trail
-    .map((entry) => {
-      const step = steps[entry.id];
-      if (!step || !entry.choice) return "";
-      return `<li>${entry.choice.summary}</li>`;
-    })
-    .filter(Boolean);
-  path.innerHTML = items.join("");
+  renderTrail(path);
+  document.querySelector(".hero")?.classList.toggle("is-started", trail.length > 1);
   setScene(sceneSrc());
   playStep();
+}
+
+function jumpTo(depth) {
+  if (busy) return;
+  const n = Number(depth);
+  if (Number.isNaN(n) || n < 0 || n >= trail.length) return;
+  trail.length = n + 1;
+  delete trail[n].choice;
+  motion = "back";
+  render();
+  document.getElementById("guide-question")?.focus({ preventScroll: true });
 }
 
 function choose(index) {
@@ -485,13 +540,12 @@ function choose(index) {
     setScene(sceneSrc());
   };
   const btn = document.querySelector(`#guide-options .guide-option[data-index="${index}"]`);
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (btn && !reduce) {
+  if (btn && !reduceMotion()) {
     busy = true;
     document.getElementById("guide-options")?.classList.add("is-leaving");
     btn.classList.add("is-picked");
     commit();
-    window.setTimeout(go, 280);
+    window.setTimeout(go, 260);
   } else {
     commit();
     go();
@@ -500,21 +554,33 @@ function choose(index) {
 
 function openGuide() {
   const hero = document.querySelector(".hero");
-  if (!hero || hero.classList.contains("is-open")) return;
-  hero.classList.add("is-open");
-  firstPaint = false;
+  if (!hero || hero.classList.contains("is-open") || hero.classList.contains("is-opening")) return;
+  firstPaint = true;
   motion = "forward";
-  render();
-  document.getElementById("guide-question")?.focus({ preventScroll: true });
+  trail.length = 0;
+  trail.push({ id: "start" });
+  if (reduceMotion()) {
+    hero.classList.add("is-open");
+    render();
+    document.getElementById("guide-question")?.focus({ preventScroll: true });
+    return;
+  }
+  hero.classList.add("is-opening");
+  window.setTimeout(() => {
+    hero.classList.remove("is-opening");
+    hero.classList.add("is-open");
+    render();
+    document.getElementById("guide-question")?.focus({ preventScroll: true });
+  }, 420);
 }
 
 function closeGuide() {
   busy = false;
   trail.length = 0;
-  trail.push({ id: "who" });
+  trail.push({ id: "start" });
   motion = "back";
   const hero = document.querySelector(".hero");
-  hero?.classList.remove("is-open", "is-started");
+  hero?.classList.remove("is-open", "is-started", "is-opening");
   setScene("img/hero/hero.jpg");
   document.getElementById("guide-open")?.focus({ preventScroll: true });
 }
@@ -534,7 +600,7 @@ function back() {
 function reset() {
   if (busy) return;
   trail.length = 0;
-  trail.push({ id: "who" });
+  trail.push({ id: "start" });
   motion = "back";
   render();
   document.getElementById("guide-question")?.focus({ preventScroll: true });
@@ -546,6 +612,12 @@ document.addEventListener("click", (event) => {
   if (target.closest("#guide-open")) {
     event.preventDefault();
     openGuide();
+    return;
+  }
+  const crumb = target.closest(".guide-crumb");
+  if (crumb) {
+    event.preventDefault();
+    jumpTo(crumb.dataset.depth);
     return;
   }
   const option = target.closest("#guide-options .guide-option");
@@ -565,23 +637,32 @@ document.addEventListener("click", (event) => {
   }
 });
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("keydown", (event) => {
+  const hero = document.querySelector(".hero");
+  if (!hero?.classList.contains("is-open")) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    back();
+    return;
+  }
   const options = document.getElementById("guide-options");
   if (!options) return;
+  const buttons = [...options.querySelectorAll(".guide-option")];
+  if (!buttons.length) return;
+  const index = buttons.indexOf(document.activeElement);
+  if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+    event.preventDefault();
+    buttons[(Math.max(index, 0) + 1) % buttons.length].focus();
+  }
+  if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+    event.preventDefault();
+    buttons[(index <= 0 ? buttons.length : index) - 1].focus();
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!document.getElementById("guide-options")) return;
   document.getElementById("guide-question")?.setAttribute("tabindex", "-1");
-  options.addEventListener("keydown", (event) => {
-    const buttons = [...options.querySelectorAll(".guide-option")];
-    const index = buttons.indexOf(document.activeElement);
-    if (index < 0) return;
-    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-      event.preventDefault();
-      buttons[(index + 1) % buttons.length].focus();
-    }
-    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-      event.preventDefault();
-      buttons[(index - 1 + buttons.length) % buttons.length].focus();
-    }
-  });
   preloadScenes();
 });
 })();

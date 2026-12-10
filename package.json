@@ -2,10 +2,16 @@
   "name": "te-walrath-website",
   "version": "1.0.0",
   "private": true,
-  "description": "TE Walrath landing page redesign — pitch prototype",
+  "description": "TE Walrath marketing site + Next.js/Supabase CMS",
   "scripts": {
     "dev": "npx --yes serve . -l 5173",
     "start": "npx --yes serve . -l 5173",
-    "build": "node -e \"console.log('static site — no build step')\""
+    "dev:static": "npx --yes serve . -l 5173",
+    "dev:admin": "npm --prefix web run dev",
+    "build:admin": "npm --prefix web run build",
+    "build": "node -e \"console.log('static site at repo root; CMS: npm run build:admin')\""
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true
   }
 }
