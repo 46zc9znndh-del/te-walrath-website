@@ -7,50 +7,47 @@
   <meta name="description" content="Walrath Landscape Supply — bulk materials, delivery, and equipment rental at Tacoma, Gig Harbor, and Olympia." />
   <meta name="theme-color" content="#0D0E10" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="flagship.css" />
 </head>
-<body>
+<body class="page-supply">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav" aria-label="Primary">
-    <div class="nav-inner">
-      <a href="index.html" class="wordmark">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-      <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <a href="trucking.html">Trucking</a>
-          <a href="soil.html">Soil Technologies</a>
-          <a href="supply.html" aria-current="page">Landscape Supply</a>
-          <a href="about.html">About</a>
-        </div>
-        <div class="nav-status">
-          <span class="nav-dot is-open" aria-hidden="true"></span>
-          <span>Tacoma · Gig Harbor · Olympia</span>
-        </div>
-        <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
-      </div>
-    </div>
-  </nav>
+  <nav class="nav flagship-nav" aria-label="Primary"><div class="nav-inner">
+      <a href="index.html" class="wordmark" aria-label="Walrath home">WALRATH</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-panel" id="nav-panel"><div class="nav-links">
+        <a href="trucking.html">Trucking</a>
+        <a href="soil.html">Soil Technologies</a>
+        <a href="supply.html" aria-current="page">Landscape Supply</a>
+        <a href="about.html">About</a>
+        <a href="join.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div><a class="nav-order" href="supply.html#order">Order delivery <span aria-hidden="true">↗</span></a></div>
+    </div></nav>
 
-  <main id="main">
+  <main id="main" class="supply-page">
     <div class="band">
-      <img src="img/bands/supply.jpg" alt="Aerial view of Walrath Landscape Supply Gig Harbor" width="1600" height="900" />
+      <img src="img/bands/supply.webp" alt="Aerial view of Walrath Landscape Supply Gig Harbor" width="1191" height="894" fetchpriority="high" />
       <div class="band-scrim" aria-hidden="true"></div>
       <div class="band-content" data-reveal>
-        <div class="band-label">Division 03</div>
+
         <h1>Landscape Supply</h1>
         <p>Visit one of our 3 locations in Gig Harbor, Tacoma, and Olympia. We specialize in bulk materials for your home or business — including topsoil, bark, compost, gravel, and nursery plants. We deliver any size load.</p>
       </div>
     </div>
-    <div class="section-body wrap" data-reveal>
+    <div class="section-body wrap">
+      <section id="order" class="order-strip">
+        <div><h2 class="editorial-title">Order home delivery</h2><p>Choose a yard to see its live catalog and delivery options.</p></div>
+        <div class="order-links">
+          <a class="inline-cta" href="https://tacoma.tewalrath.com/catalog">Tacoma ↗</a>
+          <a class="inline-cta" href="https://gigharbor.tewalrath.com/catalog">Gig Harbor ↗</a>
+          <a class="inline-cta" href="https://olympia.tewalrath.com/catalog">Olympia ↗</a>
+        </div>
+      </section>
       <div class="bulk-grid">
         <a class="bulk-tile" href="olympia/sand-gravel.html">
-          <img src="img/bulk/aggregates.jpg" alt="Aggregates — sand and gravel" width="800" height="600" />
+          <img src="img/bulk/aggregates.webp" alt="Aggregates — sand and gravel" width="554" height="554" loading="lazy" decoding="async" />
           <div class="scrim" aria-hidden="true"></div>
           <div class="label">
             <div class="name">Aggregates</div>
@@ -58,7 +55,7 @@
           </div>
         </a>
         <a class="bulk-tile" href="olympia/mulch.html">
-          <img src="img/bulk/mulches.jpg" alt="Mulches — bark and ground cover" width="800" height="600" />
+          <img src="img/bulk/mulches.webp" alt="Mulches — bark and ground cover" width="554" height="554" loading="lazy" decoding="async" />
           <div class="scrim" aria-hidden="true"></div>
           <div class="label">
             <div class="name">Mulches</div>
@@ -66,7 +63,7 @@
           </div>
         </a>
         <a class="bulk-tile" href="olympia/soil-amendments.html">
-          <img src="img/bulk/soil.jpg" alt="Soil and amendments" width="800" height="600" />
+          <img src="img/bulk/soil.webp" alt="Soil and amendments" width="554" height="554" loading="lazy" decoding="async" />
           <div class="scrim" aria-hidden="true"></div>
           <div class="label">
             <div class="name">Soil &amp; Amendments</div>
@@ -74,7 +71,7 @@
           </div>
         </a>
       </div>
-      <p style="margin:22px 0 0;max-width:48ch;color:var(--muted);line-height:1.6">Browse the rebuilt Olympia product pages, then finish the order in the live catalog. <a href="olympia/index.html">Olympia catalog</a></p>
+      <p style="margin:22px 0 0;max-width:48ch;color:var(--muted);line-height:1.6"> <a class="inline-cta" href="olympia/index.html">Browse the Olympia product catalog ↗</a></p>
 
       <div id="yards">
         <div class="block-head">
@@ -87,21 +84,21 @@
           <button type="button" class="yard-tab" data-index="2" role="tab">Olympia</button>
           <button type="button" class="yard-tab" data-index="3" role="tab">NE Tacoma</button>
         </div>
-        <div class="two-col yard-detail">
+        <div class="two-col yard-detail" id="yard-panel">
           <div>
             <h3 id="yard-name">Walrath Landscape Supply — Tacoma</h3>
-            <div class="yard-status" id="yard-status">Open</div>
+            <div class="yard-status" id="yard-status">Check yard hours</div>
             <div class="yard-rows">
-              <div class="yard-row"><span class="k">Address</span><span class="v" id="yard-addr"></span></div>
-              <div class="yard-row"><span class="k">Phone</span><span class="v" id="yard-phone"></span></div>
-              <div class="yard-row"><span class="k">Email</span><span class="v" id="yard-email"></span></div>
-              <div class="yard-row"><span class="k">Hours</span><span class="v" id="yard-hours"></span></div>
+              <div class="yard-row"><span class="k">Address</span><span class="v" id="yard-addr">4810 Portland Ave E, Tacoma, WA 98404</span></div>
+              <div class="yard-row"><span class="k">Phone</span><a class="v" id="yard-phone" href="tel:2534721252">(253) 472-1252</a></div>
+              <div class="yard-row"><span class="k">Email</span><a class="v" id="yard-email" href="mailto:wlst@tewalrath.com">wlst@tewalrath.com</a></div>
+              <div class="yard-row"><span class="k">Hours</span><span class="v" id="yard-hours">Check directions for current hours</span></div>
             </div>
             <p class="yard-note" id="yard-note"></p>
           </div>
           <div>
             <div class="yard-photo">
-              <img id="yard-img" src="img/yards/tacoma.jpg" alt="Tacoma location" width="900" height="675" />
+              <img id="yard-img" src="img/yards/tacoma.webp" alt="Tacoma location" width="1800" height="1202" loading="lazy" decoding="async" />
             </div>
             <div class="stock-label">Products at this location</div>
             <div class="stock-chips" id="yard-stock"></div>
@@ -109,6 +106,10 @@
               <a class="btn btn-primary btn-sm" id="yard-call" href="tel:2534721252">Call (253) 472-1252</a>
               <a class="btn btn-outline" id="yard-maps" href="https://goo.gl/maps/d4XXSGqsRHw" target="_blank" rel="noopener">Directions</a>
             </div>
+            <details class="yard-map" id="yard-map" hidden>
+              <summary>Show this yard on the map</summary>
+              <iframe id="yard-map-frame" title="Yard location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </details>
           </div>
         </div>
       </div>
@@ -143,7 +144,7 @@
             </div>
           </div>
           <div>
-            <div class="calc-result">
+            <div class="calc-result" aria-live="polite">
               <span class="calc-yards" id="cubic-yards">3.1</span>
               <span class="calc-unit">cubic yards</span>
             </div>
@@ -170,17 +171,17 @@
         </div>
         <div class="rental-grid">
           <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/17g.jpg" alt="John Deere 17G Compact Excavator" width="480" height="360" /></div>
+            <div class="thumb"><img src="img/rentals/17g.webp" alt="John Deere 17G Compact Excavator" width="800" height="600" loading="lazy" decoding="async" /></div>
             <div class="name">John Deere 17G Compact Excavator</div>
             <div class="rental-meta">7′2″ dig depth · from $240/day</div>
           </div>
           <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/35g.jpg" alt="John Deere 35G Compact Excavator" width="480" height="360" /></div>
+            <div class="thumb"><img src="img/rentals/35g.webp" alt="John Deere 35G Compact Excavator" width="1350" height="1800" loading="lazy" decoding="async" /></div>
             <div class="name">John Deere 35G Compact Excavator</div>
             <div class="rental-meta">11′4″ dig depth · from $330/day</div>
           </div>
           <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/323e.jpg" alt="John Deere 323E Track Skid Steer" width="480" height="360" /></div>
+            <div class="thumb"><img src="img/rentals/323e.webp" alt="John Deere 323E Track Skid Steer" width="800" height="600" loading="lazy" decoding="async" /></div>
             <div class="name">John Deere 323E Track Skid Steer</div>
             <div class="rental-meta">70 HP · from $370/day</div>
           </div>
@@ -188,6 +189,7 @@
         <p class="yard-note" style="margin-top:22px">Equipment is available to rent by the day, week, or month at Walrath Landscape Supply in Gig Harbor. Please call <a href="tel:2538588184">(253) 858-8184</a> for pricing and reservations. Dozer and loader rental with operator is also available through material handling.</p>
       </div>
     </div>
+<section class="closing"><div class="wrap closing-inner"><h2>Bring your project to the yard.</h2><div><p>Compare locations, calculate your volume, or ask the yard about delivery.</p><a class="btn btn-primary" href="#yards">Find your yard</a></div></div></section>
   </main>
 
   <footer class="site-footer">
@@ -196,7 +198,7 @@
         <div>
           <div class="footer-brand">WALRATH</div>
           <p class="footer-blurb">TE Walrath Trucking, Inc. — trucking, soil technologies, and landscape supply out of Tacoma, Washington. Family owned and operated since 1968.</p>
-          <div class="footer-line">Main Office (253) 531-7499</div>
+          <a class="footer-line" href="tel:2535317499">Main Office (253) 531-7499</a>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
           <button type="button" class="login-btn" id="login-btn">Contractor login</button>
@@ -232,7 +234,8 @@
           <div class="footer-links">
             <a href="about.html">About Us</a>
             <a href="supply.html#calc">Cubic Yard Calculator</a>
-            <a href="supply.html#yards">Contact Us</a>
+            <a href="join.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
           </div>
         </div>
       </div>
@@ -243,6 +246,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

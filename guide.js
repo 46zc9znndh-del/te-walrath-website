@@ -303,35 +303,35 @@ function linkAttrs(action) {
 }
 
 const SCENES = {
-  who: "img/hero/hero.jpg",
-  "need-home": "img/bands/supply.jpg",
-  "need-pro": "img/yards/gigharbor.jpg",
-  "need-unsure": "img/hero/hero.jpg",
-  project: "img/bands/supply.jpg",
-  fulfill: "img/hero/hero.jpg",
-  yard: "img/bands/supply.jpg",
-  "yard-outside": "img/hero/hero.jpg",
-  nursery: "img/bands/supply.jpg",
-  other: "img/bands/trucking.jpg",
-  spec: "img/soil/production.jpg",
-  "result-rental": "img/rentals/17g.jpg",
-  "result-trucking": "img/bands/trucking.jpg",
-  "result-soil": "img/bands/soil.jpg",
-  "result-sand": "img/bulk/aggregates.jpg",
+  who: "img/hero/hero.webp",
+  "need-home": "img/bands/supply.webp",
+  "need-pro": "img/yards/gigharbor.webp",
+  "need-unsure": "img/hero/hero.webp",
+  project: "img/bands/supply.webp",
+  fulfill: "img/hero/hero.webp",
+  yard: "img/bands/supply.webp",
+  "yard-outside": "img/hero/hero.webp",
+  nursery: "img/bands/supply.webp",
+  other: "img/bands/trucking.webp",
+  spec: "img/soil/production.webp",
+  "result-rental": "img/rentals/17g.webp",
+  "result-trucking": "img/bands/trucking.webp",
+  "result-soil": "img/bands/soil.webp",
+  "result-sand": "img/bulk/aggregates.webp",
 };
 
 const YARD_PHOTO = {
-  tacoma: "img/yards/tacoma.jpg",
-  gig: "img/yards/gigharbor.jpg",
-  olympia: "img/yards/olympia.jpg",
+  tacoma: "img/yards/tacoma.webp",
+  gig: "img/yards/gigharbor.webp",
+  olympia: "img/yards/olympia.webp",
 };
 
 const PROJECT_PHOTO = {
-  lawn: "img/bulk/soil.jpg",
-  garden: "img/bulk/soil.jpg",
-  drive: "img/bulk/aggregates.jpg",
-  mulch: "img/bulk/mulches.jpg",
-  unsure: "img/bands/supply.jpg",
+  lawn: "img/bulk/soil.webp",
+  garden: "img/bulk/soil.webp",
+  drive: "img/bulk/aggregates.webp",
+  mulch: "img/bulk/mulches.webp",
+  unsure: "img/bands/supply.webp",
 };
 
 function sceneSrc() {
@@ -340,23 +340,33 @@ function sceneSrc() {
     return PROJECT_PHOTO[choice("project")?.id] || SCENES[id];
   }
   if (id === "result-bulk") {
-    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.jpg";
+    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.webp";
   }
   if (id === "result-nursery") {
-    return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.jpg";
+    return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.webp";
   }
-  return SCENES[id] || "img/hero/hero.jpg";
+  return SCENES[id] || "img/hero/hero.webp";
 }
 
 let shown = "a";
 let sceneToken = 0;
+
+function updateSceneImage(image, src) {
+  if (src === SCENES.who) {
+    image.sizes = "100vw";
+    image.srcset = "img/hero/hero-mobile.webp 1050w, img/hero/hero.webp 1800w";
+  } else {
+    image.removeAttribute("srcset");
+  }
+  image.src = src;
+}
 
 function setScene(src) {
   const current = document.getElementById(`hero-${shown}`);
   if (!current || current.dataset.src === src) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
-    current.src = src;
+    updateSceneImage(current, src);
     current.dataset.src = src;
     return;
   }
@@ -365,7 +375,7 @@ function setScene(src) {
   const photos = document.querySelector(".hero-photos");
   if (!next || !photos) return;
   const token = ++sceneToken;
-  next.src = src;
+  updateSceneImage(next, src);
   next.dataset.src = src;
   next.classList.remove("is-settled");
   photos.classList.remove("is-forward", "is-back");
@@ -379,18 +389,6 @@ function setScene(src) {
     photos.classList.remove("is-forward", "is-back");
     next.classList.add("is-settled");
   }, 1150);
-}
-
-function preloadScenes() {
-  const srcs = new Set([
-    ...Object.values(SCENES),
-    ...Object.values(YARD_PHOTO),
-    ...Object.values(PROJECT_PHOTO),
-  ]);
-  srcs.forEach((src) => {
-    const img = new Image();
-    img.src = src;
-  });
 }
 
 function optionButton(opt, i) {
@@ -502,6 +500,7 @@ function openGuide() {
   const hero = document.querySelector(".hero");
   if (!hero || hero.classList.contains("is-open")) return;
   hero.classList.add("is-open");
+  document.getElementById("guide-open")?.setAttribute("aria-expanded", "true");
   firstPaint = false;
   motion = "forward";
   render();
@@ -515,7 +514,8 @@ function closeGuide() {
   motion = "back";
   const hero = document.querySelector(".hero");
   hero?.classList.remove("is-open", "is-started");
-  setScene("img/hero/hero.jpg");
+  setScene(SCENES.who);
+  document.getElementById("guide-open")?.setAttribute("aria-expanded", "false");
   document.getElementById("guide-open")?.focus({ preventScroll: true });
 }
 
@@ -582,6 +582,5 @@ document.addEventListener("DOMContentLoaded", () => {
       buttons[(index - 1 + buttons.length) % buttons.length].focus();
     }
   });
-  preloadScenes();
 });
 })();

@@ -138,7 +138,7 @@ function esc(s) {
 }
 
 function nav(current) {
-  return `<nav class="nav" aria-label="Primary">
+  return `<nav class="nav flagship-nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="../index.html" class="wordmark">WALRATH</a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
@@ -193,12 +193,17 @@ function footer() {
       </div>
     </div>
   </footer>
-  <script src="../app.js"></script>`;
+  <script src="../app.js" defer></script>`;
+}
+
+function localProductPhoto(p) {
+  const filename = `img/catalog/${p.slug}.webp`;
+  return fs.existsSync(filename) ? `../${filename}` : null;
 }
 
 function productCard(p) {
   return `<a class="product-card" href="${esc(p.slug)}.html">
-    <div class="product-card-media">${p.image ? `<img src="${esc(p.thumb || p.image)}" alt="" width="600" height="450" loading="lazy" />` : ""}</div>
+    ${p.image ? `<div class="product-card-media"><img src="${esc(localProductPhoto(p) || p.thumb || p.image)}" alt="" width="600" height="450" loading="lazy" /></div>` : ""}
     <div class="product-card-body">
       <div class="eyebrow">${esc(p.categoryLabel)}</div>
       <h3>${esc(p.name)}</h3>
@@ -217,10 +222,8 @@ function shell({ title, description, body, current }) {
   <meta name="description" content="${esc(description)}" />
   <meta name="theme-color" content="#0D0E10" />
   <link rel="icon" type="image/png" href="../img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../flagship.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -265,9 +268,7 @@ for (const p of cleaned) {
             <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
           </div>
         </div>
-        <div class="product-hero-media">
-          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="1200" height="900" />` : ""}
-        </div>
+        ${p.image ? `<div class="product-hero-media"><img src="${esc(localProductPhoto(p) || p.image)}" alt="${esc(p.name)}" width="1200" height="900" /></div>` : ""}
       </div>
     </div>
     <section class="wrap product-detail" data-reveal>
@@ -314,7 +315,7 @@ for (const p of cleaned) {
 for (const cat of CATEGORIES) {
   const items = cleaned.filter((p) => p.category === cat.id);
   const body = `
-    <section class="catalog-band">
+    <section class="catalog-band catalog-category">
       <div class="wrap">
         <div class="eyebrow">Olympia catalog</div>
         <h1>${esc(cat.title)}</h1>
@@ -340,10 +341,9 @@ for (const cat of CATEGORIES) {
 }
 
 const indexBody = `
-  <section class="catalog-band">
+  <section class="catalog-band catalog-index">
     <div class="wrap">
-      <div class="eyebrow">Walrath Landscape Supply</div>
-      <h1>Olympia catalog</h1>
+          <h1>Olympia catalog</h1>
       <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Review the product here, then order delivery in the live catalog.</p>
       <div class="product-actions">
         <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Open live catalog</a>

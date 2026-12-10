@@ -8,88 +8,42 @@
   <meta name="theme-color" content="#0D0E10" />
   <meta property="og:title" content="TE Walrath — Moving the earth. Equipping the PNW." />
   <meta property="og:description" content="Family owned since 1968. Trucking, soil technologies, and landscape supply out of Tacoma, Washington." />
-  <meta property="og:image" content="img/hero/hero.jpg" />
+  <meta property="og:image" content="img/hero/hero.webp" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="apple-touch-icon" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="flagship.css" />
 </head>
-<body>
+<body class="page-index">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav" aria-label="Primary">
-    <div class="nav-inner">
-      <a href="index.html" class="wordmark" aria-current="page">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-      <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <div class="nav-drop">
-            <a href="about.html">About Us</a>
-            <div class="nav-menu">
-              <a href="about.html">Our Story</a>
-              <a href="meet-the-team.html">Meet the Team</a>
-              <a href="join.html">Join the Team</a>
-            </div>
-          </div>
-          <div class="nav-drop">
-            <a href="trucking.html">Trucking</a>
-            <div class="nav-menu">
-              <a href="trucking.html#equipment">Equipment Handling</a>
-              <a href="trucking.html#hauling">Material Hauling</a>
-              <a href="trucking.html#specialty">Specialty Services</a>
-            </div>
-          </div>
-          <div class="nav-drop">
-            <a href="soil.html">Specialty Materials</a>
-            <div class="nav-menu">
-              <a href="soil.html">Soil Technologies</a>
-              <a href="sand.html">Sand Products</a>
-            </div>
-          </div>
-          <div class="nav-drop">
-            <a href="supply.html">Landscape Supply &amp; Nursery</a>
-            <div class="nav-menu">
-              <a href="supply.html#yards">Gig Harbor</a>
-              <a href="supply.html#yards">Tacoma</a>
-              <a href="supply.html#yards">Olympia</a>
-              <a href="olympia/index.html">Olympia product catalog</a>
-              <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
-              <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
-            </div>
-          </div>
-          <div class="nav-drop order">
-            <a class="order-link" href="supply.html#order">Order Home Delivery</a>
-            <div class="nav-menu">
-              <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor catalog</a>
-              <a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma catalog</a>
-              <a href="olympia/index.html">Olympia catalog</a>
-              <a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia live order</a>
-            </div>
-          </div>
-        </div>
-        <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
-      </div>
-    </div>
-  </nav>
+  <nav class="nav flagship-nav" aria-label="Primary"><div class="nav-inner">
+      <a href="index.html" class="wordmark" aria-label="Walrath home">WALRATH</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-panel" id="nav-panel"><div class="nav-links">
+        <a href="trucking.html">Trucking</a>
+        <a href="soil.html">Soil Technologies</a>
+        <a href="supply.html">Landscape Supply</a>
+        <a href="about.html">About</a>
+        <a href="join.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div><a class="nav-order" href="supply.html#order">Order delivery <span aria-hidden="true">↗</span></a></div>
+    </div></nav>
 
   <main id="main">
-    <header class="hero" id="start">
+<header class="hero" id="start">
       <div class="hero-photos" aria-hidden="true">
-        <img class="hero-img is-on is-settled" id="hero-a" data-src="img/hero/hero.jpg" src="img/hero/hero.jpg" alt="" width="1600" height="900" fetchpriority="high" />
+        <img class="hero-img is-on is-settled" id="hero-a" data-src="img/hero/hero.webp" src="img/hero/hero.webp" srcset="img/hero/hero-mobile.webp 1050w, img/hero/hero.webp 1800w" sizes="100vw" alt="" width="1800" height="1201" fetchpriority="high" />
         <img class="hero-img" id="hero-b" alt="" width="1600" height="900" />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-ui">
         <div class="hero-intro" id="hero-intro">
-          <div class="hero-kicker">Landscape supply</div>
+
           <h1>Moving the earth.<br />Equipping the PNW.</h1>
           <p class="hero-lede">Family owned since 1968. Bulk materials, plants, and delivery from Tacoma, Gig Harbor, and Olympia.</p>
-          <button type="button" class="btn btn-primary hero-start" id="guide-open">Don’t know where to start?</button>
+          <button type="button" class="btn btn-primary hero-start" id="guide-open" aria-controls="hero-guide" aria-expanded="false">Don’t know where to start?</button>
         </div>
         <div class="hero-guide" id="hero-guide">
           <div class="hero-copy guide-copy" id="guide-copy">
@@ -113,72 +67,24 @@
           </div>
         </div>
       </div>
+      <a class="hero-down" href="#operations">Explore Walrath <span aria-hidden="true">↓</span></a>
     </header>
 
-    <section class="overview" data-reveal>
-      <div class="wrap overview-grid">
-        <div>
-          <div class="eyebrow">Walrath Solutions</div>
-          <h2>Trucking, specialty materials, and landscape supply — one family company out of Tacoma, Washington.</h2>
-        </div>
-        <div>
-          <p>Started in 1968 by Tom Sr. as an owner/operator, then joined in 1987 by Tom Jr., who now runs the company with his own family. Walrath operates with over 120 employees at the main branch, three bulk material yards, three nursery locations, and a specialty soil blending facility — serving the greater Puget Sound, including Tacoma, Gig Harbor, Olympia, and the greater Seattle area.</p>
-          <div class="stats">
-            <div>
-              <div class="stat-v">1968</div>
-              <div class="stat-k">Family owned since</div>
-            </div>
-            <div>
-              <div class="stat-v">120+</div>
-              <div class="stat-k">Employees</div>
-            </div>
-            <div>
-              <div class="stat-v">3</div>
-              <div class="stat-k">Bulk yards</div>
-            </div>
-            <div>
-              <div class="stat-v">3</div>
-              <div class="stat-k">Nursery locations</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="home-cards wrap" data-reveal>
-      <a class="home-card" href="trucking.html">
-        <div class="home-card-img"><img src="img/bands/trucking.jpg" alt="" width="800" height="500" /></div>
-        <div class="home-card-body">
-          <div class="eyebrow">Founded 1968</div>
-          <h2>Trucking</h2>
-          <p>Hauling bulk materials, equipment, poles, and specialty loads across western Washington.</p>
-        </div>
-      </a>
-      <a class="home-card" href="soil.html">
-        <div class="home-card-img"><img src="img/bands/soil.jpg" alt="" width="800" height="500" /></div>
-        <div class="home-card-body">
-          <div class="eyebrow">Specialty materials</div>
-          <h2>Soil Technologies</h2>
-          <p>Green roof media, stormwater soils, and custom blends for engineers and architects.</p>
-        </div>
-      </a>
-      <a class="home-card" href="sand.html">
-        <div class="home-card-img"><img src="img/bulk/aggregates.jpg" alt="" width="800" height="500" /></div>
-        <div class="home-card-body">
-          <div class="eyebrow">Specialty materials</div>
-          <h2>Sand Products</h2>
-          <p>Golf course and sports-field sands — fairway, green, divot, and infield mixes.</p>
-        </div>
-      </a>
-      <a class="home-card" href="supply.html">
-        <div class="home-card-img"><img src="img/bands/supply.jpg" alt="" width="800" height="500" /></div>
-        <div class="home-card-body">
-          <div class="eyebrow">Retail</div>
-          <h2>Landscape Supply &amp; Nursery</h2>
-          <p>Bulk materials and nursery plants in Gig Harbor, Tacoma, and Olympia. Home delivery available.</p>
-        </div>
-      </a>
-    </section>
+<section class="home-intro wrap" id="operations">
+  <h2>One family company.<br>Three ways to get the job done.</h2>
+  <div><p>From our Tacoma truck yard to our blending facilities and public supply yards, Walrath moves and makes the materials that go into projects across the Puget Sound.</p><a class="inline-cta" href="about.html">Our story <span aria-hidden="true">↗</span></a></div>
+</section>
+<section class="home-haul">
+  <figure class="photo-cut" data-cut><img src="img/field/loader.webp" alt="Walrath dump truck being loaded on a job site" width="1400" height="934" loading="lazy" decoding="async"></figure>
+  <div class="wrap home-haul-copy"><div><h2>Trucking</h2><p>Bulk materials, equipment, timber and specialty loads. Give dispatch the job details and we’ll help match the truck and trailer to the work.</p></div><a class="btn btn-ghost" href="trucking.html">Explore trucking</a></div>
+</section>
+<div class="wrap home-pair">
+  <section><figure class="photo-cut" data-cut><img src="img/field/screening.webp" alt="Equipment screening material at a Walrath production site" width="1000" height="750" loading="lazy" decoding="async"></figure><h2>Soil Technologies</h2><p>Custom blends for stormwater, rooftops, sports fields and landscape projects.</p><a class="inline-cta" href="soil.html">Explore soil technologies <span aria-hidden="true">↗</span></a> <a class="inline-cta" href="sand.html">Sand products <span aria-hidden="true">↗</span></a></section>
+  <section><figure class="photo-cut" data-cut><img src="img/field/nursery.webp" alt="Plants and flowers at a Walrath nursery" width="1120" height="748" loading="lazy" decoding="async"></figure><h2>Landscape Supply</h2><p>Bulk materials and nursery plants in Tacoma, Gig Harbor and Olympia. Pickup and home delivery available.</p><a class="inline-cta" href="supply.html">Find your yard <span aria-hidden="true">↗</span></a></section>
+</div>
+<section class="home-history"><div class="wrap home-history-inner"><figure class="photo-cut" data-cut><img src="img/field/truck-portrait.webp" alt="Red Walrath truck photographed at a work site" width="1400" height="934" loading="lazy" decoding="async"></figure><div><p class="date-stamp">Since 1968</p><h2>It started with one log truck.</h2><p>Tom Sr. drove. Marlene kept the books. Tom Jr. joined his father behind the wheel in 1987. The business grew from there.</p><a class="btn btn-outline" href="about.html">Get to know Walrath</a></div></div></section>
+<section class="closing"><div class="wrap closing-inner"><h2>What are you working on?</h2><div><p>Tell us what you need to move or what materials you’re looking for. We’ll help you find the right team.</p><a class="btn btn-primary" href="contact.html">Contact Walrath</a></div></div></section>
   </main>
 
   <footer class="site-footer">
@@ -187,7 +93,7 @@
         <div>
           <div class="footer-brand">WALRATH</div>
           <p class="footer-blurb">TE Walrath Trucking, Inc. — trucking, soil technologies, and landscape supply out of Tacoma, Washington. Family owned and operated since 1968.</p>
-          <div class="footer-line">Main Office (253) 531-7499</div>
+          <a class="footer-line" href="tel:2535317499">Main Office (253) 531-7499</a>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
           <button type="button" class="login-btn" id="login-btn">Contractor login</button>
@@ -224,7 +130,8 @@
           <div class="footer-links">
             <a href="about.html">About Us</a>
             <a href="supply.html#calc">Cubic Yard Calculator</a>
-            <a href="supply.html#yards">Contact Us</a>
+            <a href="join.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
           </div>
         </div>
       </div>
