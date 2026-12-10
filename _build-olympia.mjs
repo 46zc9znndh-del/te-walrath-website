@@ -23,10 +23,12 @@ function cleanText(value) {
 }
 
 function pickImage(images) {
+  // The live catalog uses the Walrath monogram when a product has no photo.
+  const productImages = images.filter((url) => !url.includes("d895bbbf-592f-49fb-23e7-cbefd9f05100"));
   const preferred =
-    images.find((u) => /width=1000/.test(u)) ||
-    images.find((u) => /width=800/.test(u)) ||
-    images.find((u) => !/width=80|width=10/.test(u));
+    productImages.find((u) => /width=1000/.test(u)) ||
+    productImages.find((u) => /width=800/.test(u)) ||
+    productImages.find((u) => !/width=80|width=10/.test(u));
   return preferred ? preferred.replace(/width=\d+,height=\d+/, "width=1200,height=900") : "";
 }
 
