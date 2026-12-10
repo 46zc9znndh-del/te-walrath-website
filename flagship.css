@@ -164,7 +164,8 @@ html { scroll-padding-top: 95px; }
 .supply-page .band-content h1 { font-size: var(--wal-heading); font-weight: 650; letter-spacing: -.05em; }
 .supply-page .bulk-grid { gap: 1rem; background: none; }
 .supply-page .yard-stock span { border-radius: 0; background: transparent; }
-.supply-page .rental-grid img { object-fit: contain; background: #e8e5df; }
+.rental-tile .thumb .rental-photo-35g { object-position: center 62%; }
+.rental-tile .thumb .rental-photo-333g { object-position: center 58%; }
 .sand-apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wal-gap); }
 .sand-apps > div { border-top: 1px solid var(--wal-line); padding-top: 1.25rem; }
 .role-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--wal-gap); margin-block: 2rem; }
