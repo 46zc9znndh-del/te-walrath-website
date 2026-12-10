@@ -6,8 +6,7 @@ const YARDS = {
     addr: "4810 Portland Ave E, Tacoma, WA 98404",
     phone: "(253) 472-1252",
     tel: "tel:2534721252",
-    catalog: "https://tacoma.tewalrath.com/catalog",
-    login: "https://tacoma.tewalrath.com",
+    catalog: "tacoma-catalog.html",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
     note: "Serving since 2000. Hours are on Google. Bagged mulch, compost, and soil in 40–50 lb bags; select aggregates in 50–60 lb bags.",
   },
@@ -17,8 +16,7 @@ const YARDS = {
     addr: "4521 56th St NW, Gig Harbor, WA 98335",
     phone: "(253) 858-8184",
     tel: "tel:2538588184",
-    catalog: "https://gigharbor.tewalrath.com/catalog",
-    login: "https://gigharbor.tewalrath.com",
+    catalog: "gigharbor-catalog.html",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
     note: "Since 2014. Bulk materials, nursery, hardscape, and the only equipment rental.",
   },
@@ -28,8 +26,7 @@ const YARDS = {
     addr: "9418 Old Highway 99 SE, Olympia, WA 98501",
     phone: "(360) 754-3722",
     tel: "tel:3607543722",
-    catalog: "https://olympia.tewalrath.com/catalog",
-    login: "https://olympia.tewalrath.com",
+    catalog: "olympia/index.html",
     maps: "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
     note: "Serving since 2023. Hours are on Google.",
   },
@@ -136,7 +133,7 @@ const steps = {
   "yard-outside": {
     key: "yard",
     question: "Which catalog should we open?",
-    help: "Delivery may still be available. The yard confirms the zone and the truck in its catalog.",
+    help: "Delivery may still be available. Confirm your address and truck options when ordering.",
     options: [
       { id: "tacoma", label: "Tacoma catalog", summary: "Tacoma catalog", next: "result-bulk" },
       { id: "gig", label: "Gig Harbor catalog", summary: "Gig Harbor catalog", next: "result-bulk" },
@@ -193,7 +190,7 @@ function bulkCopy(yard) {
     : "";
   const load = isDelivery() ? " We deliver any size load." : "";
   const pro = isContractor()
-    ? " Delivery zones and contractor account login are in that yard’s catalog."
+    ? " Use the selected yard’s ordering link to verify your delivery zone."
     : "";
   return `${project}${load}${zone}${pro} ${yard.name} — ${yard.area}.`;
 }
@@ -240,7 +237,7 @@ function results() {
       place: "Soil Technologies",
       meta: "Not a retail yard order",
       primary: {
-        href: "https://soiltech.tewalrath.com/",
+        href: "soil.html",
         label: "Soil Technologies",
         external: true,
       },

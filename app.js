@@ -84,7 +84,6 @@ const state = {
   len: 24,
   wid: 14,
   depth: 3,
-  login: false,
 };
 
 function cubicYards(len, wid, depthIn) {
@@ -325,22 +324,48 @@ document.addEventListener("DOMContentLoaded", () => {
   bindSlider("wid", "wid");
   bindSlider("depth", "depth");
 
-  const loginBtn = document.getElementById("login-btn");
-  if (loginBtn) {
-    loginBtn.setAttribute("aria-controls", "login-panel");
-    loginBtn.setAttribute("aria-expanded", "false");
-    loginBtn.addEventListener("click", () => {
-      state.login = !state.login;
-      loginBtn.setAttribute("aria-expanded", String(state.login));
-      document.getElementById("login-panel").classList.toggle("is-open", state.login);
-    });
-  }
-
   updateClock();
   renderYard();
   renderCalc();
   setupCuts();
   setupFleet();
   setupInquiry();
+  setupCatalog();
+  setupApplication();
   if (document.getElementById("yard-clock")) setInterval(updateClock, 60000);
 });
+
+function setupCatalog() {
+  const catalog = document.querySelector("[data-catalog]");
+  if (!catalog) return;
+  const search = catalog.querySelector("[data-catalog-search]");
+  const status = catalog.querySelector("[data-catalog-status]");
+  const groups = [...catalog.querySelectorAll("[data-catalog-group]")];
+  const products = groups.flatMap((group) => [...group.querySelectorAll(".yard-product")]);
+  catalog.querySelector(".catalog-controls").hidden = false;
+  search.addEventListener("input", () => {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let matches = 0;
+    products.forEach((product) => {
+      const label = product.querySelector("h3").textContent.toLowerCase();
+      const visible = terms.every((term) => label.includes(term));
+      product.hidden = !visible;
+      if (visible) matches += 1;
+    });
+    groups.forEach((group) => {
+      group.hidden = !group.querySelector(".yard-product:not([hidden])");
+      const link = catalog.querySelector(`.catalog-jump a[href="#${group.id}"]`);
+      link.hidden = group.hidden;
+    });
+    status.textContent = matches === 1 ? "1 material found" : `${matches} materials found`;
+  });
+}
+
+function setupApplication() {
+  const details = document.querySelector("[data-job-form]");
+  if (!details) return;
+  const frame = details.querySelector("iframe");
+  details.addEventListener("toggle", () => {
+    if (details.open && !frame.hasAttribute("src")) frame.src = frame.dataset.src;
+  });
+}

@@ -177,7 +177,7 @@ function footer() {
             <a href="mulch.html">Mulches &amp; Ground Cover</a>
             <a href="sand-gravel.html">Sand &amp; Gravel</a>
             <a href="soil-amendments.html">Soils &amp; Amendments</a>
-            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Order on BDP</a>
+            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Secure ordering ↗</a>
           </div>
         </div>
         <div>
@@ -267,7 +267,7 @@ for (const p of cleaned) {
           <h1>${esc(p.name)}</h1>
           ${p.description ? `<p class="product-lead">${esc(p.description)}</p>` : ""}
           <div class="product-actions">
-            <a class="btn btn-primary" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Order delivery</a>
+            <a class="btn btn-primary" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Price &amp; order ↗</a>
             <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
           </div>
         </div>
@@ -288,7 +288,7 @@ for (const p of cleaned) {
           <p>${esc(CATALOG.address)}</p>
           <p><a href="${CATALOG.tel}">${CATALOG.phone}</a></p>
           <div class="product-aside-actions">
-            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Open in Olympia catalog</a>
+            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Price &amp; order ↗</a>
             <a class="btn btn-outline" href="${CATALOG.maps}" target="_blank" rel="noopener">Directions</a>
             <a class="btn btn-outline" href="../supply.html#calc">How much do I need?</a>
           </div>
@@ -349,7 +349,7 @@ const indexBody = `
           <h1>Olympia catalog</h1>
       <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Review the product here, then order delivery in the live catalog.</p>
       <div class="product-actions">
-        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Open live catalog</a>
+        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Secure ordering ↗</a>
         <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
       </div>
     </div>
