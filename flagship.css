@@ -321,3 +321,18 @@ html { scroll-padding-top: 95px; }
 .site-footer :is(.footer-line.muted,.footer-col-title,.footer-bottom) { color: #5b5b55; }
 .product-hero-copy .eyebrow { color: #ffa294; }
 .yard-note a { text-decoration: underline; text-underline-offset: .18em; }
+
+.section-body.wrap { padding-inline: var(--pad); }
+.soil-page .photo-frame { aspect-ratio: auto; min-height: 0; }
+.soil-page .photo-frame img { display: block; }
+.soil-page .photo-caption { position: static; background: var(--wal-dark); padding: 1rem; }
+
+@media (max-width: 640px) {
+  .soil-page .photo-frame { position: relative; }
+  .trucking-lead figure, .about-lead figure { aspect-ratio: 1400 / 934; }
+  .trucking-lead figure img, .about-lead figure img { height: 100%; }
+  .supply-page .band { height: min(66svh, 570px); min-height: 430px; }
+  .supply-page .band-content { justify-content: end; padding-bottom: 1.85rem; }
+  .supply-page .band p { margin-top: .85rem; color: #fff; }
+  .supply-page .band-scrim { background: linear-gradient(180deg, transparent 24%, rgba(13,14,16,.94) 100%); }
+}
