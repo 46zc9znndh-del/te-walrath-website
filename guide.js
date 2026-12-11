@@ -209,12 +209,11 @@ function results() {
       meta: `${yard.addr} · ${yard.phone}`,
       calc: true,
       primary: {
-        href: isDelivery() ? yard.deliveryCatalog : yard.catalog,
-        label: isDelivery() ? "Order home delivery" : "View this yard’s catalog",
-        external: isDelivery(),
+        href: yard.catalog,
+        label: "Browse this yard’s materials",
       },
       secondary: isDelivery()
-        ? { href: yard.tel, label: `Call ${yard.phone}` }
+        ? { href: yard.deliveryCatalog, label: "Order directly with Bulk Delivery PRO", external: true }
         : { href: yard.maps, label: "Directions", external: true },
     },
     "result-nursery": nurseryResult(),

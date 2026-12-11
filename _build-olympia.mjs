@@ -157,9 +157,9 @@ function nav(current) {
         <details class="buy-menu">
           <summary class="nav-order">Buy</summary>
           <div class="buy-links">
-            <a href="https://tacoma.tewalrath.com/catalog">Tacoma</a>
-            <a href="https://gigharbor.tewalrath.com/catalog">Gig Harbor</a>
-            <a href="https://olympia.tewalrath.com/catalog">Olympia</a>
+            <a href="../tacoma-catalog.html">Tacoma</a>
+            <a href="../gigharbor-catalog.html">Gig Harbor</a>
+            <a href="../olympia/index.html">Olympia</a>
           </div>
         </details>
       </div>
@@ -184,7 +184,7 @@ function footer() {
             <a href="mulch.html">Mulches &amp; Ground Cover</a>
             <a href="sand-gravel.html">Sand &amp; Gravel</a>
             <a href="soil-amendments.html">Soils &amp; Amendments</a>
-            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Secure ordering ↗</a>
+            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Order directly with Bulk Delivery PRO ↗</a>
           </div>
         </div>
         <div>
@@ -354,9 +354,9 @@ const indexBody = `
   <section class="catalog-band catalog-index">
     <div class="wrap">
           <h1>Olympia catalog</h1>
-      <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Review the product here, then order delivery in the live catalog.</p>
+      <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Browse products here, then use Bulk Delivery PRO to check availability and schedule delivery.</p>
       <div class="product-actions">
-        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Secure ordering ↗</a>
+        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Order directly with Bulk Delivery PRO ↗</a>
         <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
       </div>
     </div>
