@@ -74,7 +74,6 @@ html { scroll-padding-top: 95px; }
 .inline-cta:hover { color: var(--ink); }
 .photo-cut { margin: 0; min-width: 0; overflow: hidden; }
 .photo-cut img { display: block; width: 100%; height: auto; }
-.photo-cut figcaption { padding-top: .7rem; color: var(--muted); font-size: .8rem; }
 
 .home-haul { position: relative; color: white; background: var(--wal-dark); }
 .home-haul figure img { height: clamp(300px, 51vw, 670px); object-fit: cover; object-position: 50% 53%; }
@@ -183,14 +182,6 @@ html { scroll-padding-top: 95px; }
 .contact-office hr { border: 0; border-top: 1px solid var(--wal-line); margin-block: 1.8rem; }
 .contact-number { font-size: clamp(1.15rem,2vw,1.75rem); font-weight: 700; }
 .inquiry { background: var(--wal-paper); padding: clamp(1.2rem,4vw,3rem); }
-.inquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.15rem; margin-block: 1.5rem; }
-.inquiry-fields label { display: grid; align-content: start; gap: .4rem; font-weight: 650; font-size: .9rem; }
-.inquiry-fields label span { display: contents; font-weight: 400; }
-.inquiry-fields .wide { grid-column: 1 / -1; }
-.inquiry-fields :is(input,textarea) { min-width: 0; width: 100%; padding: .65rem .75rem; min-height: 46px; border-radius: 0; border: 1px solid #8c8983; background: white; color: var(--ink); font: inherit; font-weight: 400; }
-.inquiry-fields textarea { resize: vertical; }
-#haul-status:empty { display: none; }
-#haul-form + a { margin-top: 1rem; }
 
 .catalog-band { background: var(--wal-paper); }
 .catalog-band h1, .product-hero h1 { font-weight: 650; letter-spacing: -.055em; }
@@ -248,7 +239,6 @@ html { scroll-padding-top: 95px; }
   .supply-page .band img { object-position: 50% 47%; }
   .supply-page .bulk-grid { grid-template-columns: 1fr; }
   .supply-page .bulk-tile { aspect-ratio: 16 / 8; }
-  .inquiry-fields { grid-template-columns: minmax(0,1fr); }
 }
 
 .order-strip { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.25rem; align-items: end; border-bottom: 1px solid var(--wal-line); padding-bottom: 2rem; margin-bottom: 2rem; }
@@ -283,7 +273,6 @@ html { scroll-padding-top: 95px; }
 .hero.is-open .hero-down { display: none; }
 .about-lead .split-copy { border-left: clamp(6px,1.3vw,18px) solid var(--accent); }
 .about-lead figure { position: relative; }
-.about-lead figcaption { position: absolute; bottom: 0; right: 0; background: #171817; color: white; padding: .5rem .75rem; }
 .soil-lead { grid-template-columns: 1fr; }
 .soil-lead figure { min-height: 0; max-height: 550px; }
 .soil-lead figure img { aspect-ratio: 2.65 / 1; object-position: 50% 52%; }
@@ -326,7 +315,6 @@ html { scroll-padding-top: 95px; }
 .section-body.wrap { padding-inline: var(--pad); }
 .soil-page .photo-frame { aspect-ratio: auto; min-height: 0; }
 .soil-page .photo-frame img { display: block; }
-.soil-page .photo-caption { position: static; background: var(--wal-dark); padding: 1rem; }
 
 @media (max-width: 640px) {
   .soil-page .photo-frame { position: relative; }
@@ -375,11 +363,6 @@ html { scroll-padding-top: 95px; }
 
 /* Monochrome directional arrows, independent of emoji fonts. */
 .inline-cta { align-items:center; gap:.55em; padding-block:.25rem; border-bottom:0; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.35em; }
-.inline-cta > span[aria-hidden="true"], .nav-order > span[aria-hidden="true"] { display:inline-block; position:relative; width:1em; height:1em; flex:0 0 1em; font-size:.85em; color:inherit; vertical-align:-.1em; overflow:hidden; text-indent:-9999px; transition:transform .2s ease; }
-.inline-cta > span[aria-hidden="true"]::before, .nav-order > span[aria-hidden="true"]::before { content:""; position:absolute; left:10%; right:12%; top:50%; border-top:1.5px solid currentColor; }
-.inline-cta > span[aria-hidden="true"]::after, .nav-order > span[aria-hidden="true"]::after { content:""; position:absolute; width:42%; height:42%; right:12%; top:50%; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor; transform:translateY(-50%) rotate(45deg); }
-.inline-cta:hover > span[aria-hidden="true"], .nav-order:hover > span[aria-hidden="true"] { transform:translateX(3px); }
-@media (prefers-reduced-motion:reduce) { .inline-cta > span[aria-hidden="true"], .nav-order > span[aria-hidden="true"] { transition:none; } }
 
 /* Client review: exact calculator fields and restrained motion. */
 .calc-exact { width: 6rem; max-width:100%; font:inherit; padding:.35rem .5rem; border:1px solid #77736d; background:transparent; color:inherit; border-radius:0; }
@@ -467,16 +450,6 @@ html { scroll-padding-top: 95px; }
   margin-top: 2rem;
   padding-top: 2rem;
   border-top: 1px solid var(--wal-line);
-}
-.inquiry-fields select {
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: .65rem .75rem;
-  background: white;
-  color: var(--ink);
-  border: 1px solid #8c8983;
-  font: inherit;
 }
 
 .order-yards {

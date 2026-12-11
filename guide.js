@@ -391,7 +391,7 @@ function setScene(src) {
 }
 
 function optionButton(opt, i) {
-  return `<button type="button" class="guide-option" data-index="${i}"><span class="guide-label">${opt.label}</span><span class="guide-go" aria-hidden="true">→</span></button>`;
+  return `<button type="button" class="guide-option" data-index="${i}"><span class="guide-label">${opt.label}</span></button>`;
 }
 
 let motion = "forward";

@@ -224,35 +224,6 @@ function setupFleet() {
   window.addEventListener("hashchange", syncHash);
 }
 
-function setupInquiry() {
-  const form = document.getElementById("haul-form");
-  if (!form) return;
-  form.hidden = false;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const details = new FormData(form);
-    const fields = [
-      ["name", "Contact"], ["company", "Company"], ["pickup", "Pickup"],
-      ["delivery", "Delivery"], ["material", "Material or equipment"],
-      ["date", "Target date"], ["notes", "Quantity, weight or site access"],
-    ];
-    const body = fields.flatMap(([name, label]) => {
-      const value = details.get(name).trim();
-      return value ? [`${label}: ${value}`] : [];
-    }).join("\r\n");
-    const href = `mailto:support@tewalrath.com?subject=Transportation%20inquiry&body=${encodeURIComponent(body)}`;
-    openInquiryDraft(form, href);
-  });
-}
-
-function openInquiryDraft(form, href) {
-  const draft = document.createElement("a");
-  draft.href = href;
-  draft.textContent = "Open the draft again";
-  form.querySelector('[role="status"]').replaceChildren("Review and send the draft in your email app. ", draft);
-  draft.click();
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");
   const toggle = document.getElementById("nav-toggle");
@@ -341,7 +312,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCalc();
   setupCuts();
   setupFleet();
-  setupInquiry();
   setupCatalog();
   setupApplication();
 
