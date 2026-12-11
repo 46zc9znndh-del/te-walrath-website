@@ -380,3 +380,12 @@ html { scroll-padding-top: 95px; }
 .inline-cta > span[aria-hidden="true"]::after, .nav-order > span[aria-hidden="true"]::after { content:""; position:absolute; width:42%; height:42%; right:12%; top:50%; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor; transform:translateY(-50%) rotate(45deg); }
 .inline-cta:hover > span[aria-hidden="true"], .nav-order:hover > span[aria-hidden="true"] { transform:translateX(3px); }
 @media (prefers-reduced-motion:reduce) { .inline-cta > span[aria-hidden="true"], .nav-order > span[aria-hidden="true"] { transition:none; } }
+
+/* Client review: exact calculator fields and restrained motion. */
+.calc-exact { width: 6rem; max-width:100%; font:inherit; padding:.35rem .5rem; border:1px solid #77736d; background:transparent; color:inherit; border-radius:0; }
+@media (prefers-reduced-motion:no-preference) {
+ .fleet-tabs + * .is-current, .yard-product:not([hidden]) { animation:wal-review-enter .32s ease-out both; }
+ .yard-product img, .photo-cut img { transition:transform .45s ease; }
+ .yard-product:hover img { transform:scale(1.025); }
+ @keyframes wal-review-enter { from {opacity:.7;transform:translateY(5px)} to {opacity:1;transform:translateY(0)} }
+}
