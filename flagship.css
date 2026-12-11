@@ -19,6 +19,10 @@ html { scroll-padding-top: 95px; }
 .flagship-nav .nav-links { gap: clamp(.8rem, 1.6vw, 1.7rem); font: 600 .86rem Archivo, sans-serif; letter-spacing: 0; }
 .flagship-nav .nav-links a { padding: 9px 0; }
 .flagship-nav .nav-links a[aria-current] { box-shadow: 0 2px 0 var(--accent); }
+
+@media (width > 900px) {
+  .flagship-nav .nav-inner { max-width: none; }
+}
 .nav-order { color: white; background: var(--accent); padding: .86rem 1rem; font-size: .82rem; font-weight: 650; white-space: nowrap; }
 .nav-order:hover { color: white; background: var(--accent-hover); }
 .hero-down { position: absolute; z-index: 4; bottom: 25px; right: var(--pad); color: white; background: #171817; padding: .65rem .9rem; font-size: .82rem; }
