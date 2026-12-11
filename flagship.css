@@ -419,6 +419,7 @@ html { scroll-padding-top: 95px; }
   }
 }
 
+.trucking-media { position: relative; }
 .trucking-media video {
   position: absolute;
   inset: 0;
@@ -426,15 +427,21 @@ html { scroll-padding-top: 95px; }
   height: 100%;
   object-fit: cover;
 }
-.service-map { margin-block: 1rem; }
-.service-map summary { cursor: pointer; padding-block: .5rem; }
-.service-map a { text-decoration: underline; }
-.service-map iframe {
-  display: block;
-  width: 100%;
-  height: clamp(230px, 36vw, 430px);
-  margin-top: .8rem;
-  border: 1px solid var(--wal-line);
+.trucking-actions { column-gap: 1.5rem; row-gap: .5rem; }
+.trucking-actions .inline-cta { min-height: 44px; }
+
+@media (max-width: 640px) {
+  .trucking-lead .trucking-media {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    align-self: start;
+  }
+  .trucking-lead .trucking-media img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+  .trucking-media video { object-fit: contain; }
 }
 .soil-page .handling-item h3 a { text-decoration: underline; text-underline-offset: .2em; }
 

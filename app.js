@@ -315,14 +315,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCatalog();
   setupApplication();
 
-  const serviceMap = document.querySelector("[data-service-map]");
-  serviceMap?.addEventListener("toggle", () => {
-    if (!serviceMap.open || serviceMap.querySelector("iframe")) return;
-    const frame = document.createElement("iframe");
-    frame.title = "Western Washington and surrounding region";
-    frame.src = "https://maps.google.com/maps?q=Western%20Washington&z=7&output=embed";
-    serviceMap.append(frame);
-  });
   if (document.getElementById("yard-clock")) setInterval(updateClock, 60000);
 });
 
