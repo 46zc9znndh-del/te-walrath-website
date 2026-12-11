@@ -83,7 +83,7 @@
           <button type="button" class="yard-tab is-active" data-index="0" role="tab">Tacoma</button>
           <button type="button" class="yard-tab" data-index="1" role="tab">Gig Harbor</button>
           <button type="button" class="yard-tab" data-index="2" role="tab">Olympia</button>
-          <button type="button" class="yard-tab" data-index="3" role="tab">NE Tacoma</button>
+          
         </div>
         <div class="two-col yard-detail" id="yard-panel">
           <div>
@@ -127,6 +127,7 @@
                   <span class="value" id="len-display">24 ft</span>
                 </div>
                 <input id="len" type="range" min="1" max="200" step="1" value="24" aria-label="Length in feet" />
+                <input class="calc-exact" id="len-exact" type="number" min="1" max="200" step="1" value="24" required aria-label="Exact length in feet" />
               </div>
               <div>
                 <div class="slider-head">
@@ -134,6 +135,7 @@
                   <span class="value" id="wid-display">14 ft</span>
                 </div>
                 <input id="wid" type="range" min="1" max="200" step="1" value="14" aria-label="Width in feet" />
+                <input class="calc-exact" id="wid-exact" type="number" min="1" max="200" step="1" value="14" required aria-label="Exact width in feet" />
               </div>
               <div>
                 <div class="slider-head">
@@ -141,6 +143,7 @@
                   <span class="value" id="depth-display">3 in</span>
                 </div>
                 <input id="depth" type="range" min="1" max="24" step="0.5" value="3" aria-label="Depth in inches" />
+                <input class="calc-exact" id="depth-exact" type="number" min="1" max="24" step="0.5" value="3" required aria-label="Exact depth in inches" />
               </div>
             </div>
           </div>
@@ -207,7 +210,7 @@
           <a class="footer-line" href="tel:2535317499">Main Office (253) 531-7499</a>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
-          <a class="login-btn" href="accounts.html">Contractor and customer accounts</a>
+          
         </div>
         <div>
           <div class="footer-col-title">Divisions</div>
