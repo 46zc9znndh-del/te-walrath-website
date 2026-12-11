@@ -7,6 +7,7 @@ const YARDS = {
     phone: "(253) 472-1252",
     tel: "tel:2534721252",
     catalog: "tacoma-catalog.html",
+    deliveryCatalog: "https://tacoma.tewalrath.com/catalog",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
     note: "Serving since 2000. Hours are on Google. Bagged mulch, compost, and soil in 40–50 lb bags; select aggregates in 50–60 lb bags.",
   },
@@ -17,6 +18,7 @@ const YARDS = {
     phone: "(253) 858-8184",
     tel: "tel:2538588184",
     catalog: "gigharbor-catalog.html",
+    deliveryCatalog: "https://gigharbor.tewalrath.com/catalog",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
     note: "Since 2014. Bulk materials, nursery, hardscape, and the only equipment rental.",
   },
@@ -27,6 +29,7 @@ const YARDS = {
     phone: "(360) 754-3722",
     tel: "tel:3607543722",
     catalog: "olympia/index.html",
+    deliveryCatalog: "https://olympia.tewalrath.com/catalog",
     maps: "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
     note: "Serving since 2023. Hours are on Google.",
   },
@@ -206,9 +209,9 @@ function results() {
       meta: `${yard.addr} · ${yard.phone}`,
       calc: true,
       primary: {
-        href: yard.catalog,
+        href: isDelivery() ? yard.deliveryCatalog : yard.catalog,
         label: isDelivery() ? "Order home delivery" : "View this yard’s catalog",
-        external: true,
+        external: isDelivery(),
       },
       secondary: isDelivery()
         ? { href: yard.tel, label: `Call ${yard.phone}` }
