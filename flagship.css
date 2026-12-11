@@ -503,3 +503,24 @@ html { scroll-padding-top: 95px; }
 @media (max-width: 760px) {
   .order-yards { grid-template-columns: 1fr; }
 }
+
+.sports-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.5rem;
+}
+.sports-gallery figure { margin: 0; }
+.sports-gallery figure:first-child { grid-column: 1 / -1; }
+.sports-gallery img { display: block; width: 100%; height: auto; }
+.sand-apps h2 a { text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 640px) {
+  .sports-gallery { grid-template-columns: 1fr; }
+}
+.delivery-faq details {
+  border-top: 1px solid var(--wal-line);
+  padding-block: .85rem;
+}
+.delivery-faq summary { cursor: pointer; font-weight: 650; }
+.delivery-faq p { margin: .6rem 0 0; }
+.delivery-faq p a { text-decoration: underline; }

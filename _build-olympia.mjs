@@ -149,7 +149,7 @@ function nav(current) {
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links">
           <a href="../trucking.html">Trucking</a>
-          <a href="../soil.html">Soil Technologies</a>
+          <a href="../specialty-materials.html">Specialty Materials</a>
           <a href="../supply.html">Landscape Supply</a>
           <a href="index.html"${current === "catalog" ? ' aria-current="page"' : ""}>Olympia Catalog</a>
           <a href="../about.html">About</a>

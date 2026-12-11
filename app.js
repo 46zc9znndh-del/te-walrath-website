@@ -253,27 +253,6 @@ function openInquiryDraft(form, href) {
   draft.click();
 }
 
-function setupDepartmentInquiry() {
-  const form = document.getElementById("department-form");
-  if (!form) return;
-  const department = form.elements.department;
-  const recipients = {
-    materials: "support@tewalrath.com",
-    tacoma: YARDS[0].email,
-    "gig-harbor": YARDS[1].email,
-    olympia: YARDS[2].email,
-    office: "support@tewalrath.com",
-  };
-
-  form.hidden = false;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const subject = encodeURIComponent(department.selectedOptions[0].textContent.trim() + " inquiry");
-    const body = encodeURIComponent(`Contact: ${form.elements.name.value.trim()}\r\n\r\n${form.elements.message.value.trim()}`);
-    openInquiryDraft(form, `mailto:${recipients[department.value]}?subject=${subject}&body=${body}`);
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   const nav = document.querySelector(".nav");
   const toggle = document.getElementById("nav-toggle");
@@ -363,7 +342,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCuts();
   setupFleet();
   setupInquiry();
-  setupDepartmentInquiry();
   setupCatalog();
   setupApplication();
 

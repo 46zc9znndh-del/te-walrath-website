@@ -1,6 +1,6 @@
-// Add approved sources here when the trucking footage is available.
+// The optional capability slot uses a photo until a separate clip is available.
 const sources = {
-  reel: "",
+  reel: "media/trucking/fleet-reel.mp4",
   capability: "",
 };
 

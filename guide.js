@@ -219,7 +219,7 @@ function results() {
     "result-nursery": nurseryResult(),
     "result-rental": {
       question: "Rent equipment in Gig Harbor",
-      help: "John Deere 17G compact excavator from $240/day, 35G from $330/day, and 323E track skid steer from $370/day. Available by the day, week, or month. Call Gig Harbor for pricing and reservations.",
+      help: "John Deere compact excavators and a compact track loader are available by the day, week, or month. Call Gig Harbor for current pricing and reservations.",
       place: YARDS.gig.name,
       meta: YARDS.gig.addr,
       primary: { href: YARDS.gig.tel, label: "Call (253) 858-8184" },
