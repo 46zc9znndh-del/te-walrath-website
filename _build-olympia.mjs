@@ -154,7 +154,15 @@ function nav(current) {
           <a href="index.html"${current === "catalog" ? ' aria-current="page"' : ""}>Olympia Catalog</a>
           <a href="../about.html">About</a>
         </div>
-        <a class="nav-phone" href="${CATALOG.tel}">${CATALOG.phone}</a>
+        <details class="buy-menu">
+          <summary class="nav-order">Buy</summary>
+          <div class="buy-links">
+            <a href="../order.html">Order home delivery</a>
+            <a href="../tacoma-catalog.html">Tacoma</a>
+            <a href="../gigharbor-catalog.html">Gig Harbor</a>
+            <a href="https://olympia.tewalrath.com/catalog">Olympia Line</a>
+          </div>
+        </details>
       </div>
     </div>
   </nav>`;
@@ -267,7 +275,7 @@ for (const p of cleaned) {
           <h1>${esc(p.name)}</h1>
           ${p.description ? `<p class="product-lead">${esc(p.description)}</p>` : ""}
           <div class="product-actions">
-            <a class="btn btn-primary" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Price &amp; order ↗</a>
+            <a class="btn btn-primary" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Order delivery ↗</a>
             <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
           </div>
         </div>
@@ -288,7 +296,7 @@ for (const p of cleaned) {
           <p>${esc(CATALOG.address)}</p>
           <p><a href="${CATALOG.tel}">${CATALOG.phone}</a></p>
           <div class="product-aside-actions">
-            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Price &amp; order ↗</a>
+            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Order delivery ↗</a>
             <a class="btn btn-outline" href="${CATALOG.maps}" target="_blank" rel="noopener">Directions</a>
             <a class="btn btn-outline" href="../supply.html#calc">How much do I need?</a>
           </div>

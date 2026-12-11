@@ -121,7 +121,6 @@ function renderYard() {
   document.getElementById("yard-maps").href = yard.maps;
   const map = document.getElementById("yard-map");
   map.hidden = false;
-  if (map.hidden) map.open = false;
   if (map.open) renderYardMap();
 
   document.querySelectorAll(".yard-tab").forEach((btn, i) => {
@@ -242,12 +241,36 @@ function setupInquiry() {
       return value ? [`${label}: ${value}`] : [];
     }).join("\r\n");
     const href = `mailto:support@tewalrath.com?subject=Transportation%20inquiry&body=${encodeURIComponent(body)}`;
-    const status = document.getElementById("haul-status");
-    const draft = document.createElement("a");
-    draft.href = href;
-    draft.textContent = "Open the draft again";
-    status.replaceChildren("Review and send the draft in your email app. ", draft);
-    draft.click();
+    openInquiryDraft(form, href);
+  });
+}
+
+function openInquiryDraft(form, href) {
+  const draft = document.createElement("a");
+  draft.href = href;
+  draft.textContent = "Open the draft again";
+  form.querySelector('[role="status"]').replaceChildren("Review and send the draft in your email app. ", draft);
+  draft.click();
+}
+
+function setupDepartmentInquiry() {
+  const form = document.getElementById("department-form");
+  if (!form) return;
+  const department = form.elements.department;
+  const recipients = {
+    materials: "support@tewalrath.com",
+    tacoma: YARDS[0].email,
+    "gig-harbor": YARDS[1].email,
+    olympia: YARDS[2].email,
+    office: "support@tewalrath.com",
+  };
+
+  form.hidden = false;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(department.selectedOptions[0].textContent.trim() + " inquiry");
+    const body = encodeURIComponent(`Contact: ${form.elements.name.value.trim()}\r\n\r\n${form.elements.message.value.trim()}`);
+    openInquiryDraft(form, `mailto:${recipients[department.value]}?subject=${subject}&body=${body}`);
   });
 }
 
@@ -256,7 +279,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("nav-toggle");
   const panel = document.getElementById("nav-panel");
 
+  const buyMenu = nav?.querySelector(".buy-menu");
+  const buyToggle = buyMenu?.querySelector("summary");
+  document.addEventListener("click", (event) => {
+    if (buyMenu?.open && !buyMenu.contains(event.target)) buyMenu.open = false;
+  });
+
   const closeNav = () => {
+    if (buyMenu) buyMenu.open = false;
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
@@ -274,7 +304,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   nav?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    if (event.key !== "Escape") return;
+    if (buyMenu?.open) {
+      buyMenu.open = false;
+      buyToggle.focus();
+      return;
+    }
+    if (nav.classList.contains("is-open")) {
       closeNav();
       toggle.focus();
     }
@@ -327,8 +363,18 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCuts();
   setupFleet();
   setupInquiry();
+  setupDepartmentInquiry();
   setupCatalog();
   setupApplication();
+
+  const serviceMap = document.querySelector("[data-service-map]");
+  serviceMap?.addEventListener("toggle", () => {
+    if (!serviceMap.open || serviceMap.querySelector("iframe")) return;
+    const frame = document.createElement("iframe");
+    frame.title = "Western Washington and surrounding region";
+    frame.src = "https://maps.google.com/maps?q=Western%20Washington&z=7&output=embed";
+    serviceMap.append(frame);
+  });
   if (document.getElementById("yard-clock")) setInterval(updateClock, 60000);
 });
 
