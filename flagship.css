@@ -372,3 +372,11 @@ html { scroll-padding-top: 95px; }
   .yard-products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
   .yard-product h3 { font-size: 1rem; overflow-wrap: anywhere; }
 }
+
+/* Monochrome directional arrows, independent of emoji fonts. */
+.inline-cta { align-items:center; gap:.55em; padding-block:.25rem; border-bottom:0; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.35em; }
+.inline-cta > span[aria-hidden="true"], .nav-order > span[aria-hidden="true"] { display:inline-block; position:relative; width:1em; height:1em; flex:0 0 1em; font-size:.85em; color:inherit; vertical-align:-.1em; overflow:hidden; text-indent:-9999px; transition:transform .2s ease; }
+.inline-cta > span[aria-hidden="true"]::before, .nav-order > span[aria-hidden="true"]::before { content:""; position:absolute; left:10%; right:12%; top:50%; border-top:1.5px solid currentColor; }
+.inline-cta > span[aria-hidden="true"]::after, .nav-order > span[aria-hidden="true"]::after { content:""; position:absolute; width:42%; height:42%; right:12%; top:50%; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor; transform:translateY(-50%) rotate(45deg); }
+.inline-cta:hover > span[aria-hidden="true"], .nav-order:hover > span[aria-hidden="true"] { transform:translateX(3px); }
+@media (prefers-reduced-motion:reduce) { .inline-cta > span[aria-hidden="true"], .nav-order > span[aria-hidden="true"] { transition:none; } }
