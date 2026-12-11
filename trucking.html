@@ -7,91 +7,52 @@
   <meta name="description" content="Walrath trucking — bulk material supply transportation with dump trucks, transfers, low boys, pneumatics, and more across the Pacific Northwest." />
   <meta name="theme-color" content="#0D0E10" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="flagship.css" />
 </head>
-<body>
+<body class="page-trucking">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav" aria-label="Primary">
-    <div class="nav-inner">
-      <a href="index.html" class="wordmark">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-      <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <div class="nav-drop">
-            <a href="about.html">About Us</a>
-            <div class="nav-menu">
-              <a href="about.html">Our Story</a>
-              <a href="meet-the-team.html">Meet the Team</a>
-              <a href="join.html">Join the Team</a>
-            </div>
+  <nav class="nav flagship-nav" aria-label="Primary"><div class="nav-inner">
+      <a href="index.html" class="wordmark" aria-label="Walrath home">WALRATH</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-panel" id="nav-panel"><div class="nav-links">
+        <a href="trucking.html" aria-current="page">Trucking</a>
+        <a href="supply.html">Landscape Supply</a>
+        <a href="about.html">About</a>
+        <a href="join.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </div><details class="buy-menu">
+          <summary class="nav-order">Buy</summary>
+          <div class="buy-links">
+            <a href="tacoma-catalog.html">Tacoma</a>
+            <a href="gigharbor-catalog.html">Gig Harbor</a>
+            <a href="olympia/index.html">Olympia</a>
           </div>
-          <div class="nav-drop">
-            <a href="trucking.html" aria-current="page">Trucking</a>
-            <div class="nav-menu">
-              <a href="trucking.html#equipment">Equipment Handling</a>
-              <a href="trucking.html#hauling">Material Hauling</a>
-              <a href="trucking.html#specialty">Specialty Services</a>
-            </div>
-          </div>
-          <div class="nav-drop">
-            <a href="soil.html">Specialty Materials</a>
-            <div class="nav-menu">
-              <a href="soil.html">Soil Technologies</a>
-              <a href="sand.html">Sand Products</a>
-            </div>
-          </div>
-          <div class="nav-drop">
-            <a href="supply.html">Landscape Supply &amp; Nursery</a>
-            <div class="nav-menu">
-              <a href="supply.html#yards">Gig Harbor</a>
-              <a href="supply.html#yards">Tacoma</a>
-              <a href="supply.html#yards">Olympia</a>
-              <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
-              <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
-            </div>
-          </div>
-          <div class="nav-drop order">
-            <a class="order-link" href="supply.html#order">Order Home Delivery</a>
-            <div class="nav-menu">
-              <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor catalog</a>
-              <a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma catalog</a>
-              <a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia catalog</a>
-            </div>
-          </div>
-        </div>
-        <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
-      </div>
-    </div>
-  </nav>
+        </details></div>
+    </div></nav>
 
   <main id="main">
-    <div class="band">
-      <img src="img/bands/trucking.jpg" alt="TE Walrath trucking equipment" width="1600" height="900" />
-      <div class="band-scrim" aria-hidden="true"></div>
-      <div class="band-content" data-reveal>
-        <div class="band-label">Bulk material transportation</div>
-        <h1>Trucking</h1>
-        <p>Walrath offers a variety of trucks and equipment to meet specific project demands. Specializing in bulk material supply transportation — a wide variety of truck/trailer combinations, joined with extensive product options, ensures our ability to provide exactly what our customers need exactly where they need it.</p>
-      </div>
-    </div>
-    <section class="fleet-editorial wrap" id="equipment">
-      <div class="fleet-intro"><h2>The right equipment for the job.</h2><p class="body-copy">From bulk materials to specialized equipment, our truck and trailer combinations help deliver what your project needs.</p></div>
-      <div class="fleet-stage">
-        <figure><img src="img/bands/trucking.jpg" alt="Walrath trucking equipment" loading="lazy" width="1600" height="900"><figcaption>Walrath trucking</figcaption></figure>
-        <div class="fleet-categories">
-          <details open id="hauling"><summary>Material hauling</summary><ul><li>Dump Truck &amp; Pup Trailer</li><li>Dump Truck &amp; Transfer Trailer</li><li>Side Dump Truck</li><li>Belt Trailers</li><li>Bottom Dump Trailers</li><li>High Cube Dump &amp; Pup</li></ul></details>
-          <details id="specialty"><summary>Specialty transportation</summary><ul><li>Pneumatic Tankers</li><li>Heavy Haul – Low Boy Services</li><li>Self-Loader Log Truck</li><li>Logs, Poles, Hauling</li></ul></details>
-          <a class="btn btn-primary" href="tel:2535317499">Talk to dispatch</a>
-        </div>
-      </div>
-    </section>
-    <section class="fleet-close"><div class="wrap"><h2>Dependable service.<br>Built around your project.</h2><div><p>Our equipment is maintained for dependability and efficiency. Tell our dispatch team what you need to move, and we can help identify the right equipment for your job.</p><a class="btn btn-ghost" href="tel:2535317499">(253) 531-7499</a></div></div></section>
+<header class="split-lead lead-dark trucking-lead"><div class="split-copy"><h1>Trucking</h1><p>Walrath hauls bulk materials and specialty loads out of Tacoma, Washington. Our dispatch team can help match your load to the right truck and trailer.</p><a class="btn btn-primary" href="#equipment">Explore the fleet</a></div><figure class="photo-cut trucking-media" data-cut data-trucking-video="reel"><img src="img/field/dump-pup.webp" srcset="img/field/dump-pup-mobile.webp 840w, img/field/dump-pup.webp 1400w" sizes="(max-width: 640px) 100vw, 65vw" alt="Red Walrath dump truck on a bulk material site" width="1400" height="934" fetchpriority="high"></figure></header>
+<section id="equipment" class="showroom wrap">
+  <div class="section-heading"><h2>Fleet &amp; equipment</h2><a class="inline-cta" href="contact.html#inquiry">Plan a haul</a></div>
+  <div class="fleet-tabs" aria-label="Equipment categories"><a href="#hauling">Bulk hauling</a><a href="#specialty">Specialty transport</a></div>
+  <section class="fleet-panel" id="hauling"><figure class="photo-cut trucking-media" data-cut data-trucking-video="capability"><img src="img/field/tipper.webp" alt="A Walrath truck unloading bulk material" width="1400" height="934" loading="lazy" decoding="async"></figure><div class="fleet-spec"><h3>Bulk hauling</h3><p>Move aggregates, soils and other bulk materials. Dispatch can help match the trailer to your site and unloading conditions.</p><ul><li>Dump Truck &amp; Pup Trailer</li><li>Dump Truck &amp; Transfer Trailer</li><li>Side Dump Truck</li><li>Belt Trailers</li><li>Bottom Dump Trailers</li><li>High Cube Dump &amp; Pup</li></ul></div></section><section class="fleet-panel" id="specialty"><div class="fleet-diagram"><strong>Load.<br>Route.<br>Access.</strong><p>Tell dispatch what you need to move, where it’s going and how the site can be accessed.</p></div><div class="fleet-spec"><h3>Specialty transport</h3><p>Contact dispatch about bulk cement, heavy equipment, or timber and pole hauling. Include your load and site access details so the team can identify a suitable configuration.</p><ul><li>Pneumatic Tankers</li><li>Heavy Haul – Low Boy Services</li><li>Self-Loader Log Truck</li><li>Logs &amp; Poles Hauling</li></ul></div></section>
+</section>
+<section class="job-story wrap">
+  <figure class="photo-cut" data-cut><img src="img/field/ballpark.webp" alt="Walrath truck and equipment working inside a ballpark" width="1000" height="750" loading="lazy" decoding="async"></figure>
+  <div><h2>Ballpark material handling</h2><p>Walrath’s gallery documents old soil being removed to prepare for new material, along with red cinders used for warning tracks.</p><a class="inline-cta" href="sports-field-materials.html">Athletic field materials</a></div>
+</section>
+<section class="wrap parity-body" aria-labelledby="hauling-area-title" data-cut>
+  <h2 id="hauling-area-title">Where we haul</h2>
+  <p>Our primary service area is western Washington and greater Seattle, extending from Olympia toward the Canadian border, east toward Moses Lake and into northern Oregon. Availability depends on equipment, load and route. Ask dispatch about outlying destinations and custom jobs. We do not haul asphalt.</p>
+  <div class="product-actions trucking-actions">
+    <a class="inline-cta" href="contact.html#inquiry">Request a quote</a>
+    <a class="inline-cta" href="join.html">Join our team</a>
+  </div>
+</section>
+<section class="closing"><div class="wrap closing-inner"><h2>Talk to dispatch.</h2><div><p>Have your material, pickup and delivery locations, and target date ready.</p><a class="btn btn-primary" href="contact.html#inquiry">Plan your haul</a></div></div></section>
   </main>
 
   <footer class="site-footer">
@@ -100,25 +61,20 @@
         <div>
           <div class="footer-brand">WALRATH</div>
           <p class="footer-blurb">TE Walrath Trucking, Inc. — trucking, soil technologies, and landscape supply out of Tacoma, Washington. Family owned and operated since 1968.</p>
-          <div class="footer-line">Main Office (253) 531-7499</div>
+          <a class="footer-line" href="tel:2535317499">Main Office (253) 531-7499</a>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
-          <button type="button" class="login-btn" id="login-btn">Contractor login</button>
-          <div class="login-panel" id="login-panel">
-            Each yard has its own online catalog with account login, delivery zones, and a volume calculator:
-            <a href="https://tacoma.tewalrath.com" target="_blank" rel="noopener">tacoma.tewalrath.com</a>,
-            <a href="https://gigharbor.tewalrath.com" target="_blank" rel="noopener">gigharbor.tewalrath.com</a>,
-            <a href="https://olympia.tewalrath.com" target="_blank" rel="noopener">olympia.tewalrath.com</a>
-          </div>
+          
         </div>
         <div>
           <div class="footer-col-title">Divisions</div>
           <div class="footer-links">
             <a href="trucking.html">Trucking</a>
             <a href="soil.html">Soil Technologies</a>
+            <a href="specialty-materials.html">Specialty Materials</a>
             <a href="supply.html">Landscape Supply</a>
             <a href="supply.html#rentals">Equipment Rental</a>
-            <a href="https://tewalrath.com/rooflite-certified-blender/" target="_blank" rel="noopener">rooflite® Certified Blender</a>
+            <a href="soil.html#blends">rooflite® Certified Blender</a>
           </div>
         </div>
         <div>
@@ -136,7 +92,8 @@
           <div class="footer-links">
             <a href="about.html">About Us</a>
             <a href="supply.html#calc">Cubic Yard Calculator</a>
-            <a href="supply.html#yards">Contact Us</a>
+            <a href="join.html">Careers</a>
+            <a href="contact.html">Contact Us</a>
           </div>
         </div>
       </div>
@@ -147,6 +104,7 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="media/trucking/videos.js" type="module"></script>
 </body>
 </html>

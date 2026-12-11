@@ -23,10 +23,12 @@ function cleanText(value) {
 }
 
 function pickImage(images) {
+  // The live catalog uses the Walrath monogram when a product has no photo.
+  const productImages = images.filter((url) => !url.includes("d895bbbf-592f-49fb-23e7-cbefd9f05100"));
   const preferred =
-    images.find((u) => /width=1000/.test(u)) ||
-    images.find((u) => /width=800/.test(u)) ||
-    images.find((u) => !/width=80|width=10/.test(u));
+    productImages.find((u) => /width=1000/.test(u)) ||
+    productImages.find((u) => /width=800/.test(u)) ||
+    productImages.find((u) => !/width=80|width=10/.test(u));
   return preferred ? preferred.replace(/width=\d+,height=\d+/, "width=1200,height=900") : "";
 }
 
@@ -138,7 +140,7 @@ function esc(s) {
 }
 
 function nav(current) {
-  return `<nav class="nav" aria-label="Primary">
+  return `<nav class="nav flagship-nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="../index.html" class="wordmark">WALRATH</a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
@@ -147,12 +149,19 @@ function nav(current) {
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links">
           <a href="../trucking.html">Trucking</a>
-          <a href="../soil.html">Soil Technologies</a>
+          <a href="../specialty-materials.html">Specialty Materials</a>
           <a href="../supply.html">Landscape Supply</a>
           <a href="index.html"${current === "catalog" ? ' aria-current="page"' : ""}>Olympia Catalog</a>
           <a href="../about.html">About</a>
         </div>
-        <a class="nav-phone" href="${CATALOG.tel}">${CATALOG.phone}</a>
+        <details class="buy-menu">
+          <summary class="nav-order">Buy</summary>
+          <div class="buy-links">
+            <a href="../tacoma-catalog.html">Tacoma</a>
+            <a href="../gigharbor-catalog.html">Gig Harbor</a>
+            <a href="../olympia/index.html">Olympia</a>
+          </div>
+        </details>
       </div>
     </div>
   </nav>`;
@@ -175,7 +184,7 @@ function footer() {
             <a href="mulch.html">Mulches &amp; Ground Cover</a>
             <a href="sand-gravel.html">Sand &amp; Gravel</a>
             <a href="soil-amendments.html">Soils &amp; Amendments</a>
-            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Order on BDP</a>
+            <a href="${CATALOG.catalog}" target="_blank" rel="noopener">Order directly with Bulk Delivery PRO</a>
           </div>
         </div>
         <div>
@@ -193,12 +202,17 @@ function footer() {
       </div>
     </div>
   </footer>
-  <script src="../app.js"></script>`;
+  <script src="../app.js" defer></script>`;
+}
+
+function localProductPhoto(p) {
+  const filename = `img/catalog/${p.slug}.webp`;
+  return fs.existsSync(filename) ? `../${filename}` : null;
 }
 
 function productCard(p) {
   return `<a class="product-card" href="${esc(p.slug)}.html">
-    <div class="product-card-media">${p.image ? `<img src="${esc(p.thumb || p.image)}" alt="" width="600" height="450" loading="lazy" />` : ""}</div>
+    ${p.image ? `<div class="product-card-media"><img src="${esc(localProductPhoto(p) || p.thumb || p.image)}" alt="" width="600" height="450" loading="lazy" /></div>` : ""}
     <div class="product-card-body">
       <div class="eyebrow">${esc(p.categoryLabel)}</div>
       <h3>${esc(p.name)}</h3>
@@ -217,10 +231,9 @@ function shell({ title, description, body, current }) {
   <meta name="description" content="${esc(description)}" />
   <meta name="theme-color" content="#0D0E10" />
   <link rel="icon" type="image/png" href="../img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../flagship.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -265,9 +278,7 @@ for (const p of cleaned) {
             <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
           </div>
         </div>
-        <div class="product-hero-media">
-          ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="1200" height="900" />` : ""}
-        </div>
+        ${p.image ? `<div class="product-hero-media"><img src="${esc(localProductPhoto(p) || p.image)}" alt="${esc(p.name)}" width="1200" height="900" /></div>` : ""}
       </div>
     </div>
     <section class="wrap product-detail" data-reveal>
@@ -284,7 +295,7 @@ for (const p of cleaned) {
           <p>${esc(CATALOG.address)}</p>
           <p><a href="${CATALOG.tel}">${CATALOG.phone}</a></p>
           <div class="product-aside-actions">
-            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Open in Olympia catalog</a>
+            <a class="btn btn-primary btn-sm" href="${esc(p.orderUrl)}" target="_blank" rel="noopener">Order delivery</a>
             <a class="btn btn-outline" href="${CATALOG.maps}" target="_blank" rel="noopener">Directions</a>
             <a class="btn btn-outline" href="../supply.html#calc">How much do I need?</a>
           </div>
@@ -314,7 +325,7 @@ for (const p of cleaned) {
 for (const cat of CATEGORIES) {
   const items = cleaned.filter((p) => p.category === cat.id);
   const body = `
-    <section class="catalog-band">
+    <section class="catalog-band catalog-category">
       <div class="wrap">
         <div class="eyebrow">Olympia catalog</div>
         <h1>${esc(cat.title)}</h1>
@@ -340,13 +351,12 @@ for (const cat of CATEGORIES) {
 }
 
 const indexBody = `
-  <section class="catalog-band">
+  <section class="catalog-band catalog-index">
     <div class="wrap">
-      <div class="eyebrow">Walrath Landscape Supply</div>
-      <h1>Olympia catalog</h1>
-      <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Review the product here, then order delivery in the live catalog.</p>
+          <h1>Olympia catalog</h1>
+      <p>Bulk mulches, sand and gravel, and soil blends from the Olympia yard. Browse products here, then use Bulk Delivery PRO to check availability and schedule delivery.</p>
       <div class="product-actions">
-        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Open live catalog</a>
+        <a class="btn btn-primary" href="${CATALOG.catalog}" target="_blank" rel="noopener">Order directly with Bulk Delivery PRO</a>
         <a class="btn btn-outline" href="${CATALOG.tel}">Call ${CATALOG.phone}</a>
       </div>
     </div>

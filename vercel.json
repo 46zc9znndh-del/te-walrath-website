@@ -8,8 +8,108 @@
     {
       "source": "/img/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us/career-opportunities",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us/career-opportunities/dump-and-pup-driver",
+      "destination": "/dump-and-pup-driver",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us/career-opportunities/pneumatic-cement-tanker-driver",
+      "destination": "/pneumatic-cement-tanker-driver",
+      "permanent": false
+    },
+    {
+      "source": "/contact-us/career-opportunities/landscape-supply-director",
+      "destination": "/landscape-supply-director",
+      "permanent": false
+    },
+    {
+      "source": "/landscape-supply",
+      "destination": "/supply",
+      "permanent": false
+    },
+    {
+      "source": "/landscape-supply/equipment-rental",
+      "destination": "/supply#rentals",
+      "permanent": false
+    },
+    {
+      "source": "/cubic-yard-calculator",
+      "destination": "/supply#calc",
+      "permanent": false
+    },
+    {
+      "source": "/gigharbor-landscape-supply",
+      "destination": "/gigharbor-catalog",
+      "permanent": false
+    },
+    {
+      "source": "/gig-harbor-landscape-supply",
+      "destination": "/gigharbor-catalog",
+      "permanent": false
+    },
+    {
+      "source": "/tacoma-landscape-supply",
+      "destination": "/tacoma-catalog",
+      "permanent": false
+    },
+    {
+      "source": "/olympia-landscape-supply",
+      "destination": "/olympia",
+      "permanent": false
+    },
+    {
+      "source": "/products",
+      "destination": "/soil",
+      "permanent": false
+    },
+    {
+      "source": "/products/custom-soil-blending-specialty-mixes",
+      "destination": "/soil#blends",
+      "permanent": false
+    },
+    {
+      "source": "/products/material-handling",
+      "destination": "/soil#handling",
+      "permanent": false
+    },
+    {
+      "source": "/products/quality-soil-sand-and-gravel",
+      "destination": "/sand",
+      "permanent": false
+    },
+    {
+      "source": "/products/walrath-soil-products",
+      "destination": "/soil#blends",
+      "permanent": false
+    },
+    {
+      "source": "/rooflite-certified-blender",
+      "destination": "/soil#blends",
+      "permanent": false
     }
   ]
 }

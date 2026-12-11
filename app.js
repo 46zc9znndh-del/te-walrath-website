@@ -8,7 +8,7 @@ const YARDS = [
     email: "wlst@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
-    img: "img/yards/tacoma.jpg",
+    img: "img/yards/tacoma.webp",
     note: "Family-owned and operated, proudly serving the Tacoma community since 2000. Bulk materials for commercial and residential projects — topsoil, medium and fine bark, compost, and aggregates. Select mulch, compost and soil products in 40–50 lb bags; select aggregates in 50–60 lb bags. We deliver any size load.",
     stock: [
       "Topsoil",
@@ -30,7 +30,7 @@ const YARDS = [
     email: "wlsg@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
-    img: "img/yards/gigharbor.jpg",
+    img: "img/yards/gigharbor.webp",
     note: "Proudly serving Gig Harbor since 2014. Bulk materials and nursery plants for landscapers and homeowners, plus hardscape (flagstone, pavers, brick, steps, patios, walls, benches, fire kits — including Castohn®), Aquascapes® pond supplies, outdoor furniture, and John Deere equipment rental by the day, week, or month.",
     stock: [
       "Bulk materials",
@@ -52,7 +52,7 @@ const YARDS = [
     email: "wlso@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
-    img: "img/yards/olympia.jpg",
+    img: "img/yards/olympia.webp",
     note: "Proudly serving the Olympia community since 2023. Large selection of bulk materials for residential and commercial customers — topsoil, mulch, soil amendments, compost, and aggregates. Bagged House Blend, mushroom compost, utility sand, pea gravel, drain rock, and more. We deliver any size load.",
     stock: [
       "Topsoil",
@@ -64,19 +64,6 @@ const YARDS = [
       "House Blend potting soil",
     ],
   },
-  {
-    city: "NE Tacoma",
-    name: "Northeast Tacoma (closed to public)",
-    addr: "2244 Marine View Dr, Tacoma, WA 98422",
-    phone: "(253) 572-3009",
-    tel: "tel:2535723009",
-    email: "support@tewalrath.com",
-    hours: "Permanently closed to the public — no bulk yard at this time",
-    maps: "https://tewalrath.com/landscape-supply-2/northeast-tacoma/",
-    img: "img/yards/netacoma.jpg",
-    note: "Walrath has stopped selling bulk materials to the public at NE Tacoma while restructuring operations. Please visit Tacoma (4810 Portland Ave E) or Gig Harbor (4521 56th St NW) — and as always, we can deliver any size load. Portland Avenue Nursery is now part of the Walrath family; customers with a valid business license can get 20% off plant orders at any of their 3 nursery sites.",
-    stock: ["Delivery — any size load", "Redirect to Tacoma or Gig Harbor"],
-  },
 ];
 
 const state = {
@@ -84,7 +71,6 @@ const state = {
   len: 24,
   wid: 14,
   depth: 3,
-  login: false,
 };
 
 function cubicYards(len, wid, depthIn) {
@@ -104,15 +90,20 @@ function updateClock() {
 function renderYard() {
   if (!document.getElementById("yard-name")) return;
   const yard = YARDS[state.yard];
+  document.getElementById("yard-panel").setAttribute("aria-labelledby", `yard-tab-${state.yard}`);
 
   document.getElementById("yard-name").textContent = yard.name;
   const statusEl = document.getElementById("yard-status");
   statusEl.textContent = yard.hours;
-  statusEl.style.color = yard.city === "NE Tacoma" ? "#C62828" : "#6B7280";
+  statusEl.style.color = "#6B7280";
 
   document.getElementById("yard-addr").textContent = yard.addr;
-  document.getElementById("yard-phone").textContent = yard.phone;
-  document.getElementById("yard-email").textContent = yard.email;
+  const phone = document.getElementById("yard-phone");
+  phone.textContent = yard.phone;
+  phone.href = yard.tel;
+  const email = document.getElementById("yard-email");
+  email.textContent = yard.email;
+  email.href = `mailto:${yard.email}`;
   document.getElementById("yard-hours").textContent = yard.hours;
   document.getElementById("yard-note").textContent = yard.note;
 
@@ -128,10 +119,24 @@ function renderYard() {
   call.textContent = `Call ${yard.phone}`;
 
   document.getElementById("yard-maps").href = yard.maps;
+  const map = document.getElementById("yard-map");
+  map.hidden = false;
+  if (map.open) renderYardMap();
 
   document.querySelectorAll(".yard-tab").forEach((btn, i) => {
-    btn.classList.toggle("is-active", i === state.yard);
+    const active = i === state.yard;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-selected", String(active));
+    btn.tabIndex = active ? 0 : -1;
   });
+}
+
+function renderYardMap() {
+  const yard = YARDS[state.yard];
+  const frame = document.getElementById("yard-map-frame");
+  const url = `https://maps.google.com/maps?q=${encodeURIComponent(yard.addr)}&output=embed`;
+  if (frame.getAttribute("src") !== url) frame.src = url;
+  frame.title = `Map of Walrath Landscape Supply in ${yard.city}`;
 }
 
 function renderCalc() {
@@ -140,7 +145,7 @@ function renderCalc() {
   document.getElementById("len-display").textContent = `${state.len} ft`;
   document.getElementById("wid-display").textContent = `${state.wid} ft`;
   document.getElementById("depth-display").textContent = `${state.depth} in`;
-  document.getElementById("cubic-yards").textContent = cy.toFixed(1);
+  document.getElementById("cubic-yards").textContent = cy.toFixed(2);
   document.getElementById("coverage").textContent =
     `${(state.len * state.wid).toLocaleString()} ft²`;
   document.getElementById("cubic-feet").textContent = Math.round(
@@ -148,48 +153,75 @@ function renderCalc() {
   ).toLocaleString();
 }
 
-function setupReveal() {
-  const blocks = Array.from(document.querySelectorAll("[data-reveal]"));
-  if (!blocks.length) return;
+function setupCuts() {
+  if (!window.IntersectionObserver ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add("cut-visible");
+      observer.unobserve(target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll("[data-cut]").forEach((element) => observer.observe(element));
+}
 
-  const show = (el) => {
-    if (el.dataset.shown === "1") return;
-    el.dataset.shown = "1";
-    el.classList.add("is-shown");
-  };
+function bindTabs(tabs, select) {
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      select(index);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let next;
+      switch (event.key) {
+        case "ArrowRight": next = (index + 1) % tabs.length; break;
+        case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+        case "Home": next = 0; break;
+        case "End": next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+}
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    blocks.forEach(show);
-    return;
-  }
-
-  if (!window.IntersectionObserver) {
-    blocks.forEach(show);
-    return;
-  }
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) show(e.target);
-      });
-    },
-    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
-  );
-
-  blocks.forEach((el) => io.observe(el));
-
-  const sweep = () => {
-    const vh = window.innerHeight;
-    blocks.forEach((el) => {
-      if (el.dataset.shown === "1") return;
-      if (el.getBoundingClientRect().top < vh * 0.98) show(el);
+function setupFleet() {
+  const list = document.querySelector(".fleet-tabs");
+  if (!list) return;
+  const tabs = [...list.querySelectorAll("a")];
+  const panels = tabs.map((tab) => document.getElementById(tab.hash.slice(1)));
+  list.setAttribute("role", "tablist");
+  const select = (index) => {
+    tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panels[position].hidden = !active;
+      panels[position].classList.toggle("is-current", active);
     });
   };
-
-  window.addEventListener("scroll", sweep, { passive: true });
-  window.addEventListener("resize", sweep);
-  requestAnimationFrame(sweep);
+  tabs.forEach((tab, index) => {
+    const panel = panels[index];
+    tab.id = `fleet-tab-${panel.id}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+  });
+  const syncHash = () => {
+    const index = tabs.findIndex((tab) => tab.hash === location.hash);
+    select(index < 0 ? 0 : index);
+  };
+  bindTabs(tabs, (index) => {
+    history.replaceState(null, "", tabs[index].hash);
+    select(index);
+  });
+  syncHash();
+  window.addEventListener("hashchange", syncHash);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -197,7 +229,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("nav-toggle");
   const panel = document.getElementById("nav-panel");
 
+  const buyMenu = nav?.querySelector(".buy-menu");
+  const buyToggle = buyMenu?.querySelector("summary");
+  document.addEventListener("click", (event) => {
+    if (buyMenu?.open && !buyMenu.contains(event.target)) buyMenu.open = false;
+  });
+
   const closeNav = () => {
+    if (buyMenu) buyMenu.open = false;
     if (!nav || !toggle) return;
     nav.classList.remove("is-open");
     toggle.setAttribute("aria-expanded", "false");
@@ -214,46 +253,102 @@ document.addEventListener("DOMContentLoaded", () => {
     panel?.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
   }
 
-  document.querySelectorAll(".yard-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.yard = Number(btn.dataset.index);
+  nav?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (buyMenu?.open) {
+      buyMenu.open = false;
+      buyToggle.focus();
+      return;
+    }
+    if (nav.classList.contains("is-open")) {
+      closeNav();
+      toggle.focus();
+    }
+  });
+
+  const yardTabs = [...document.querySelectorAll(".yard-tab")];
+  const yardPanel = document.getElementById("yard-panel");
+  if (yardPanel) {
+    yardPanel.setAttribute("role", "tabpanel");
+    yardPanel.tabIndex = 0;
+    const map = document.getElementById("yard-map");
+    map.addEventListener("toggle", () => {
+      if (map.open) renderYardMap();
+    });
+    yardTabs.forEach((tab, index) => {
+      tab.id = `yard-tab-${index}`;
+      tab.setAttribute("aria-controls", yardPanel.id);
+    });
+    bindTabs(yardTabs, (index) => {
+      state.yard = index;
       renderYard();
     });
-  });
+  }
 
   const bindSlider = (id, key) => {
     const el = document.getElementById(id);
     if (!el) return;
+    const exact = document.getElementById(id + "-exact");
     el.addEventListener("input", () => {
       state[key] = Number(el.value);
+      if (exact) exact.value = el.value;
       renderCalc();
     });
+    exact?.addEventListener("input", () => {
+      const value = exact.valueAsNumber;
+      if (!Number.isFinite(value) || !exact.validity.valid) return;
+      state[key] = value;
+      el.value = value;
+      renderCalc();
+    });
+    exact?.addEventListener("blur", () => { if (!exact.validity.valid || !exact.value) exact.value = state[key]; });
   };
   bindSlider("len", "len");
   bindSlider("wid", "wid");
   bindSlider("depth", "depth");
 
-  const loginBtn = document.getElementById("login-btn");
-  if (loginBtn) {
-    loginBtn.addEventListener("click", () => {
-      state.login = !state.login;
-      document.getElementById("login-panel").classList.toggle("is-open", state.login);
-    });
-  }
-
   updateClock();
   renderYard();
   renderCalc();
-  setupReveal();
+  setupCuts();
+  setupFleet();
+  setupCatalog();
+  setupApplication();
 
-  setTimeout(() => {
-    document.querySelectorAll("[data-reveal]").forEach((el) => {
-      if (el.dataset.shown !== "1") {
-        el.dataset.shown = "1";
-        el.classList.add("is-shown");
-      }
-    });
-  }, 2500);
-
-  setInterval(updateClock, 60000);
+  if (document.getElementById("yard-clock")) setInterval(updateClock, 60000);
 });
+
+function setupCatalog() {
+  const catalog = document.querySelector("[data-catalog]");
+  if (!catalog) return;
+  const search = catalog.querySelector("[data-catalog-search]");
+  const status = catalog.querySelector("[data-catalog-status]");
+  const groups = [...catalog.querySelectorAll("[data-catalog-group]")];
+  const products = groups.flatMap((group) => [...group.querySelectorAll(".yard-product")]);
+  catalog.querySelector(".catalog-controls").hidden = false;
+  search.addEventListener("input", () => {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let matches = 0;
+    products.forEach((product) => {
+      const label = product.querySelector("h3").textContent.toLowerCase();
+      const visible = terms.every((term) => label.includes(term));
+      product.hidden = !visible;
+      if (visible) matches += 1;
+    });
+    groups.forEach((group) => {
+      group.hidden = !group.querySelector(".yard-product:not([hidden])");
+      const link = catalog.querySelector(`.catalog-jump a[href="#${group.id}"]`);
+      link.hidden = group.hidden;
+    });
+    status.textContent = matches === 1 ? "1 material found" : `${matches} materials found`;
+  });
+}
+
+function setupApplication() {
+  const details = document.querySelector("[data-job-form]");
+  if (!details) return;
+  const frame = details.querySelector("iframe");
+  details.addEventListener("toggle", () => {
+    if (details.open && !frame.hasAttribute("src")) frame.src = frame.dataset.src;
+  });
+}
