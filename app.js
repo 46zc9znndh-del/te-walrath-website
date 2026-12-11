@@ -64,19 +64,6 @@ const YARDS = [
       "House Blend potting soil",
     ],
   },
-  {
-    city: "NE Tacoma",
-    name: "Northeast Tacoma (closed to public)",
-    addr: "2244 Marine View Dr, Tacoma, WA 98422",
-    phone: "(253) 572-3009",
-    tel: "tel:2535723009",
-    email: "support@tewalrath.com",
-    hours: "Permanently closed to the public — no bulk yard at this time",
-    maps: "https://tewalrath.com/landscape-supply-2/northeast-tacoma/",
-    img: "img/yards/netacoma.webp",
-    note: "Walrath has stopped selling bulk materials to the public at NE Tacoma while restructuring operations. Please visit Tacoma (4810 Portland Ave E) or Gig Harbor (4521 56th St NW) — and as always, we can deliver any size load. Portland Avenue Nursery is now part of the Walrath family; customers with a valid business license can get 20% off plant orders at any of their 3 nursery sites.",
-    stock: ["Delivery — any size load", "Redirect to Tacoma or Gig Harbor"],
-  },
 ];
 
 const state = {
@@ -108,7 +95,7 @@ function renderYard() {
   document.getElementById("yard-name").textContent = yard.name;
   const statusEl = document.getElementById("yard-status");
   statusEl.textContent = yard.hours;
-  statusEl.style.color = yard.city === "NE Tacoma" ? "#C62828" : "#6B7280";
+  statusEl.style.color = "#6B7280";
 
   document.getElementById("yard-addr").textContent = yard.addr;
   const phone = document.getElementById("yard-phone");
@@ -133,7 +120,7 @@ function renderYard() {
 
   document.getElementById("yard-maps").href = yard.maps;
   const map = document.getElementById("yard-map");
-  map.hidden = state.yard === YARDS.length - 1;
+  map.hidden = false;
   if (map.hidden) map.open = false;
   if (map.open) renderYardMap();
 
@@ -159,7 +146,7 @@ function renderCalc() {
   document.getElementById("len-display").textContent = `${state.len} ft`;
   document.getElementById("wid-display").textContent = `${state.wid} ft`;
   document.getElementById("depth-display").textContent = `${state.depth} in`;
-  document.getElementById("cubic-yards").textContent = cy.toFixed(1);
+  document.getElementById("cubic-yards").textContent = cy.toFixed(2);
   document.getElementById("coverage").textContent =
     `${(state.len * state.wid).toLocaleString()} ft²`;
   document.getElementById("cubic-feet").textContent = Math.round(
@@ -315,10 +302,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const bindSlider = (id, key) => {
     const el = document.getElementById(id);
     if (!el) return;
+    const exact = document.getElementById(id + "-exact");
     el.addEventListener("input", () => {
       state[key] = Number(el.value);
+      if (exact) exact.value = el.value;
       renderCalc();
     });
+    exact?.addEventListener("input", () => {
+      const value = exact.valueAsNumber;
+      if (!Number.isFinite(value) || !exact.validity.valid) return;
+      state[key] = value;
+      el.value = value;
+      renderCalc();
+    });
+    exact?.addEventListener("blur", () => { if (!exact.validity.valid || !exact.value) exact.value = state[key]; });
   };
   bindSlider("len", "len");
   bindSlider("wid", "wid");
