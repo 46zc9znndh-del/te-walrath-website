@@ -10,10 +10,10 @@
   <meta property="og:description" content="Family owned since 1968. Trucking, specialty soil and sand, landscape supply and nursery from Tacoma, Gig Harbor and Olympia." />
   <meta property="og:image" content="img/site/home-hero-zoom.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hero/hero.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -69,22 +69,22 @@
     <section class="paths">
       <div class="wrap">
         <div class="paths-head" data-a="up"><div class="eyebrow">Start here</div><h2>What are you working on?</h2></div>
-        <ol class="path-list" data-a="up"><li class="path" data-img="img/site/card-supply.webp"><button type="button" class="path-order" data-open-order><span class="path-no">01</span><span class="path-t">Bark, soil or rock for my yard</span><span class="path-d">Order from Gig Harbor, Tacoma or Olympia and we deliver any size load.</span><span class="path-go" aria-hidden="true">&rarr;</span></button></li><li class="path" data-img="img/site/card-trucking.webp"><a href="trucking.html"><span class="path-no">02</span><span class="path-t">Something hauled or moved</span><span class="path-d">Bulk material, equipment, poles and specialty loads.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li><li class="path" data-img="img/site/card-specialty.webp"><a href="specialty.html"><span class="path-no">03</span><span class="path-t">Soil or sand built to a spec</span><span class="path-d">Stormwater and green roof media, sports-field and golf sands.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li><li class="path" data-img="img/site/card-nursery.webp"><a href="nursery.html"><span class="path-no">04</span><span class="path-t">Plants and garden supplies</span><span class="path-d">Our Gig Harbor nursery, The Barn and Portland Avenue.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li></ol>
+        <ul class="path-list" data-a="up"><li class="path" data-img="img/site/card-supply.webp"><button type="button" class="path-order" data-open-order><span class="path-t">Bark, soil or rock for my yard</span><span class="path-d">Order from Gig Harbor, Tacoma or Olympia. We deliver any size load.</span><span class="path-go" aria-hidden="true">&rarr;</span></button></li><li class="path" data-img="img/site/card-trucking.webp"><a href="trucking.html"><span class="path-t">Something hauled or moved</span><span class="path-d">Bulk material, equipment, poles and specialty loads.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li><li class="path" data-img="img/site/card-specialty.webp"><a href="specialty.html"><span class="path-t">Soil or sand built to a spec</span><span class="path-d">Stormwater and green roof media, sports-field and golf sands.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li><li class="path" data-img="img/site/card-nursery.webp"><a href="nursery.html"><span class="path-t">Plants and garden supplies</span><span class="path-d">Our Gig Harbor nursery, The Barn and Portland Avenue.</span><span class="path-go" aria-hidden="true">&rarr;</span></a></li></ul>
         <div class="plist-float" aria-hidden="true"><img alt="" /></div>
       </div>
     </section>
     <section class="statband" aria-label="Walrath by the numbers">
       <div class="wrap statband-grid" data-a="up">
-        <div class="stat"><span class="stat-n" data-count="1968" data-from="1900">1968</span><span class="stat-l">Family owned since</span></div>
+        <div class="stat"><span class="stat-n" data-count="1968" data-from="1940">1968</span><span class="stat-l">Family owned since</span></div>
         <div class="stat"><span class="stat-n" data-count="120" data-suffix="+">120+</span><span class="stat-l">Employees</span></div>
         <div class="stat"><span class="stat-n" data-count="3">3</span><span class="stat-l">Bulk material yards</span></div>
         <div class="stat"><span class="stat-n" data-count="3">3</span><span class="stat-l">Nursery locations</span></div>
-        <div class="stat"><span class="stat-n" data-count="7" data-suffix=" ac">7 ac</span><span class="stat-l">Production blending yard</span></div>
+        <div class="stat"><span class="stat-n" data-count="7">7</span><span class="stat-l">Acre production blending yard</span></div>
       </div>
     </section>
     <section class="origin">
       <div class="wrap origin-grid">
-        <div class="origin-media" data-a="clip"><img src="img/site/hist-bw.webp" alt="Early Walrath log truck" width="1100" height="1100" loading="lazy" decoding="async" data-parallax="0.08" /></div>
+        <div class="origin-media" data-a="clip"><img src="img/site/hist-bw.webp" srcset="img/site/hist-bw-sm.webp 800w, img/site/hist-bw.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Early Walrath log truck" width="1100" height="1100" loading="lazy" decoding="async" /></div>
         <div class="origin-copy" data-a="up">
           <div class="eyebrow">Since 1968</div>
           <h2>It started with one truck.</h2>
@@ -114,14 +114,14 @@
           <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
           <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
         <div><div class="footer-col-title">Company</div><div class="footer-links">
-          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="join.html">Careers</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
-  <script src="guide.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="guide.js?v=9" defer></script>
+  <script src="site.js?v=9" defer></script>
 </body>
 </html>

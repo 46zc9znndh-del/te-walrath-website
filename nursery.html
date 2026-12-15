@@ -10,10 +10,9 @@
   <meta property="og:description" content="Nursery plants and garden supplies at Walrath Landscape Supply & Nursery in Gig Harbor, The Barn Nursery in Olympia and Portland Avenue Nursery in Tacoma." />
   <meta property="og:image" content="img/site/nursery-hero.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-nursery">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,13 +51,25 @@
     </section>
     <section class="origin" id="gig-harbor">
       <div class="wrap origin-grid">
-        <div class="mosaic" data-a="clip"><img src="img/site/gh-tools.webp" alt="Garden tools in the Gig Harbor store" width="1100" height="1467" loading="lazy" decoding="async" /><img src="img/site/gh-bagged.webp" alt="Walrath Signature Potting Mix and Compost" width="1100" height="733" loading="lazy" decoding="async" /><img src="img/site/gh-stone.webp" alt="Flagstone at Gig Harbor" width="1100" height="733" loading="lazy" decoding="async" /></div>
+        <div class="mosaic" data-a="clip"><img src="img/site/gh-tools.webp" srcset="img/site/gh-tools-sm.webp 800w, img/site/gh-tools.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Garden tools in the Gig Harbor store" width="1100" height="1467" loading="lazy" decoding="async" /><img src="img/site/gh-bagged.webp" srcset="img/site/gh-bagged-sm.webp 800w, img/site/gh-bagged.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Walrath Signature Potting Mix and Compost" width="1100" height="733" loading="lazy" decoding="async" /><img src="img/site/gh-stone.webp" srcset="img/site/gh-stone-sm.webp 800w, img/site/gh-stone.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Flagstone at Gig Harbor" width="1100" height="733" loading="lazy" decoding="async" /></div>
         <div class="origin-copy" data-a="up">
           <div class="eyebrow">Gig Harbor</div>
           <h2>More than a nursery.</h2>
           <p>Nursery plants, a full garden store, Walrath-bagged soils and compost, flagstone, pavers and Castohn&reg; fire kits, plus John Deere equipment rental.</p>
           <a class="text-link" href="supply.html#yards">Hours &amp; directions &rarr;</a>
         </div>
+      </div>
+    </section>
+    <section class="blog">
+      <div class="wrap blog-grid">
+        <div data-a="up"><div class="eyebrow">Our blog</div><h2>Planting tips, how-tos and seasonal picks.</h2>
+          <p>Posts from the Walrath team publish here from the admin panel.</p></div>
+        <form class="news" data-form="newsletter" novalidate data-a="up">
+          <label class="field"><span>Get seasonal deals and tips by email</span><input type="email" name="email" required placeholder="you@example.com" /></label>
+          <button type="submit" class="btn btn-primary">Sign up</button>
+          <p class="form-note">Prototype. Connects to Klaviyo once Walrath shares the list.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -82,13 +93,13 @@
           <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
           <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
         <div><div class="footer-col-title">Company</div><div class="footer-links">
-          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="join.html">Careers</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="site.js?v=9" defer></script>
 </body>
 </html>

@@ -10,10 +10,9 @@
   <meta property="og:description" content="Family owned and operated since 1968. The TE Walrath story, core values, community and careers." />
   <meta property="og:image" content="img/site/about-hero.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-about">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,103 +38,104 @@
         <p data-a="up">Tom Sr. ran a single truck for almost 20 years while Marlene kept the books. Tom Jr. started driving alongside his dad in 1987. He runs the company today and still hops in a truck when he&rsquo;s needed.</p>
       </div>
     </header>
-    <section class="hscroll hscroll--tl" id="timeline" aria-label="Walrath timeline">
-      <div class="hscroll-pin">
-        <div class="wrap hscroll-head"><div class="eyebrow">Our history</div><h2>From one truck to four divisions</h2></div>
-        <ol class="hscroll-track">
+    <section class="timeline-sec" id="timeline" aria-label="Walrath timeline">
+      <div class="wrap tl-head">
+        <div data-a="up"><div class="eyebrow">Our history</div><h2>From one truck to four divisions</h2></div>
+        <div class="tl-ctrls" data-a="up"><button type="button" class="tl-btn" data-dir="-1" aria-label="Earlier">&larr;</button><button type="button" class="tl-btn" data-dir="1" aria-label="Later">&rarr;</button></div>
+      </div>
+      <ol class="tl-track" tabindex="0" aria-label="Timeline, scroll sideways">
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-1968.webp" alt="The first truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-1968.webp" srcset="img/site/hist-1968-sm.webp 800w, img/site/hist-1968.webp 1100w" sizes="330px" alt="The first truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">1968</span><h3>The first truck</h3><p>Tom Walrath Sr. becomes an owner/operator with a 1963 Peterbilt log truck.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-early.webp" alt="First new self-loader" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-early.webp" srcset="img/site/hist-early-sm.webp 800w, img/site/hist-early.webp 1100w" sizes="330px" alt="First new self-loader" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">1972</span><h3>First new self-loader</h3><p>Tom Sr. buys his first new self-loading logging truck, operating in Sequim.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-bw.webp" alt="A shop of our own" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-bw.webp" srcset="img/site/hist-bw-sm.webp 800w, img/site/hist-bw.webp 1100w" sizes="330px" alt="A shop of our own" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">1975</span><h3>A shop of our own</h3><p>Walrath moves from Sequim and builds a truck shop. Hauling aggregates for commercial customers starts in the late 70s.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>Mid 80s</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">Mid 80s</span><h3>Rail cars &amp; pumice</h3><p>Offloading pumice and rail cars for a local food mill.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>1987</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">1987</span><h3>Second generation</h3><p>Tom Jr. joins the company. Walrath starts hauling for Mutual Materials.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>1992</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">1992</span><h3>Golf sand</h3><p>First transfer truck, delivering golf sand. Walrath buys screened sand and compost for golf courses.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-shop.webp" alt="The first blender" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-shop.webp" srcset="img/site/hist-shop-sm.webp 800w, img/site/hist-shop.webp 1100w" sizes="330px" alt="The first blender" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">1995</span><h3>The first blender</h3><p>Walrath buys its first blender to start making soil, and its first cement tanker.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-tacoma.webp" alt="Tacoma" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-tacoma.webp" srcset="img/site/hist-tacoma-sm.webp 800w, img/site/hist-tacoma.webp 1100w" sizes="330px" alt="Tacoma" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">2000</span><h3>Tacoma</h3><p>Offices move to Portland Ave in 1999. Tom Sr. and Marlene start their retirement, and Walrath takes over H&amp;B Fuel in Tacoma.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>2007</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">2007</span><h3>On the water</h3><p>Walrath buys port property to transload aggregate on the water. Teri joins the office.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>2010</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">2010</span><h3>Through the downturn</h3><p>The fleet is cut in half to survive the economic crash.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-gh.webp" alt="Gig Harbor" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-gh.webp" srcset="img/site/hist-gh-sm.webp 800w, img/site/hist-gh.webp 1100w" sizes="330px" alt="Gig Harbor" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">2013</span><h3>Gig Harbor</h3><p>Walrath takes over the Gig Harbor location from Erin Rockery. Travis and Tyler join full time in the mid 2010s.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>2016</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">2016</span><h3>Pole hauling</h3><p>Tom Sr. comes back part time to repair trucks and start pole hauling.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-50.webp" alt="50 years" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-50.webp" srcset="img/site/hist-50-sm.webp 800w, img/site/hist-50.webp 1100w" sizes="330px" alt="50 years" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">2018</span><h3>50 years</h3><p>TE Walrath celebrates its 50th anniversary.</p>
             </li>
             <li class="tl-card">
-              <div class="tl-media"><img src="img/site/hist-prod.webp" alt="Production blending yard" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <div class="tl-media"><img src="img/site/hist-prod.webp" srcset="img/site/hist-prod-sm.webp 800w, img/site/hist-prod.webp 1100w" sizes="330px" alt="Production blending yard" width="1100" height="733" loading="lazy" decoding="async" /></div>
               <span class="tl-year">2020</span><h3>Production blending yard</h3><p>A 7-acre production blending yard is added. Tracey and Tanner join in the 2020s.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>2023</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">2023</span><h3>Olympia &amp; The Barn</h3><p>Walrath buys the Olympia yard and The Barn Nursery.</p>
             </li>
-            <li class="tl-card">
-              <div class="tl-media tl-media--year"><span>2025</span></div>
+            <li class="tl-card tl-card--text">
+              
               <span class="tl-year">2025</span><h3>Portland Avenue Nursery</h3><p>Walrath buys Portland Avenue Nursery.</p>
             </li>
-        </ol>
-        <div class="wrap"><div class="hscroll-bar"><span></span></div></div>
-      </div>
+      </ol>
+      <div class="wrap"><div class="tl-bar"><span></span></div></div>
     </section>
     <section class="values">
       <div class="wrap values-grid">
         <div data-a="up"><div class="eyebrow">Core purpose</div><h2>Enhancing Lives by Serving Others</h2>
           <p>Walrath actively pursues to improve the quality of life of its employees and community by delivering superior products and services.</p></div>
-        <ol class="value-rows" data-a="up">
-          <li><span>01</span>Dependable Service with Integrity</li>
-          <li><span>02</span>Accountable, Responsible Leadership</li>
-          <li><span>03</span>Equipping People for Success</li>
-          <li><span>04</span>Dedicated to Family and Community</li>
-        </ol>
+        <ul class="value-rows" data-a="up">
+          <li>Dependable Service with Integrity</li>
+          <li>Accountable, Responsible Leadership</li>
+          <li>Equipping People for Success</li>
+          <li>Dedicated to Family and Community</li>
+        </ul>
       </div>
     </section>
     <section class="community" id="community">
       <div class="wrap">
         <div class="sec-head" data-a="up"><div><div class="eyebrow">Community</div><h2>Out in the community</h2></div><p class="sec-meta">Hometown parades, Touch a Truck events and game days with the Tacoma Rainiers.</p></div>
         <div class="stagger">
-          <figure data-a="clip"><img src="img/site/community-parade.webp" alt="Walrath truck hauling an oversize load in a parade" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>Hometown parade</figcaption></figure>
-          <figure data-a="clip"><img src="img/site/community-rainiers.webp" alt="Walrath Landscape Supply jacket at Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>Tacoma Rainiers</figcaption></figure>
-          <figure data-a="clip"><img src="img/site/community-crew.webp" alt="Crew in Walrath shirts dragging the infield" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>On the field</figcaption></figure>
+          <figure data-a="clip"><img src="img/site/community-parade.webp" srcset="img/site/community-parade-sm.webp 800w, img/site/community-parade.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Walrath truck hauling an oversize load in a parade" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>Hometown parade</figcaption></figure>
+          <figure data-a="clip"><img src="img/site/community-rainiers.webp" srcset="img/site/community-rainiers-sm.webp 800w, img/site/community-rainiers.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Walrath Landscape Supply jacket at Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>Tacoma Rainiers</figcaption></figure>
+          <figure data-a="clip"><img src="img/site/community-crew.webp" srcset="img/site/community-crew-sm.webp 800w, img/site/community-crew.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Crew in Walrath shirts dragging the infield" width="1100" height="733" loading="lazy" decoding="async" /><figcaption>On the field</figcaption></figure>
         </div>
       </div>
     </section>
     <section class="origin" id="team">
       <div class="wrap origin-grid">
-        <div class="origin-media" data-a="clip"><img src="img/site/team.webp" alt="The Walrath team" width="1100" height="733" loading="lazy" decoding="async" /></div>
+        <div class="origin-media" data-a="clip"><img src="img/site/team.webp" srcset="img/site/team-sm.webp 800w, img/site/team.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="The Walrath team" width="1100" height="733" loading="lazy" decoding="async" /></div>
         <div class="origin-copy" data-a="up">
           <div class="eyebrow">Meet the team</div>
           <h2>Three generations, and the crew behind them.</h2>
@@ -144,10 +144,10 @@
       </div>
     </section>
     <section class="cta-band" id="join">
-      <img src="img/site/shop.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" class="cta-bg" />
+      <img src="img/site/shop.webp" srcset="img/site/shop-sm.webp 800w, img/site/shop.webp 1100w" sizes="100vw" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" class="cta-bg" />
       <div class="wrap cta-inner" data-a="up">
-        <div><div class="eyebrow">Join the team</div><h2>Drivers, operators, mechanics, yard and nursery crews.</h2><p>Open positions will be listed here once the Paylocity careers page is live.</p></div>
-        <div class="cta-btns"><a class="btn btn-primary" href="mailto:support@tewalrath.com?subject=Careers%20at%20Walrath">Ask about openings</a></div>
+        <div><div class="eyebrow">Join the team</div><h2>Drivers, operators, mechanics, yard and nursery crews.</h2><p>See the roles we&rsquo;re hiring for now.</p></div>
+        <div class="cta-btns"><a class="btn btn-primary" href="join.html">Career opportunities</a></div>
       </div>
     </section>
   </main>
@@ -171,13 +171,13 @@
           <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
           <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
         <div><div class="footer-col-title">Company</div><div class="footer-links">
-          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="join.html">Careers</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="site.js?v=9" defer></script>
 </body>
 </html>

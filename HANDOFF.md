@@ -330,3 +330,21 @@ Order Now dropdown easing. On phones the pinned sections become swipeable rows.
 - Golf course photos, service-area truck list / map, spec PDFs, Paylocity careers URL, Klaviyo form.
 - Better Landscape Supply hero (Rebecca plans to find one).
 - Admin panel photo upload: size guide is in `IMAGE-SIZES.md`.
+
+## v6: polish + wireframe pass (Dec 2026)
+Heroes unchanged from v5. Below them:
+- No section numbering anywhere. Hero buttons share one height. "7 ac" now reads "7 · Acre production blending yard".
+- About timeline: native sideways scroller (arrows, drag, swipe, keyboard, progress bar). The pinned scroll-jack is gone.
+- Motion rebuilt: heroes animate on load; sections reveal earlier and faster; photos load a screen ahead so reveals don't pop;
+  hero zoom and parallax use CSS scroll timelines (no scroll listeners); fonts self-hosted and preloaded.
+- Trucking (wireframe): stats 65 trucks / 90,000 tons / years since 1968 (from the wireframe, please confirm), "what sets us apart",
+  service-area map (WA/OR, Canadian border, Moses Lake, Portland), fleet photo grid with services on hover/tap,
+  dark "Your point of contact" card. Hero video = media/trucking/fleet-reel.mp4 from flagship-polish.
+- Soil + Sand (wireframes): service tiles → 6 service pages (stormwater-media, green-roof-media, custom-blending,
+  golf-course-materials, sports-field-materials, turf-management), partner logo strips (Drive "partner logo assets").
+- Landscape Supply rebuilt: yard strip, "What are you building?" project picker, full material lists, delivery steps,
+  calculator / yards / rentals, delivery FAQ. 32 yard-neutral material pages in /materials (data from olympia/products.json).
+- Nursery blog + newsletter signup (Klaviyo placeholder). Careers page join.html (roles from flagship-polish).
+- Cookie consent banner; GTM loads only after Accept (set GTM_ID in site.js).
+
+Still needed: manager names/photos/quotes, confirmation of trucking stats, GTM ID, Klaviyo list, form routing, spec PDFs, value examples.

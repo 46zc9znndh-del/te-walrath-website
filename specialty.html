@@ -10,10 +10,9 @@
   <meta property="og:description" content="Walrath Soil Technologies and Sand Products: stormwater and green roof media, custom blends, golf and sports-field sands." />
   <meta property="og:image" content="img/site/card-soil.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-specialty">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +31,7 @@
   <main id="main">
     <header class="doors">
       <a class="door" href="soil.html">
-        <img src="img/site/card-soil.webp" alt="Walrath stormwater media at Des Moines Marina" width="1200" height="811" fetchpriority="high" />
+        <img src="img/site/card-soil.webp" srcset="img/site/card-soil-sm.webp 800w, img/site/card-soil.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Walrath stormwater media at Des Moines Marina" width="1200" height="811" fetchpriority="high" />
         <span class="door-scrim" aria-hidden="true"></span>
         <span class="door-copy"><span class="band-label">Specialty Materials</span><span class="door-t">Soil Technologies</span><span class="door-d">Stormwater and green roof media, custom blends, Organic-Lock.</span><span class="door-go">Explore &rarr;</span></span>
       </a>
@@ -45,13 +44,13 @@
     <section class="spec-intro">
       <div class="wrap spec-intro-grid">
         <h1 data-a="up">Engineered soils and sands, blended to spec in our own production yard.</h1>
-        <div data-a="up">
-          <p>Soil Technologies and Sand Products often work with the same engineers, contractors and facility managers, and Walrath trucks deliver most of what they make.</p>
-          <ul class="partner-row">
-            <li><strong>rooflite&reg;</strong> Certified blender</li>
-            <li><img src="img/site/organiclock-logo.webp" alt="Organic-Lock Stabilized Aggregate" width="200" height="52" loading="lazy" /></li>
-          </ul>
-        </div>
+        <p data-a="up">Soil Technologies and Sand Products often work with the same engineers, contractors and facility managers, and Walrath trucks deliver most of what they make.</p>
+      </div>
+    </section>
+    <section class="logos">
+      <div class="wrap logos-inner">
+        <div class="eyebrow" data-a="up">Partners &amp; certifications</div>
+        <ul class="logo-row" data-a="up"><li><span class="logo-word">rooflite&reg; certified blender</span></li><li><img src="img/partners/organic-lock.webp" alt="Organic-Lock" loading="lazy" /></li><li><img src="img/partners/gcsaa.png" alt="Western Washington Chapter GCSAA" loading="lazy" /></li><li><img src="img/partners/ridgetop.png" alt="Ridgetop Golf" loading="lazy" /></li><li><img src="img/partners/nwtga.png" alt="Northwest Turfgrass Association" loading="lazy" /></li><li><img src="img/partners/filterra.png" alt="Filterra" loading="lazy" /></li><li><img src="img/partners/contech.png" alt="Contech" loading="lazy" /></li><li><img src="img/partners/hydrotech.png" alt="Hydrotech" loading="lazy" /></li><li><img src="img/partners/sika.png" alt="Sika" loading="lazy" /></li><li><img src="img/partners/columbia-green.png" alt="Columbia Green Technologies" loading="lazy" /></li></ul>
       </div>
     </section>
   </main>
@@ -75,13 +74,13 @@
           <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
           <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
         <div><div class="footer-col-title">Company</div><div class="footer-links">
-          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="join.html">Careers</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="site.js?v=9" defer></script>
 </body>
 </html>

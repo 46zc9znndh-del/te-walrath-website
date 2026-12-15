@@ -10,10 +10,9 @@
   <meta property="og:description" content="Bulk bark, mulch, soil, compost and rock in Gig Harbor, Tacoma and Olympia, with home and commercial delivery." />
   <meta property="og:image" content="img/site/supply-hero.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-supply">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,65 +39,76 @@
         <div class="band-ctas" data-a="up"><div class="order-dd order-dd--hero"><button type="button" class="btn btn-primary order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div><a class="btn btn-ghost" href="#calc">Calculate your material</a></div>
       </div>
     </header>
-    <section class="prods">
+    <section class="yardstrip" aria-label="Our yards">
+      <div class="wrap yardstrip-grid">
+        <a href="#yards" data-yard="1"><span class="ys-k">Gig Harbor</span><span class="ys-v">4521 56th St NW &middot; (253) 858-8184</span></a>
+        <a href="#yards" data-yard="0"><span class="ys-k">Tacoma</span><span class="ys-v">4810 Portland Ave E &middot; (253) 472-1252</span></a>
+        <a href="#yards" data-yard="2"><span class="ys-k">Olympia</span><span class="ys-v">9418 Old Hwy 99 SE &middot; (360) 754-3722</span></a>
+      </div>
+    </section>
+    <section class="phelp">
+      <div class="wrap">
+        <div class="sec-head" data-a="up"><div><div class="eyebrow">Start with your project</div><h2>What are you building?</h2></div><p class="sec-meta">Pick a project to see the materials people usually use for it.</p></div>
+        <div class="ptabs" role="tablist" aria-label="Projects" data-a="up"><button type="button" role="tab" class="ptab is-on" aria-selected="true" data-tab="0">New or patched lawn</button><button type="button" role="tab" class="ptab" aria-selected="false" data-tab="1">Garden beds &amp; pots</button><button type="button" role="tab" class="ptab" aria-selected="false" data-tab="2">Driveway, path or drainage</button><button type="button" role="tab" class="ptab" aria-selected="false" data-tab="3">Cover beds or a play area</button></div>
+        <div class="ppanes" data-a="up">
+            <div class="ppane is-on" role="tabpanel" data-pane="0">
+              <div class="ppane-media"><img src="img/bulk/soil.jpg" alt="" loading="lazy" width="800" height="600" /></div>
+              <div class="ppane-copy"><p>Turf Booster or 3-Way Topsoil to prep and top-dress, plus seed and fertilizer.</p><div class="ppane-links"><a href="materials/turf-booster.html">Turf Booster &rarr;</a><a href="materials/3-way-topsoil.html">3-Way Topsoil &rarr;</a></div></div>
+            </div>
+            <div class="ppane" role="tabpanel" data-pane="1">
+              <div class="ppane-media"><img src="img/site/gh-bagged.webp" alt="" loading="lazy" width="800" height="600" /></div>
+              <div class="ppane-copy"><p>Premium Garden Blend for raised beds, House Blend Potting Soil for containers, compost to amend.</p><div class="ppane-links"><a href="materials/premium-garden-blend.html">Premium Garden Blend &rarr;</a><a href="materials/house-blend-potting-soil.html">House Blend Potting Soil &rarr;</a><a href="materials/compost.html">Compost &rarr;</a></div></div>
+            </div>
+            <div class="ppane" role="tabpanel" data-pane="2">
+              <div class="ppane-media"><img src="img/bulk/aggregates.jpg" alt="" loading="lazy" width="800" height="600" /></div>
+              <div class="ppane-copy"><p>Crushed minus rock for driveways and paths, clean drain rock for drainage, pea gravel for walkways.</p><div class="ppane-links"><a href="materials/58-minus.html">5/8&quot; Minus — Gray &rarr;</a><a href="materials/78-drain-rock.html">7/8&quot; Drain Rock &rarr;</a><a href="materials/38-pea-gravel.html">3/8&quot; Pea Gravel &rarr;</a></div></div>
+            </div>
+            <div class="ppane" role="tabpanel" data-pane="3">
+              <div class="ppane-media"><img src="img/bulk/mulches.jpg" alt="" loading="lazy" width="800" height="600" /></div>
+              <div class="ppane-copy"><p>Bark in fine, medium or nugget sizes for beds, cedar play chips for play areas, pathway bark for trails.</p><div class="ppane-links"><a href="materials/medium-bark.html">Medium Bark &rarr;</a><a href="materials/cedar-play-chips.html">Cedar Play Chips &rarr;</a><a href="materials/walk-onpathway-bark.html">Walk-On/Pathway Bark &rarr;</a></div></div>
+            </div>
+        </div>
+      </div>
+    </section>
+    <section class="mats" id="materials">
       <div class="wrap">
         <div class="sec-head" data-a="up"><div><div class="eyebrow">Bulk materials</div><h2>What&rsquo;s in the yard</h2></div><div><div class="order-dd order-dd--page"><button type="button" class="btn btn-outline order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div></div></div>
-        <ul class="prod-row">
-          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/aggregates.jpg" alt="Aggregates" width="800" height="600" loading="lazy" /></div><h3>Aggregates</h3><p>Drain rock, driveway rock, pea gravel, crushed rock and sand.</p></li>
-          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/mulches.jpg" alt="Mulch and Bark" width="800" height="600" loading="lazy" /></div><h3>Mulch &amp; Bark</h3><p>Fine, medium and nugget bark, play chips, hog fuel and pathway bark.</p></li>
-          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/soil.jpg" alt="Soil and Amendments" width="800" height="600" loading="lazy" /></div><h3>Soil &amp; Amendments</h3><p>Topsoil, Turf Booster, garden blend, compost and potting soil.</p></li>
+        <div class="mat-grid">
+          <article class="mat" data-a="up">
+            <div class="mat-media"><img src="img/bulk/soil.jpg" alt="Soil and Compost" width="800" height="600" loading="lazy" /></div>
+            <h3>Soil &amp; Compost</h3><p>Lawns, raised beds, gardens and containers.</p>
+            <ul class="mat-list"><li><a href="materials/3-way-topsoil.html">3-Way Topsoil</a></li><li><a href="materials/premium-garden-blend.html">Premium Garden Blend</a></li><li><a href="materials/turf-booster.html">Turf Booster</a></li><li><a href="materials/house-blend-potting-soil.html">House Blend Potting Soil</a></li><li><a href="materials/compost.html">Compost</a></li><li><a href="materials/moo-magic.html">Moo Magic</a></li><li><a href="materials/mushroom-compost.html">Mushroom Compost</a></li></ul>
+          </article>
+          <article class="mat" data-a="up">
+            <div class="mat-media"><img src="img/bulk/mulches.jpg" alt="Bark and Mulch" width="800" height="600" loading="lazy" /></div>
+            <h3>Bark &amp; Mulch</h3><p>Beds, play areas, pathways and weed control.</p>
+            <ul class="mat-list"><li><a href="materials/cedar-play-chips.html">Cedar Play Chips</a></li><li><a href="materials/fine-bark.html">Fine Red Bark</a></li><li><a href="materials/fine-dark-bark.html">Fine Dark Bark</a></li><li><a href="materials/large-nugget-bark.html">Medium Nugget Bark</a></li><li><a href="materials/medium-bark.html">Medium Bark</a></li><li><a href="materials/small-nugget-bark.html">Small Nugget Bark</a></li><li><a href="materials/walk-onpathway-bark.html">Walk-On/Pathway Bark</a></li><li><a href="materials/sawdust-alder.html">Sawdust (Alder)</a></li><li><a href="materials/hog-fuel.html">Hog Fuel</a></li></ul>
+          </article>
+          <article class="mat" data-a="up">
+            <div class="mat-media"><img src="img/bulk/aggregates.jpg" alt="Rock and Aggregates" width="800" height="600" loading="lazy" /></div>
+            <h3>Rock &amp; Aggregates</h3><p>Driveways, drainage, paths, base and fill.</p>
+            <ul class="mat-list"><li><a href="materials/4-to-dust.html">#4 to Dust</a></li><li><a href="materials/1-12-clean-black.html">1 1/4&quot; Clean — Black</a></li><li><a href="materials/1-12-drain-rock.html">1 1/2&quot; Drain Rock</a></li><li><a href="materials/1-14-clean.html">1 1/4&quot; Clean — Grey</a></li><li><a href="materials/1-14-minus.html">1 1/4&quot; Minus — Grey</a></li><li><a href="materials/3x10-castle-rock.html">3&quot; × 10&quot; Castle Rock</a></li><li><a href="materials/34-clean-black.html">3/4&quot; Clean — Black</a></li><li><a href="materials/34-to-3-castle-rock.html">3/4&quot; × 3&quot; Castle Rock</a></li><li><a href="materials/38-pea-gravel.html">3/8&quot; Pea Gravel</a></li><li><a href="materials/58-minus.html">5/8&quot; Minus — Gray</a></li><li><a href="materials/78-drain-rock.html">7/8&quot; Drain Rock</a></li><li><a href="materials/utility-sand.html">Utility Sand</a></li><li><a href="materials/1-14-minus-black.html">1 1/4&quot; Minus — Black</a></li><li><a href="materials/58-minus-black.html">5/8&quot; Minus — Black</a></li><li><a href="materials/pumice.html">Pumice</a></li><li><a href="materials/greens-grade-sand.html">Greens Grade Sand</a></li></ul>
+          </article>
+        </div>
+        <p class="sec-meta" style="margin-top:22px">Availability varies by yard. Each yard&rsquo;s catalog shows what&rsquo;s in stock.</p>
+      </div>
+    </section>
+    <section class="deliv">
+      <div class="deliv-media" data-a="clip"><img src="img/site/delivery-load.webp" srcset="img/site/delivery-load-sm.webp 800w, img/site/delivery-load.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" alt="Loading a Walrath delivery truck" width="1100" height="733" loading="lazy" decoding="async" data-parallax /></div>
+      <div class="deliv-copy" data-a="up">
+        <div class="eyebrow">Home &amp; commercial delivery</div>
+        <h2>Homeowners and contractors welcome.</h2>
+        <p>Most of our deliveries go to homes, but landscapers, builders and commercial job sites order from us every day.</p>
+        <ul class="deliv-steps">
+          <li><strong>Pick your yard</strong><span>Gig Harbor, Tacoma or Olympia.</span></li>
+          <li><strong>Order online</strong><span>The catalog shows that yard&rsquo;s delivery zone.</span></li>
+          <li><strong>We deliver</strong><span>Any size load, to your driveway or job site.</span></li>
         </ul>
+        <div class="order-dd order-dd--page"><button type="button" class="btn btn-primary order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div>
       </div>
     </section>
-    <section class="origin origin--flip">
-      <div class="wrap origin-grid">
-        <div class="origin-media" data-a="clip"><img src="img/site/delivery-load.webp" alt="Loading a Walrath delivery truck" width="1100" height="733" loading="lazy" decoding="async" data-parallax="0.08" /></div>
-        <div class="origin-copy" data-a="up">
-          <div class="eyebrow">Home &amp; commercial delivery</div>
-          <h2>Homeowners and contractors welcome.</h2>
-          <p>Most of our deliveries go to homes, but landscapers, builders and commercial job sites order from us every day. Pick your yard and order online, or call and we&rsquo;ll set it up.</p>
-        </div>
-      </div>
-    </section>
-    <section class="block" data-reveal>
+    <section class="supply-tools" data-reveal>
       <div class="wrap">
-
-      <div id="yards">
-        <div class="block-head">
-          <h2>Our locations</h2>
-          <span class="block-meta" id="yard-clock">— Pacific</span>
-        </div>
-        <div class="yard-tabs" role="tablist" aria-label="Yard locations">
-          <button type="button" class="yard-tab is-active" data-index="0" role="tab">Tacoma</button>
-          <button type="button" class="yard-tab" data-index="1" role="tab">Gig Harbor</button>
-          <button type="button" class="yard-tab" data-index="2" role="tab">Olympia</button>
-          <button type="button" class="yard-tab" data-index="3" role="tab">NE Tacoma</button>
-        </div>
-        <div class="two-col yard-detail">
-          <div>
-            <h3 id="yard-name">Walrath Landscape Supply — Tacoma</h3>
-            <div class="yard-status" id="yard-status">Open</div>
-            <div class="yard-rows">
-              <div class="yard-row"><span class="k">Address</span><span class="v" id="yard-addr"></span></div>
-              <div class="yard-row"><span class="k">Phone</span><span class="v" id="yard-phone"></span></div>
-              <div class="yard-row"><span class="k">Email</span><span class="v" id="yard-email"></span></div>
-              <div class="yard-row"><span class="k">Hours</span><span class="v" id="yard-hours"></span></div>
-            </div>
-            <p class="yard-note" id="yard-note"></p>
-          </div>
-          <div>
-            <div class="yard-photo">
-              <img id="yard-img" src="img/yards/tacoma.jpg" alt="Tacoma location" width="900" height="675" />
-            </div>
-            <div class="stock-label">Products at this location</div>
-            <div class="stock-chips" id="yard-stock"></div>
-            <div class="yard-actions">
-              <a class="btn btn-primary btn-sm" id="yard-call" href="tel:2534721252">Call (253) 472-1252</a>
-              <a class="btn btn-outline" id="yard-maps" href="https://goo.gl/maps/d4XXSGqsRHw" target="_blank" rel="noopener">Directions</a>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <div id="calc">
         <div class="calc-grid">
@@ -145,10 +155,49 @@
               </div>
             </div>
             <p class="calc-note">Volume only — material weight varies by product and moisture, so your yard will confirm tonnage and the right truck for the load. Each location also has a volume calculator and delivery zones in its online catalog.</p>
-            <div style="margin-top:20px"><div class="order-dd order-dd--page"><button type="button" class="btn btn-primary btn-sm order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div></div>
+            <div style="margin-top:22px"><div class="order-dd order-dd--page"><button type="button" class="btn btn-primary order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div></div>
           </div>
         </div>
       </div>
+
+
+      <div id="yards">
+        <div class="block-head">
+          <h2>Our locations</h2>
+          <span class="block-meta" id="yard-clock">— Pacific</span>
+        </div>
+        <div class="yard-tabs" role="tablist" aria-label="Yard locations">
+          <button type="button" class="yard-tab is-active" data-index="0" role="tab">Tacoma</button>
+          <button type="button" class="yard-tab" data-index="1" role="tab">Gig Harbor</button>
+          <button type="button" class="yard-tab" data-index="2" role="tab">Olympia</button>
+          <button type="button" class="yard-tab" data-index="3" role="tab">NE Tacoma</button>
+        </div>
+        <div class="two-col yard-detail">
+          <div>
+            <h3 id="yard-name">Walrath Landscape Supply — Tacoma</h3>
+            <div class="yard-status" id="yard-status">Open</div>
+            <div class="yard-rows">
+              <div class="yard-row"><span class="k">Address</span><span class="v" id="yard-addr"></span></div>
+              <div class="yard-row"><span class="k">Phone</span><span class="v" id="yard-phone"></span></div>
+              <div class="yard-row"><span class="k">Email</span><span class="v" id="yard-email"></span></div>
+              <div class="yard-row"><span class="k">Hours</span><span class="v" id="yard-hours"></span></div>
+            </div>
+            <p class="yard-note" id="yard-note"></p>
+          </div>
+          <div>
+            <div class="yard-photo">
+              <img id="yard-img" src="img/yards/tacoma.jpg" alt="Tacoma location" width="900" height="675" />
+            </div>
+            <div class="stock-label">Products at this location</div>
+            <div class="stock-chips" id="yard-stock"></div>
+            <div class="yard-actions">
+              <a class="btn btn-primary btn-sm" id="yard-call" href="tel:2534721252">Call (253) 472-1252</a>
+              <a class="btn btn-outline" id="yard-maps" href="https://goo.gl/maps/d4XXSGqsRHw" target="_blank" rel="noopener">Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
 
       <div class="rentals" id="rentals">
         <div class="block-head">
@@ -176,6 +225,19 @@
       </div>
           </div>
     </section>
+    <section class="faq">
+      <div class="wrap faq-grid">
+        <div data-a="up"><div class="eyebrow">Delivery FAQ</div><h2>Good to know before you order</h2></div>
+        <div class="faq-list" data-a="up"><details class="faq-item"><summary>How do I order delivery?<span aria-hidden="true"></span></summary><p>Choose Order Now, pick the yard closest to you (Gig Harbor, Tacoma or Olympia) and place your order in that yard&rsquo;s online catalog. You can also call the yard and we&rsquo;ll set it up.</p></details><details class="faq-item"><summary>How big a load can you deliver?<span aria-hidden="true"></span></summary><p>Any size load, from a small home project to a full commercial job.</p></details><details class="faq-item"><summary>Do you deliver to my area?<span aria-hidden="true"></span></summary><p>Each yard&rsquo;s online catalog shows its delivery zones when you enter your address.</p></details><details class="faq-item"><summary>How much material do I need?<span aria-hidden="true"></span></summary><p>Use the cubic yard calculator above for volume. Weight varies by product and moisture, so your yard confirms tonnage and the right truck for the load.</p></details><details class="faq-item"><summary>Do you work with contractors?<span aria-hidden="true"></span></summary><p>Yes. Landscapers, builders and commercial job sites order from us every day, and each yard&rsquo;s catalog has an account login.</p></details><details class="faq-item"><summary>Can I pick up instead?<span aria-hidden="true"></span></summary><p>Yes. Visit any of our three yards. Hours are on each yard&rsquo;s Google listing; the yard tabs above have addresses and directions.</p></details></div>
+      </div>
+    </section>
+    <section class="cta-band">
+      <img src="img/site/nursery-hero.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" class="cta-bg" />
+      <div class="wrap cta-inner" data-a="up">
+        <div><div class="eyebrow">Garden &amp; nursery</div><h2>Plants, pots and garden supplies too.</h2><p>Our Gig Harbor location is a full nursery and garden store, and The Barn and Portland Avenue nurseries are part of the family.</p></div>
+        <div class="cta-btns"><a class="btn btn-primary" href="nursery.html">Visit the nursery</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -197,13 +259,13 @@
           <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
           <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
         <div><div class="footer-col-title">Company</div><div class="footer-links">
-          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="join.html">Careers</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span><button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
-  <script src="site.js?v=8"></script>
+  <script src="app.js?v=9" defer></script>
+  <script src="site.js?v=9" defer></script>
 </body>
 </html>
