@@ -2924,3 +2924,15 @@ header [data-a="clip"] img { animation: heroClipImg 1.8s var(--ease-out) both; a
   }
 }
 @media (prefers-reduced-motion: reduce) { header [data-a], header [data-a] img { animation: none !important; } }
+
+/* ---- v6.2: images never stretch to their HTML height; video crossfades over its poster ---- */
+img { height: auto; }
+.stagger img, .gallery img { height: auto; aspect-ratio: 4/5; }
+.gallery img { aspect-ratio: 4/3; }
+.feature-media img { height: 116%; }
+@media (max-width: 900px) { .feature-media { height: 62vh; } }
+.vhero-zoom { position: absolute; inset: 0; transform-origin: 50% 60%; }
+.vhero-poster, .vhero-zoom .vhero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vhero-zoom .vhero-media { opacity: 0; transition: opacity .9s var(--ease-out); }
+.vhero-zoom .vhero-media.is-playing { opacity: 1; }
+.page-band picture img, .ahero picture img { background: var(--ink); }

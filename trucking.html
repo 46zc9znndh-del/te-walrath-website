@@ -11,8 +11,8 @@
   <meta property="og:image" content="img/site/trucking-poster.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="img/site/trucking-poster.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="preload" as="image" href="img/site/reel-poster.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-trucking">
@@ -31,9 +31,10 @@
 
   <main id="main">
     <header class="vhero">
-      <video class="vhero-media" muted loop playsinline preload="metadata" poster="img/site/trucking-poster.webp" data-hero-zoom aria-hidden="true">
+      <div class="vhero-zoom" data-hero-zoom><img src="img/site/reel-poster.webp" srcset="img/site/reel-poster-sm.webp 960w, img/site/reel-poster.webp 1920w" sizes="100vw" alt="" aria-hidden="true" width="1920" height="1080" fetchpriority="high" decoding="async" class="vhero-poster" />
+      <video class="vhero-media" muted loop playsinline preload="auto" aria-hidden="true">
         <source src="media/trucking/fleet-reel.mp4" type="video/mp4" />
-      </video>
+      </video></div>
       <div class="vhero-scrim" aria-hidden="true"></div>
       <div class="wrap vhero-copy">
         <div class="band-label" data-a="up">Division 01 &middot; Trucking</div>
@@ -90,43 +91,43 @@
         <div class="sec-head" data-a="up"><div><div class="eyebrow">Equipment handling</div><h2>The fleet</h2></div><p class="sec-meta">Hover or tap a truck to see what it hauls.</p></div>
         <div class="fcard-grid">
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-pup.webp" srcset="img/site/fleet-pup-sm.webp 800w, img/site/fleet-pup.webp 1100w" sizes="(max-width: 900px) 100vw, 66vw" alt="Truck and Pup at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-pup.webp" srcset="img/site/fleet-pup-sm.webp 800w, img/site/fleet-pup.webp 1600w" sizes="(max-width: 900px) 100vw, 66vw" alt="Truck and Pup at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Truck &amp; Pup</h3>
             <ul class="fcard-list"><li>Aggregate hauling</li><li>Soil and custom blends</li><li>Bark and landscape material</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-solo.webp" srcset="img/site/fleet-solo-sm.webp 800w, img/site/fleet-solo.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Super Solo at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-solo.webp" srcset="img/site/fleet-solo-sm.webp 800w, img/site/fleet-solo.webp 1600w, img/site/fleet-solo-lg.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" alt="Super Solo at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Super Solo</h3>
             <ul class="fcard-list"><li>High-payload material hauling</li><li>Tight job sites</li><li>Lift axles</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-transfer.webp" srcset="img/site/fleet-transfer-sm.webp 800w, img/site/fleet-transfer.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Transfer and Belly Dump at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-transfer.webp" srcset="img/site/fleet-transfer-sm.webp 800w, img/site/fleet-transfer.webp 1600w, img/site/fleet-transfer-lg.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" alt="Transfer and Belly Dump at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Transfer &amp; Belly Dump</h3>
             <ul class="fcard-list"><li>Long-haul aggregate</li><li>Even spreading from bottom dumps</li><li>Golf and field sand</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-lowboy.webp" srcset="img/site/fleet-lowboy-sm.webp 800w, img/site/fleet-lowboy.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Lowboy and Heavy Haul at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-lowboy.webp" srcset="img/site/fleet-lowboy-sm.webp 800w, img/site/fleet-lowboy.webp 1600w, img/site/fleet-lowboy-lg.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" alt="Lowboy and Heavy Haul at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Lowboy &amp; Heavy Haul</h3>
             <ul class="fcard-list"><li>Heavy equipment moves</li><li>Oversize loads</li><li>Trailer lengths from Walrath</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-log.webp" srcset="img/site/fleet-log-sm.webp 800w, img/site/fleet-log.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Self-Loading Log Truck at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-log.webp" srcset="img/site/fleet-log-sm.webp 800w, img/site/fleet-log.webp 1600w, img/site/fleet-log-lg.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" alt="Self-Loading Log Truck at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Self-Loading Log Truck</h3>
             <ul class="fcard-list"><li>Log hauling</li><li>Utility pole hauling</li><li>Long loads loaded on site</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-dump.webp" srcset="img/site/fleet-dump-sm.webp 800w, img/site/fleet-dump.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="End Dump and Side Dump at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-dump.webp" srcset="img/site/fleet-dump-sm.webp 800w, img/site/fleet-dump.webp 1600w" sizes="(max-width: 900px) 50vw, 33vw" alt="End Dump and Side Dump at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>End Dump &amp; Side Dump</h3>
             <ul class="fcard-list"><li>Fast unloading in one spot</li><li>Construction material</li><li>Haul-away from job sites</li></ul>
           </article>
           <article class="fcard" tabindex="0" data-a="up">
-            <img src="img/site/fleet-yard.webp" srcset="img/site/fleet-yard-sm.webp 800w, img/site/fleet-yard.webp 1100w" sizes="(max-width: 900px) 50vw, 33vw" alt="Belt, Tanker and Flatbed at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
+            <img src="img/site/fleet-yard.webp" srcset="img/site/fleet-yard-sm.webp 800w, img/site/fleet-yard.webp 1600w, img/site/fleet-yard-lg.webp 2400w" sizes="(max-width: 900px) 50vw, 33vw" alt="Belt, Tanker and Flatbed at Walrath" width="1100" height="733" loading="lazy" decoding="async" />
             <div class="fcard-shade" aria-hidden="true"></div>
             <h3>Belt, Tanker &amp; Flatbed</h3>
             <ul class="fcard-list"><li>Belt trailers for precise placement</li><li>Pneumatic cement tankers</li><li>Flatbeds, including one with a Moffett</li></ul>
@@ -135,7 +136,7 @@
       </div>
     </section>
     <section class="feature">
-      <div class="feature-media" data-a="clip"><img src="img/site/proj-cheney-night.webp" srcset="img/site/proj-cheney-night-sm.webp 800w, img/site/proj-cheney-night.webp 1100w" sizes="100vw" alt="Walrath trucks inside Cheney Stadium at night" width="1200" height="622" loading="lazy" decoding="async" data-parallax /></div>
+      <div class="feature-media" data-a="clip"><img src="img/site/proj-cheney-night.webp" srcset="img/site/proj-cheney-night-sm.webp 800w, img/site/proj-cheney-night.webp 1600w, img/site/proj-cheney-night-lg.webp 2400w" sizes="100vw" alt="Walrath trucks inside Cheney Stadium at night" width="1200" height="622" loading="lazy" decoding="async" data-parallax /></div>
       <div class="wrap feature-copy" data-a="up">
         <div class="eyebrow">On the job &middot; 2026</div>
         <h2>Cheney Stadium, Tacoma</h2>
@@ -188,7 +189,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=10" defer></script>
-  <script src="site.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
+  <script src="site.js?v=11" defer></script>
 </body>
 </html>

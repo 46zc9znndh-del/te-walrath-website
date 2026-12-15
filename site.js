@@ -194,6 +194,8 @@
   /* ---------- hero video: play only while visible, never under reduced motion ---------- */
   $$("video").forEach((v) => {
     if (reduce || !v.querySelector("source")) return;
+    // fade in only once real frames are playing, so the poster never jumps or flashes black
+    v.addEventListener("playing", () => requestAnimationFrame(() => v.classList.add("is-playing")), { once: true });
     new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
   });
 
