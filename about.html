@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About — TE Walrath</title>
-  <meta name="description" content="Family owned and operated since 1968. The Walrath story — from a 1963 Peterbilt log truck to trucking, soil technologies, and landscape supply across the PNW." />
+  <title>About Us | TE Walrath</title>
+  <meta name="description" content="Family owned and operated since 1968. The TE Walrath story, core values, community and careers." />
   <meta name="theme-color" content="#0D0E10" />
+  <meta property="og:title" content="About Us | TE Walrath" />
+  <meta property="og:description" content="Family owned and operated since 1968. The TE Walrath story, core values, community and careers." />
+  <meta property="og:image" content="img/site/about-hero.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
-<body>
+<body class="page-about">
   <a class="skip-link" href="#main">Skip to content</a>
-
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="wordmark">WALRATH</a>
@@ -23,127 +25,275 @@
       </button>
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links">
+          <a href="about.html" aria-current="page">About Us</a>
           <a href="trucking.html">Trucking</a>
-          <a href="soil.html">Soil Technologies</a>
+          <a href="specialty.html">Specialty Materials</a>
           <a href="supply.html">Landscape Supply</a>
-          <a href="about.html" aria-current="page">About</a>
+          <a href="nursery.html">Nursery</a>
         </div>
-        <div class="nav-status">
-          <span class="nav-dot is-open" aria-hidden="true"></span>
-          <span>Tacoma · Gig Harbor · Olympia</span>
-        </div>
+        <a class="nav-order" href="supply.html#order">Order Home Delivery</a>
         <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
       </div>
     </div>
   </nav>
 
   <main id="main">
-    <section class="heritage page-heritage">
-      <img class="heritage-bg" src="img/bands/heritage.jpg" alt="" aria-hidden="true" width="1600" height="900" />
-      <div class="heritage-inner wrap" data-reveal>
-        <div class="heritage-intro">
-          <div class="eyebrow">Over 50 years of excellence</div>
-          <h1>Family owned and operated since 1968.</h1>
-          <p>Tom Sr. operated a single truck for almost 20 years, with his wife Marlene taking care of all the book work for the company. Then in May of 1987, Tom Jr. officially started driving a truck alongside his dad. Tom Sr. and Marlene are happily retired and Tom Jr. runs the company, but is always happy to hop into a truck if the need arises.</p>
+    <header class="band page-band">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/site/about-hero-sm.webp" />
+        <img src="img/site/about-hero.webp" alt="Walrath log truck in a hometown parade" width="1920" height="1280" fetchpriority="high" />
+      </picture>
+      <div class="band-scrim" aria-hidden="true"></div>
+      <div class="band-content" data-reveal>
+        <div class="band-label">About Walrath</div>
+        <h1>Family owned and operated since 1968.</h1>
+        <p>Tom Sr. ran a single truck for almost 20 years while Marlene kept the books. Tom Jr. started driving alongside his dad in May 1987. Today he runs the company and still hops in a truck when he’s needed.</p>
+        <div class="band-ctas"><a class="btn btn-primary" href="#timeline">Our timeline</a><a class="btn btn-ghost" href="#join">Join the team</a></div>
+      </div>
+    </header>
+    <section class="block" id="timeline" data-reveal>
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="eyebrow">Our history</div><h2>From one truck to four divisions</h2></div>
+          <p class="sec-meta">Swipe or scroll the timeline.</p>
         </div>
-        <div class="timeline">
-          <div class="timeline-card">
-            <div class="timeline-year">1968</div>
-            <div class="timeline-title">The first truck</div>
-            <div class="timeline-body">Tom Walrath Sr. becomes an owner/operator with the purchase of a 1963 Peterbilt log truck.</div>
+        <div class="tl-wrap">
+          <button type="button" class="tl-btn tl-prev" aria-label="Earlier">&larr;</button>
+          <ol class="timeline-rail" tabindex="0">
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-1968.webp" alt="The first truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">1968</div>
+            <h3>The first truck</h3>
+            <p>Tom Walrath Sr. becomes an owner/operator with a 1963 Peterbilt log truck.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-early.webp" alt="First new self-loader" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">1972</div>
+            <h3>First new self-loader</h3>
+            <p>Tom Sr. buys his first new self-loading log truck, working out of Sequim.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-bw.webp" alt="A shop of our own" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">1975</div>
+            <h3>A shop of our own</h3>
+            <p>The business moves from Sequim and builds its own truck shop. Aggregate hauling for commercial customers starts in the late 70s.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>Mid 80s</span></div>
+            <div class="tl-year">Mid 80s</div>
+            <h3>Rail and pumice</h3>
+            <p>Walrath starts offloading pumice and rail cars for a local food mill.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>1987</span></div>
+            <div class="tl-year">1987</div>
+            <h3>Second generation</h3>
+            <p>Tom Jr. joins the company, and Walrath starts hauling for Mutual Materials.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>1992</span></div>
+            <div class="tl-year">1992</div>
+            <h3>Golf sand</h3>
+            <p>The first transfer truck delivers golf sand, and Walrath buys screened sand and compost for golf courses.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-shop.webp" alt="The first blender" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">1995</div>
+            <h3>The first blender</h3>
+            <p>Walrath buys its first blender and starts making soil, plus a cement tanker to haul bulk cement.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-tacoma.webp" alt="Landscape Supply, Tacoma" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">2000</div>
+            <h3>Landscape Supply, Tacoma</h3>
+            <p>Offices move to Portland Ave in 1999. Tom Sr. and Marlene start their retirement, and Walrath takes over H&amp;B Fuel in Tacoma.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>2007</span></div>
+            <div class="tl-year">2007</div>
+            <h3>On the water</h3>
+            <p>Walrath buys port property to transload aggregate on the water.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>2010</span></div>
+            <div class="tl-year">2010</div>
+            <h3>Through the downturn</h3>
+            <p>The fleet is cut in half to get through the economic crash.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-gh.webp" alt="Gig Harbor" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">2013</div>
+            <h3>Gig Harbor</h3>
+            <p>Walrath takes over the Gig Harbor location from Erin Rockery. Travis and Tyler join full time in the mid 2010s.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-50.webp" alt="50 years" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">2018</div>
+            <h3>50 years</h3>
+            <p>TE Walrath celebrates its 50th anniversary.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media"><img src="img/site/hist-prod.webp" alt="Production blending yard" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="tl-year">2020</div>
+            <h3>Production blending yard</h3>
+            <p>A 7-acre production blending yard is added.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>2023</span></div>
+            <div class="tl-year">2023</div>
+            <h3>Olympia & The Barn</h3>
+            <p>Walrath buys the Olympia yard and The Barn Nursery.</p>
+          </li>
+          <li class="tl-item">
+            <div class="tl-media tl-media--year"><span>2025</span></div>
+            <div class="tl-year">2025</div>
+            <h3>Portland Avenue Nursery</h3>
+            <p>Portland Avenue Nursery joins the Walrath family.</p>
+          </li>
+          </ol>
+          <button type="button" class="tl-btn tl-next" aria-label="Later">&rarr;</button>
+        </div>
+      </div>
+    </section>
+    <section class="block block--surface" data-reveal>
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="eyebrow">Who we are</div><h2>Enhancing Lives by Serving Others</h2></div>
+          
+        </div>
+        <div class="two-col values-block">
+          <div>
+            <p class="lede">Walrath works to improve the quality of life of its employees and community by delivering superior products and services.</p>
           </div>
-          <div class="timeline-card">
-            <div class="timeline-year">1987</div>
-            <div class="timeline-title">Second generation</div>
-            <div class="timeline-body">In May, Tom Jr. officially starts driving a truck alongside his dad while Marlene continues to maintain the books.</div>
+          <ol class="value-list">
+            <li><span class="card-no">01</span><h3>Dependable Service with Integrity</h3></li>
+            <li><span class="card-no">02</span><h3>Accountable, Responsible Leadership</h3></li>
+            <li><span class="card-no">03</span><h3>Equipping People for Success</h3></li>
+            <li><span class="card-no">04</span><h3>Dedicated to Family and Community</h3></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="community" data-reveal>
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="eyebrow">Community</div><h2>Out in the community</h2></div>
+          
+        </div>
+        <div class="card-grid cols-3">
+          <div class="card">
+            <div class="card-media"><img src="img/site/community-parade.webp" alt="Walrath truck hauling an oversize load in a parade" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="card-body">
+              <div class="card-no">01</div>
+              <h3>Parades &amp; Touch a Truck</h3>
+              <p>You’ll find Walrath trucks in hometown parades and at Touch a Truck events around the Sound.</p>
+              
+            </div>
           </div>
-          <div class="timeline-card">
-            <div class="timeline-year">2000</div>
-            <div class="timeline-title">Landscape Supply — Tacoma</div>
-            <div class="timeline-body">Walrath Landscape Supply begins serving the Tacoma community.</div>
+          <div class="card">
+            <div class="card-media"><img src="img/site/community-rainiers.webp" alt="Walrath Landscape Supply jacket at Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="card-body">
+              <div class="card-no">02</div>
+              <h3>Tacoma Rainiers</h3>
+              <p>Walrath Landscape Supply works with the grounds crew at Cheney Stadium.</p>
+              
+            </div>
           </div>
-          <div class="timeline-card">
-            <div class="timeline-year">2014–2023</div>
-            <div class="timeline-title">Gig Harbor &amp; Olympia</div>
-            <div class="timeline-body">Gig Harbor opens in 2014. Olympia follows in 2023 — bringing Walrath Landscape Supply to three public yards.</div>
+          <div class="card">
+            <div class="card-media"><img src="img/site/community-crew.webp" alt="Grounds crew in Walrath shirts dragging the infield" width="1100" height="733" loading="lazy" decoding="async" /></div>
+            <div class="card-body">
+              <div class="card-no">03</div>
+              <h3>On the field</h3>
+              <p>Our crew helps get the field ready before first pitch.</p>
+              
+            </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="section-body wrap about-values" data-reveal>
-      <div class="two-col">
-        <div>
-          <div class="eyebrow">Core purpose</div>
-          <h2 style="margin:16px 0 0;font-size:clamp(22px,2.8vw,32px);font-weight:500;letter-spacing:-.01em">Enhancing Lives by Serving Others</h2>
-          <p class="body-copy" style="margin-top:18px">Walrath actively pursues to improve the quality of life of its employees and community by delivering superior products and service.</p>
-        </div>
-        <div>
-          <div class="section-label">Core values</div>
-          <div class="handling-list">
-            <div class="handling-item"><h4>Dependable Service with Integrity</h4></div>
-            <div class="handling-item"><h4>Accountable, Responsible Leadership</h4></div>
-            <div class="handling-item"><h4>Equipping People for Success</h4></div>
-            <div class="handling-item"><h4>Dedicated to Family and Community</h4></div>
+    <section class="block" id="team" data-reveal>
+      <div class="wrap">
+        <div class="split">
+          <div class="split-media"><img src="img/site/team.webp" alt="The Walrath team" width="1100" height="733" loading="lazy" decoding="async" /></div>
+          <div>
+            <div class="eyebrow">Meet the team</div>
+            <h2>Three generations, and the crew behind them.</h2>
+            <p>Tom Sr. and Marlene started it. Tom Jr. runs it today. Teri, Travis, Tyler, Tracey and Tanner joined over the years, alongside more than 120 drivers, operators, mechanics, yard crews and nursery staff.</p>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="cta-band" id="join" data-reveal>
+      <img class="cta-bg" src="img/site/shop.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div class="wrap cta-inner">
+        <div>
+          <div class="eyebrow">Join the team</div>
+          <h2>Drivers, operators, mechanics, yard and nursery crews.</h2>
+          <p>Walrath keeps its own fleet in its own shop. If you want to work for a family company that takes care of its people, we want to hear from you.</p>
+        </div>
+        <div class="cta-btns"><a class="btn btn-primary" href="mailto:support@tewalrath.com?subject=Careers%20at%20Walrath">Ask about openings</a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <div class="values-bar">
+      <div class="wrap values-inner">
+        <span class="values-purpose">Enhancing Lives by Serving Others</span>
+        <span>Dependable Service with Integrity</span>
+        <span>Accountable, Responsible Leadership</span>
+        <span>Equipping People for Success</span>
+        <span>Dedicated to Family and Community</span>
+      </div>
+    </div>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">WALRATH</div>
-          <p class="footer-blurb">TE Walrath Trucking, Inc. — trucking, soil technologies, and landscape supply out of Tacoma, Washington. Family owned and operated since 1968.</p>
+          <p class="footer-blurb">TE Walrath Trucking, Inc. Trucking, specialty materials, landscape supply and nursery out of Tacoma, Washington. Family owned and operated since 1968.</p>
           <div class="footer-line">Main Office (253) 531-7499</div>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
-          <button type="button" class="login-btn" id="login-btn">Contractor login</button>
-          <div class="login-panel" id="login-panel">
-            Each yard has its own online catalog with account login, delivery zones, and a volume calculator:
-            <a href="https://tacoma.tewalrath.com" target="_blank" rel="noopener">tacoma.tewalrath.com</a>,
-            <a href="https://gigharbor.tewalrath.com" target="_blank" rel="noopener">gigharbor.tewalrath.com</a>,
-            <a href="https://olympia.tewalrath.com" target="_blank" rel="noopener">olympia.tewalrath.com</a>
-          </div>
         </div>
         <div>
           <div class="footer-col-title">Divisions</div>
           <div class="footer-links">
             <a href="trucking.html">Trucking</a>
             <a href="soil.html">Soil Technologies</a>
+            <a href="sand.html">Sand Products</a>
             <a href="supply.html">Landscape Supply</a>
-            <a href="supply.html#rentals">Equipment Rental</a>
-            <a href="https://tewalrath.com/rooflite-certified-blender/" target="_blank" rel="noopener">rooflite® Certified Blender</a>
+            <a href="nursery.html">Nursery</a>
           </div>
         </div>
         <div>
           <div class="footer-col-title">Locations</div>
           <div class="footer-links">
-            <a href="supply.html#yards">Tacoma — (253) 472-1252</a>
-            <a href="supply.html#yards">Gig Harbor — (253) 858-8184</a>
-            <a href="supply.html#yards">Olympia — (360) 754-3722</a>
-            <a href="mailto:support@tewalrath.com">Main Office — (253) 531-7499</a>
-            <a href="tel:4255075199">Everett production — (425) 507-5199</a>
+            <a href="supply.html#yards">Tacoma, (253) 472-1252</a>
+            <a href="supply.html#yards">Gig Harbor, (253) 858-8184</a>
+            <a href="supply.html#yards">Olympia, (360) 754-3722</a>
+            <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
+            <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
           </div>
         </div>
         <div>
           <div class="footer-col-title">Company</div>
           <div class="footer-links">
             <a href="about.html">About Us</a>
+            <a href="about.html#community">Community</a>
+            <a href="about.html#team">Meet the Team</a>
+            <a href="about.html#join">Join the Team</a>
             <a href="supply.html#calc">Cubic Yard Calculator</a>
-            <a href="supply.html#yards">Contact Us</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© TE Walrath. All rights reserved.</span>
-        <span>Main office · Tacoma, WA · (253) 531-7499</span>
+        <span>&copy; TE Walrath. All rights reserved.</span>
+        <span>Tacoma &middot; Gig Harbor &middot; Olympia</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=7"></script>
+  <script src="site.js?v=7"></script>
 </body>
 </html>

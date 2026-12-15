@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Landscape Supply — TE Walrath</title>
-  <meta name="description" content="Walrath Landscape Supply — bulk materials, delivery, and equipment rental at Tacoma, Gig Harbor, and Olympia." />
+  <title>Landscape Supply | TE Walrath</title>
+  <meta name="description" content="Bulk bark, mulch, soil, compost and rock in Gig Harbor, Tacoma and Olympia, with home and commercial delivery." />
   <meta name="theme-color" content="#0D0E10" />
+  <meta property="og:title" content="Landscape Supply | TE Walrath" />
+  <meta property="og:description" content="Bulk bark, mulch, soil, compost and rock in Gig Harbor, Tacoma and Olympia, with home and commercial delivery." />
+  <meta property="og:image" content="img/site/supply-hero.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
-<body>
+<body class="page-supply">
   <a class="skip-link" href="#main">Skip to content</a>
-
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="wordmark">WALRATH</a>
@@ -23,58 +25,96 @@
       </button>
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links">
+          <a href="about.html">About Us</a>
           <a href="trucking.html">Trucking</a>
-          <a href="soil.html">Soil Technologies</a>
+          <a href="specialty.html">Specialty Materials</a>
           <a href="supply.html" aria-current="page">Landscape Supply</a>
-          <a href="about.html">About</a>
+          <a href="nursery.html">Nursery</a>
         </div>
-        <div class="nav-status">
-          <span class="nav-dot is-open" aria-hidden="true"></span>
-          <span>Tacoma · Gig Harbor · Olympia</span>
-        </div>
+        <a class="nav-order" href="supply.html#order">Order Home Delivery</a>
         <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
       </div>
     </div>
   </nav>
 
   <main id="main">
-    <div class="band">
-      <img src="img/bands/supply.jpg" alt="Aerial view of Walrath Landscape Supply Gig Harbor" width="1600" height="900" />
+    <header class="band page-band">
+      <picture>
+        <source media="(max-width: 700px)" srcset="img/site/supply-hero-sm.webp" />
+        <img src="img/site/supply-hero.webp" alt="Walrath Landscape Supply delivery truck being loaded" width="1920" height="1280" fetchpriority="high" />
+      </picture>
       <div class="band-scrim" aria-hidden="true"></div>
       <div class="band-content" data-reveal>
-        <div class="band-label">Division 03</div>
-        <h1>Landscape Supply</h1>
-        <p>Visit one of our 3 locations in Gig Harbor, Tacoma, and Olympia. We specialize in bulk materials for your home or business — including topsoil, bark, compost, gravel, and nursery plants. We deliver any size load.</p>
+        <div class="band-label">Landscape Supply</div>
+        <h1>Bark, soil, compost and rock, delivered.</h1>
+        <p>Visit our yards in Gig Harbor, Tacoma and Olympia, or order online for delivery. We deliver any size load to homeowners, landscapers and contractors.</p>
+        <div class="band-ctas"><a class="btn btn-primary" href="#order">Order home delivery</a><a class="btn btn-ghost" href="#calc">Calculate your material</a></div>
       </div>
-    </div>
-    <div class="section-body wrap" data-reveal>
-      <div class="bulk-grid">
-        <a class="bulk-tile" href="olympia/sand-gravel.html">
-          <img src="img/bulk/aggregates.jpg" alt="Aggregates — sand and gravel" width="800" height="600" />
-          <div class="scrim" aria-hidden="true"></div>
-          <div class="label">
-            <div class="name">Aggregates</div>
-            <div class="note">Olympia sand &amp; gravel</div>
-          </div>
-        </a>
-        <a class="bulk-tile" href="olympia/mulch.html">
-          <img src="img/bulk/mulches.jpg" alt="Mulches — bark and ground cover" width="800" height="600" />
-          <div class="scrim" aria-hidden="true"></div>
-          <div class="label">
-            <div class="name">Mulches</div>
-            <div class="note">Olympia bark &amp; ground cover</div>
-          </div>
-        </a>
-        <a class="bulk-tile" href="olympia/soil-amendments.html">
-          <img src="img/bulk/soil.jpg" alt="Soil and amendments" width="800" height="600" />
-          <div class="scrim" aria-hidden="true"></div>
-          <div class="label">
-            <div class="name">Soil &amp; Amendments</div>
-            <div class="note">Olympia blends &amp; compost</div>
-          </div>
-        </a>
+    </header>
+    <section class="block block--surface" id="order" data-reveal>
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="eyebrow">Order home delivery</div><h2>Pick your yard to order online</h2></div>
+          <p class="sec-meta">Every catalog shows delivery zones and a volume calculator.</p>
+        </div>
+        <div class="order-grid">
+          <a class="order-card" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Gig Harbor</span><strong>Order now &rarr;</strong></a>
+          <a class="order-card" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Tacoma</span><strong>Order now &rarr;</strong></a>
+          <a class="order-card" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Olympia</span><strong>Order now &rarr;</strong></a>
+        </div>
       </div>
-      <p style="margin:22px 0 0;max-width:48ch;color:var(--muted);line-height:1.6">Browse the rebuilt Olympia product pages, then finish the order in the live catalog. <a href="olympia/index.html">Olympia catalog</a></p>
+    </section>
+    <section class="block" data-reveal>
+      <div class="wrap">
+        <div class="sec-head">
+          <div><div class="eyebrow">Products</div><h2>Bulk materials</h2></div>
+          <p class="sec-meta">Browse product pages, then order from your yard’s catalog.</p>
+        </div>
+        <div class="card-grid cols-3">
+          <a class="card" href="olympia/sand-gravel.html">
+            <div class="card-media"><img src="img/bulk/aggregates.jpg" alt="Aggregates" loading="lazy" width="800" height="600" /></div>
+            <div class="card-body">
+              <div class="card-no">01</div>
+              <h3>Aggregates</h3>
+              <p>Drain rock, driveway rock, pea gravel, crushed rock and sand.</p>
+              <span class="card-link">Aggregates &rarr;</span>
+            </div>
+          </a>
+          <a class="card" href="olympia/mulch.html">
+            <div class="card-media"><img src="img/bulk/mulches.jpg" alt="Mulch and bark" loading="lazy" width="800" height="600" /></div>
+            <div class="card-body">
+              <div class="card-no">02</div>
+              <h3>Mulch &amp; Bark</h3>
+              <p>Fine, medium and nugget bark, play chips, hog fuel and pathway bark.</p>
+              <span class="card-link">Mulch &amp; bark &rarr;</span>
+            </div>
+          </a>
+          <a class="card" href="olympia/soil-amendments.html">
+            <div class="card-media"><img src="img/bulk/soil.jpg" alt="Soil and amendments" loading="lazy" width="800" height="600" /></div>
+            <div class="card-body">
+              <div class="card-no">03</div>
+              <h3>Soil &amp; Amendments</h3>
+              <p>Topsoil, Turf Booster, garden blend, compost and potting soil.</p>
+              <span class="card-link">Soil &amp; amendments &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="block block--surface" data-reveal>
+      <div class="wrap">
+        <div class="split">
+          <div class="split-media"><img src="img/site/delivery-load.webp" alt="Loading a Walrath delivery truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
+          <div>
+            <div class="eyebrow">Home &amp; commercial delivery</div>
+            <h2>Homeowners and contractors welcome.</h2>
+            <p>Most of our deliveries go to homes, but we also deliver to landscapers, builders and commercial job sites every day. Order online from your nearest yard, or call and we’ll set it up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block" data-reveal>
+      <div class="wrap">
 
       <div id="yards">
         <div class="block-head">
@@ -187,62 +227,79 @@
         </div>
         <p class="yard-note" style="margin-top:22px">Equipment is available to rent by the day, week, or month at Walrath Landscape Supply in Gig Harbor. Please call <a href="tel:2538588184">(253) 858-8184</a> for pricing and reservations. Dozer and loader rental with operator is also available through material handling.</p>
       </div>
-    </div>
+          </div>
+    </section>
+    <section class="cta-band" data-reveal>
+      <img class="cta-bg" src="img/site/card-supply.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div class="wrap cta-inner">
+        <div>
+          <div class="eyebrow">Not sure how much you need?</div>
+          <h2>Use the calculator, then order online.</h2>
+          <p>Your yard confirms tonnage and the right truck for the load.</p>
+        </div>
+        <div class="cta-btns"><a class="btn btn-primary" href="#order">Order home delivery</a><a class="btn btn-ghost" href="nursery.html">Visit the nursery</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
+    <div class="values-bar">
+      <div class="wrap values-inner">
+        <span class="values-purpose">Enhancing Lives by Serving Others</span>
+        <span>Dependable Service with Integrity</span>
+        <span>Accountable, Responsible Leadership</span>
+        <span>Equipping People for Success</span>
+        <span>Dedicated to Family and Community</span>
+      </div>
+    </div>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">WALRATH</div>
-          <p class="footer-blurb">TE Walrath Trucking, Inc. — trucking, soil technologies, and landscape supply out of Tacoma, Washington. Family owned and operated since 1968.</p>
+          <p class="footer-blurb">TE Walrath Trucking, Inc. Trucking, specialty materials, landscape supply and nursery out of Tacoma, Washington. Family owned and operated since 1968.</p>
           <div class="footer-line">Main Office (253) 531-7499</div>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
-          <button type="button" class="login-btn" id="login-btn">Contractor login</button>
-          <div class="login-panel" id="login-panel">
-            Each yard has its own online catalog with account login, delivery zones, and a volume calculator:
-            <a href="https://tacoma.tewalrath.com" target="_blank" rel="noopener">tacoma.tewalrath.com</a>,
-            <a href="https://gigharbor.tewalrath.com" target="_blank" rel="noopener">gigharbor.tewalrath.com</a>,
-            <a href="https://olympia.tewalrath.com" target="_blank" rel="noopener">olympia.tewalrath.com</a>
-          </div>
         </div>
         <div>
           <div class="footer-col-title">Divisions</div>
           <div class="footer-links">
             <a href="trucking.html">Trucking</a>
             <a href="soil.html">Soil Technologies</a>
+            <a href="sand.html">Sand Products</a>
             <a href="supply.html">Landscape Supply</a>
-            <a href="supply.html#rentals">Equipment Rental</a>
-            <a href="https://tewalrath.com/rooflite-certified-blender/" target="_blank" rel="noopener">rooflite® Certified Blender</a>
+            <a href="nursery.html">Nursery</a>
           </div>
         </div>
         <div>
           <div class="footer-col-title">Locations</div>
           <div class="footer-links">
-            <a href="supply.html#yards">Tacoma — (253) 472-1252</a>
-            <a href="supply.html#yards">Gig Harbor — (253) 858-8184</a>
-            <a href="supply.html#yards">Olympia — (360) 754-3722</a>
-            <a href="mailto:support@tewalrath.com">Main Office — (253) 531-7499</a>
-            <a href="tel:4255075199">Everett production — (425) 507-5199</a>
+            <a href="supply.html#yards">Tacoma, (253) 472-1252</a>
+            <a href="supply.html#yards">Gig Harbor, (253) 858-8184</a>
+            <a href="supply.html#yards">Olympia, (360) 754-3722</a>
+            <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
+            <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
           </div>
         </div>
         <div>
           <div class="footer-col-title">Company</div>
           <div class="footer-links">
             <a href="about.html">About Us</a>
+            <a href="about.html#community">Community</a>
+            <a href="about.html#team">Meet the Team</a>
+            <a href="about.html#join">Join the Team</a>
             <a href="supply.html#calc">Cubic Yard Calculator</a>
-            <a href="supply.html#yards">Contact Us</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© TE Walrath. All rights reserved.</span>
-        <span>Main office · Tacoma, WA · (253) 531-7499</span>
+        <span>&copy; TE Walrath. All rights reserved.</span>
+        <span>Tacoma &middot; Gig Harbor &middot; Olympia</span>
       </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=7"></script>
+  <script src="site.js?v=7"></script>
 </body>
 </html>
