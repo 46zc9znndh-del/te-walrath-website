@@ -70,6 +70,28 @@
   }), { rootMargin: "120% 0px" });
   $$('[data-a="clip"], .fcard, .tile, .tl-card').forEach((el) => pre.observe(el));
 
+
+  /* ---------- hero zoom + parallax fallback for browsers without CSS scroll timelines (Safari, Firefox) ---------- */
+  if (!reduce && !CSS.supports("animation-timeline: view()")) {
+    const zooms = $$("[data-hero-zoom]");
+    const para = $$("[data-parallax]");
+    para.forEach((el) => { el.style.height = "116%"; });
+    let ticking = false;
+    const frame = () => {
+      ticking = false;
+      const vh = innerHeight, y = scrollY;
+      if (y < vh) zooms.forEach((el) => { el.style.transform = `scale(${(1 + (y / vh) * 0.09).toFixed(4)})`; });
+      para.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = 1 - (r.bottom / (vh + r.height));
+        el.style.transform = `translate3d(0, ${(-9 + p * 9).toFixed(2)}%, 0)`;
+      });
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    frame();
+  }
+
   /* ---------- counters ---------- */
   function count(el) {
     if (el.dataset.yearsSince) el.dataset.count = new Date().getFullYear() - +el.dataset.yearsSince;
