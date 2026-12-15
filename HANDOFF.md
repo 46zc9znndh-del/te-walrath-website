@@ -297,40 +297,36 @@ should stay sparse): `Truck` (trucking), `Layers` (soil), `Sprout` (supply), `An
 
 ---
 
-## v4: uniform division pages + Drive photos (Dec 2026)
+## v5: client meeting changes (Dec 2026)
 
-Every page now uses the same building blocks, in the same order:
-nav → page band (hero photo, label, headline, 2 buttons) → intro (two columns + stats) → card sections
-→ project cards (filterable) → contact/quote form where the brief asks for one → dark CTA band → values bar + footer.
+Shared shell on every page: nav, **Order Now** dropdown, type, buttons, division contact block, footer, motion (`site.js`).
+Each division has its own layout:
 
-Nav follows the brief's landing-page style (no dropdowns): About Us · Trucking · Specialty Materials ·
-Landscape Supply · Nursery, plus the red **Order Home Delivery** button.
+| Page | Identity |
+|---|---|
+| Home | Original hero + start guide (hero zoomed to the trucks and Mt. Rainier), then "What are you working on?", animated stats, "It started with one truck" link to About. Division boxes removed. |
+| Trucking | Dark and cinematic. Full-screen video hero (poster until the video arrives), counting stats, sticky fleet viewer that swaps photos as you scroll, service area, Cheney Stadium feature, dispatch contact + quote form. |
+| Specialty Materials | Two full-height "doors" (Soil / Sand) that widen on hover. |
+| Soil Technologies | White, technical. Split hero, 3-step process line that draws on scroll, alternating service rows, project list with cursor image preview, spec downloads, specialist contact. |
+| Sand Products | Warm sand tone. Aerial hero, services scroll sideways while you scroll down, featured fields grid, sales contact. |
+| Landscape Supply | Order Now dropdowns only (no order cards, no Olympia default), products, delivery, yard tabs, calculator, rentals. |
+| About | Timeline scrolls sideways while you scroll down, built only from Rebecca's **Key Milestones** doc (Drive > Business Timeline info, Dec 8). |
 
-New pages: `specialty.html` (Soil Tech + Sand chooser), `nursery.html`. Rebuilt: index, about, trucking, soil, sand, supply.
-Shared CSS is at the bottom of `styles.css` ("v4"). Shared JS: `site.js` (project filters, timeline arrows, prototype forms).
+### Ordering
+- Every order entry point is the **Order Now** dropdown: Gig Harbor / Tacoma / Olympia, each linking straight to that yard's online catalog.
+- No "Buy", no "Order Home Delivery", no third-party platform name anywhere (Olympia product pages' "Order on BDP" → "Order now").
+- Bulk product tiles on Landscape Supply no longer link into the Olympia product pages.
 
-### Photos (all in `img/site/`, WebP, from Rebecca's Drive + the photo shoot)
-| Page | Hero | Other |
-|---|---|---|
-| Home | 3 trucks + Mt. Rainier (B0003082) | division cards, projects |
-| About | Parade log truck (DSC00902) | timeline uses the old family photos (Business Timeline folder), Rainiers, team photo (Kenworth7), shop |
-| Trucking | Two trucks dumping (B0002996) | fleet cards from the shoot (DSC0604, B0002986, _DSC0345, parade lowboy/log truck, DSC0632) |
-| Specialty | Loader at sunrise (Production Yard IMG_4130) | |
-| Soil Tech | Des Moines Marina overview | rooflite partner photo, production dozer, Organic-Lock **manufacturer** photo (captioned as not a Walrath project) |
-| Sand | Galaxy Field laser grading | T-Mobile Park, Cheney Stadium, VMAC |
-| Landscape Supply | White delivery truck being loaded (_DSC0402) | Tacoma storefront, Gig Harbor loader (also replaced `img/yards/*.jpg`) |
-| Nursery | Gig Harbor nursery (IMG_9203) | store interior, Walrath-bagged products, flagstone yard |
+### Motion (all in `site.js`, all off under prefers-reduced-motion)
+Scroll reveals (rise, clip-path image reveal), counting stats, subtle parallax, slow hero zoom on scroll,
+trucking fleet viewer, pinned horizontal scroll (Sand services, About timeline), cursor-following image previews,
+Order Now dropdown easing. On phones the pinned sections become swipeable rows.
 
-`img/hero/hero.jpg`, `img/bands/trucking.jpg`, `img/bands/soil.jpg`, `img/yards/tacoma.jpg`, `img/yards/gigharbor.jpg`
-were replaced in place so the start guide and yard tabs pick up the new photos.
-
-### Open items for Walrath
-- Golf course photos (Sand page shows a "Photos coming" tile), photos for The Barn and Portland Ave cards.
-- Truck list for outlying areas → service map; flatbed lengths/weights; lowboy trailer lengths.
-- Gig Harbor start year: Key Milestones says **2013**, old About page said 2014. Site now uses 2013.
-- Walrath Marine was sold in 2026 (Key Milestones), so it's been removed from the footer and timeline end.
-- Real Paylocity URL, LinkedIn URL, Klaviyo form, form routing (Soil Tech → jami@ privately).
-- Spec PDFs (Dept. of Ecology, rooflite, Organic-Lock) for the Soil Tech downloads list.
-- Core value examples for the About page (brief asks for them; none provided yet, so none invented).
-- Project details (dates, scope, location for Galaxy Field) should be confirmed. Text is kept general.
-- `olympia/*` product pages still use the old dropdown nav (generated by `_build-olympia.mjs`).
+### Still waiting on Walrath
+- **Trucking videos.** Only a 254 MB drone clip is in Drive (too big for the connector). When received, encode to
+  `video/trucking-hero.mp4` (1920px, H.264, ~6–8 MB, no audio) and uncomment the `<source>` in trucking.html.
+- Manager name, title and photo for Trucking, Soil Technologies and Sand Products (contact blocks show placeholders),
+  and the private email each division form should route to (only support@ is public).
+- Golf course photos, service-area truck list / map, spec PDFs, Paylocity careers URL, Klaviyo form.
+- Better Landscape Supply hero (Rebecca plans to find one).
+- Admin panel photo upload: size guide is in `IMAGE-SIZES.md`.

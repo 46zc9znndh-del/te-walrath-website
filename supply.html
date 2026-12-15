@@ -13,25 +13,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="page-supply">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="wordmark">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
       <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <a href="about.html">About Us</a>
-          <a href="trucking.html">Trucking</a>
-          <a href="specialty.html">Specialty Materials</a>
-          <a href="supply.html" aria-current="page">Landscape Supply</a>
-          <a href="nursery.html">Nursery</a>
-        </div>
-        <a class="nav-order" href="supply.html#order">Order Home Delivery</a>
+        <div class="nav-links"><a href="about.html">About Us</a><a href="trucking.html">Trucking</a><a href="specialty.html">Specialty Materials</a><a href="supply.html" aria-current="page">Landscape Supply</a><a href="nursery.html">Nursery</a></div>
+        <div class="order-dd order-dd--nav"><button type="button" class="nav-order order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div>
         <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
       </div>
     </div>
@@ -39,77 +31,32 @@
 
   <main id="main">
     <header class="band page-band">
-      <picture>
-        <source media="(max-width: 700px)" srcset="img/site/supply-hero-sm.webp" />
-        <img src="img/site/supply-hero.webp" alt="Walrath Landscape Supply delivery truck being loaded" width="1920" height="1280" fetchpriority="high" />
-      </picture>
+      <picture><source media="(max-width: 700px)" srcset="img/site/supply-hero-sm.webp" /><img src="img/site/supply-hero.webp" alt="Walrath Landscape Supply delivery truck being loaded" width="1920" height="1280" fetchpriority="high" data-hero-zoom /></picture>
       <div class="band-scrim" aria-hidden="true"></div>
-      <div class="band-content" data-reveal>
-        <div class="band-label">Landscape Supply</div>
-        <h1>Bark, soil, compost and rock, delivered.</h1>
-        <p>Visit our yards in Gig Harbor, Tacoma and Olympia, or order online for delivery. We deliver any size load to homeowners, landscapers and contractors.</p>
-        <div class="band-ctas"><a class="btn btn-primary" href="#order">Order home delivery</a><a class="btn btn-ghost" href="#calc">Calculate your material</a></div>
+      <div class="band-content">
+        <div class="band-label" data-a="up">Landscape Supply</div>
+        <h1 data-a="up">Bark, soil, compost and rock, delivered.</h1>
+        <p data-a="up">Visit our yards in Gig Harbor, Tacoma and Olympia, or order online. We deliver any size load to homes, landscapers and job sites.</p>
+        <div class="band-ctas" data-a="up"><div class="order-dd order-dd--hero"><button type="button" class="btn btn-primary order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div><a class="btn btn-ghost" href="#calc">Calculate your material</a></div>
       </div>
     </header>
-    <section class="block block--surface" id="order" data-reveal>
+    <section class="prods">
       <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Order home delivery</div><h2>Pick your yard to order online</h2></div>
-          <p class="sec-meta">Every catalog shows delivery zones and a volume calculator.</p>
-        </div>
-        <div class="order-grid">
-          <a class="order-card" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Gig Harbor</span><strong>Order now &rarr;</strong></a>
-          <a class="order-card" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Tacoma</span><strong>Order now &rarr;</strong></a>
-          <a class="order-card" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span class="eyebrow">Olympia</span><strong>Order now &rarr;</strong></a>
-        </div>
+        <div class="sec-head" data-a="up"><div><div class="eyebrow">Bulk materials</div><h2>What&rsquo;s in the yard</h2></div><div><div class="order-dd order-dd--page"><button type="button" class="btn btn-outline order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div></div></div>
+        <ul class="prod-row">
+          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/aggregates.jpg" alt="Aggregates" width="800" height="600" loading="lazy" /></div><h3>Aggregates</h3><p>Drain rock, driveway rock, pea gravel, crushed rock and sand.</p></li>
+          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/mulches.jpg" alt="Mulch and Bark" width="800" height="600" loading="lazy" /></div><h3>Mulch &amp; Bark</h3><p>Fine, medium and nugget bark, play chips, hog fuel and pathway bark.</p></li>
+          <li class="prod" data-a="up"><div class="prod-media"><img src="img/bulk/soil.jpg" alt="Soil and Amendments" width="800" height="600" loading="lazy" /></div><h3>Soil &amp; Amendments</h3><p>Topsoil, Turf Booster, garden blend, compost and potting soil.</p></li>
+        </ul>
       </div>
     </section>
-    <section class="block" data-reveal>
-      <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Products</div><h2>Bulk materials</h2></div>
-          <p class="sec-meta">Browse product pages, then order from your yard’s catalog.</p>
-        </div>
-        <div class="card-grid cols-3">
-          <a class="card" href="olympia/sand-gravel.html">
-            <div class="card-media"><img src="img/bulk/aggregates.jpg" alt="Aggregates" loading="lazy" width="800" height="600" /></div>
-            <div class="card-body">
-              <div class="card-no">01</div>
-              <h3>Aggregates</h3>
-              <p>Drain rock, driveway rock, pea gravel, crushed rock and sand.</p>
-              <span class="card-link">Aggregates &rarr;</span>
-            </div>
-          </a>
-          <a class="card" href="olympia/mulch.html">
-            <div class="card-media"><img src="img/bulk/mulches.jpg" alt="Mulch and bark" loading="lazy" width="800" height="600" /></div>
-            <div class="card-body">
-              <div class="card-no">02</div>
-              <h3>Mulch &amp; Bark</h3>
-              <p>Fine, medium and nugget bark, play chips, hog fuel and pathway bark.</p>
-              <span class="card-link">Mulch &amp; bark &rarr;</span>
-            </div>
-          </a>
-          <a class="card" href="olympia/soil-amendments.html">
-            <div class="card-media"><img src="img/bulk/soil.jpg" alt="Soil and amendments" loading="lazy" width="800" height="600" /></div>
-            <div class="card-body">
-              <div class="card-no">03</div>
-              <h3>Soil &amp; Amendments</h3>
-              <p>Topsoil, Turf Booster, garden blend, compost and potting soil.</p>
-              <span class="card-link">Soil &amp; amendments &rarr;</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="block block--surface" data-reveal>
-      <div class="wrap">
-        <div class="split">
-          <div class="split-media"><img src="img/site/delivery-load.webp" alt="Loading a Walrath delivery truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
-          <div>
-            <div class="eyebrow">Home &amp; commercial delivery</div>
-            <h2>Homeowners and contractors welcome.</h2>
-            <p>Most of our deliveries go to homes, but we also deliver to landscapers, builders and commercial job sites every day. Order online from your nearest yard, or call and we’ll set it up.</p>
-          </div>
+    <section class="origin origin--flip">
+      <div class="wrap origin-grid">
+        <div class="origin-media" data-a="clip"><img src="img/site/delivery-load.webp" alt="Loading a Walrath delivery truck" width="1100" height="733" loading="lazy" decoding="async" data-parallax="0.08" /></div>
+        <div class="origin-copy" data-a="up">
+          <div class="eyebrow">Home &amp; commercial delivery</div>
+          <h2>Homeowners and contractors welcome.</h2>
+          <p>Most of our deliveries go to homes, but landscapers, builders and commercial job sites order from us every day. Pick your yard and order online, or call and we&rsquo;ll set it up.</p>
         </div>
       </div>
     </section>
@@ -198,7 +145,7 @@
               </div>
             </div>
             <p class="calc-note">Volume only — material weight varies by product and moisture, so your yard will confirm tonnage and the right truck for the load. Each location also has a volume calculator and delivery zones in its online catalog.</p>
-            <a class="btn btn-primary btn-sm" style="margin-top:20px" href="tel:2535317499">Order a delivery</a>
+            <div style="margin-top:20px"><div class="order-dd order-dd--page"><button type="button" class="btn btn-primary btn-sm order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div></div>
           </div>
         </div>
       </div>
@@ -229,77 +176,34 @@
       </div>
           </div>
     </section>
-    <section class="cta-band" data-reveal>
-      <img class="cta-bg" src="img/site/card-supply.webp" alt="" aria-hidden="true" loading="lazy" />
-      <div class="wrap cta-inner">
-        <div>
-          <div class="eyebrow">Not sure how much you need?</div>
-          <h2>Use the calculator, then order online.</h2>
-          <p>Your yard confirms tonnage and the right truck for the load.</p>
-        </div>
-        <div class="cta-btns"><a class="btn btn-primary" href="#order">Order home delivery</a><a class="btn btn-ghost" href="nursery.html">Visit the nursery</a></div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="values-bar">
-      <div class="wrap values-inner">
-        <span class="values-purpose">Enhancing Lives by Serving Others</span>
-        <span>Dependable Service with Integrity</span>
-        <span>Accountable, Responsible Leadership</span>
-        <span>Equipping People for Success</span>
-        <span>Dedicated to Family and Community</span>
-      </div>
-    </div>
+    <div class="values-bar"><div class="wrap values-inner">
+      <span class="values-purpose">Enhancing Lives by Serving Others</span><span>Dependable Service with Integrity</span><span>Accountable, Responsible Leadership</span><span>Equipping People for Success</span><span>Dedicated to Family and Community</span>
+    </div></div>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">WALRATH</div>
-          <p class="footer-blurb">TE Walrath Trucking, Inc. Trucking, specialty materials, landscape supply and nursery out of Tacoma, Washington. Family owned and operated since 1968.</p>
+          <p class="footer-blurb">TE Walrath Trucking, Inc. Family owned and operated in Tacoma, Washington since 1968.</p>
           <div class="footer-line">Main Office (253) 531-7499</div>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
         </div>
-        <div>
-          <div class="footer-col-title">Divisions</div>
-          <div class="footer-links">
-            <a href="trucking.html">Trucking</a>
-            <a href="soil.html">Soil Technologies</a>
-            <a href="sand.html">Sand Products</a>
-            <a href="supply.html">Landscape Supply</a>
-            <a href="nursery.html">Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Locations</div>
-          <div class="footer-links">
-            <a href="supply.html#yards">Tacoma, (253) 472-1252</a>
-            <a href="supply.html#yards">Gig Harbor, (253) 858-8184</a>
-            <a href="supply.html#yards">Olympia, (360) 754-3722</a>
-            <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
-            <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Company</div>
-          <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="about.html#community">Community</a>
-            <a href="about.html#team">Meet the Team</a>
-            <a href="about.html#join">Join the Team</a>
-            <a href="supply.html#calc">Cubic Yard Calculator</a>
-          </div>
-        </div>
+        <div><div class="footer-col-title">Divisions</div><div class="footer-links">
+          <a href="trucking.html">Trucking</a><a href="soil.html">Soil Technologies</a><a href="sand.html">Sand Products</a><a href="supply.html">Landscape Supply</a><a href="nursery.html">Nursery</a></div></div>
+        <div><div class="footer-col-title">Order Now</div><div class="footer-links">
+          <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
+          <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
+        <div><div class="footer-col-title">Company</div><div class="footer-links">
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; TE Walrath. All rights reserved.</span>
-        <span>Tacoma &middot; Gig Harbor &middot; Olympia</span>
-      </div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
-  <script src="site.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>

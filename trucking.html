@@ -8,272 +8,144 @@
   <meta name="theme-color" content="#0D0E10" />
   <meta property="og:title" content="Trucking | TE Walrath" />
   <meta property="og:description" content="Walrath trucking: bulk material hauling, heavy haul, pole hauling, transfer and belly dumps across western Washington and northern Oregon." />
-  <meta property="og:image" content="img/site/trucking-hero.webp" />
+  <meta property="og:image" content="img/site/trucking-poster.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="page-trucking">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="wordmark">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
       <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <a href="about.html">About Us</a>
-          <a href="trucking.html" aria-current="page">Trucking</a>
-          <a href="specialty.html">Specialty Materials</a>
-          <a href="supply.html">Landscape Supply</a>
-          <a href="nursery.html">Nursery</a>
-        </div>
-        <a class="nav-order" href="supply.html#order">Order Home Delivery</a>
+        <div class="nav-links"><a href="about.html">About Us</a><a href="trucking.html" aria-current="page">Trucking</a><a href="specialty.html">Specialty Materials</a><a href="supply.html">Landscape Supply</a><a href="nursery.html">Nursery</a></div>
+        <div class="order-dd order-dd--nav"><button type="button" class="nav-order order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div>
         <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
       </div>
     </div>
   </nav>
 
   <main id="main">
-    <header class="band page-band">
-      <picture>
-        <source media="(max-width: 700px)" srcset="img/site/trucking-hero-sm.webp" />
-        <img src="img/site/trucking-hero.webp" alt="Two Walrath dump trucks raising their beds" width="1920" height="1280" fetchpriority="high" />
-      </picture>
-      <div class="band-scrim" aria-hidden="true"></div>
-      <div class="band-content" data-reveal>
-        <div class="band-label">Division 01 &middot; Trucking</div>
-        <h1>If we can deliver it or move it, we will.</h1>
-        <p>Bulk materials, heavy equipment, poles and specialty loads. Walrath trucks haul for every division and for contractors, builders and manufacturers across western Washington.</p>
-        <div class="band-ctas"><a class="btn btn-primary" href="#quote">Request a quote</a><a class="btn btn-ghost" href="#equipment">See the fleet</a></div>
+    <header class="vhero">
+      <video class="vhero-media" autoplay muted loop playsinline preload="none" poster="img/site/trucking-poster.webp" data-hero-zoom aria-hidden="true">
+        <!-- Trucking video from Walrath goes here: <source src="video/trucking-hero.mp4" type="video/mp4" /> -->
+      </video>
+      <div class="vhero-scrim" aria-hidden="true"></div>
+      <div class="wrap vhero-copy">
+        <div class="band-label" data-a="up">Division 01 &middot; Trucking</div>
+        <h1 data-a="up">If we can deliver it or move it, we will.</h1>
+        <div class="vhero-actions" data-a="up"><a class="btn btn-primary" href="#contact">Request a quote</a><a class="btn btn-ghost" href="tel:2535317499">Call dispatch</a></div>
       </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
     </header>
-    <section class="overview" data-reveal>
-      <div class="wrap overview-grid">
-        <div>
-          <div class="eyebrow">The flagship division</div>
-          <h2>Trucking is where Walrath started, and it still supports everything we do.</h2>
-        </div>
-        <div><p>Our trucks deliver, load and haul for Soil Technologies, Sand Products and Landscape Supply projects. They also take work from new customers: material hauling, equipment moves, pole hauling and custom jobs we’ll quote. (We don’t haul asphalt.)</p><p>Our equipment is maintained in our own shop for dependability and runs maximum payloads for efficiency. Our drivers take pride in being on time and there when needed.</p><div class="stats"><div><div class="stat-v">1968</div><div class="stat-k">First truck</div></div><div><div class="stat-v">10+</div><div class="stat-k">Truck &amp; trailer types</div></div><div><div class="stat-v">WA &amp; OR</div><div class="stat-k">Service area</div></div></div></div>
+    <section class="tstats" aria-label="Trucking by the numbers">
+      <div class="wrap tstats-grid" data-a="up">
+        <div class="stat"><span class="stat-n" data-count="1968" data-from="1900">1968</span><span class="stat-l">First truck on the road</span></div>
+        <div class="stat"><span class="stat-n" data-count="10" data-suffix="+">10+</span><span class="stat-l">Truck &amp; trailer types</span></div>
+        <div class="stat"><span class="stat-n" data-count="120" data-suffix="+">120+</span><span class="stat-l">Walrath employees</span></div>
+        <div class="stat"><span class="stat-n">WA&nbsp;&middot;&nbsp;OR</span><span class="stat-l">Puget Sound to Moses Lake and Portland</span></div>
       </div>
     </section>
-    <section class="block" id="equipment" data-reveal>
+    <section class="fleet" id="equipment">
       <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Equipment handling</div><h2>Trucks &amp; trailers</h2></div>
-          <p class="sec-meta">Lengths, weights and outlying-area availability coming from Walrath.</p>
-        </div>
-        <div class="card-grid cols-3">
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-pup.webp" alt="Walrath truck and pup trailer" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">01</div>
-              <h3>Truck &amp; Pup</h3>
-              <p>Dump truck with pup trailer for high-volume aggregate, soil and bark hauls.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-solo.webp" alt="Walrath super solo dump truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">02</div>
-              <h3>Super Solo</h3>
-              <p>Multi-axle dump trucks with lift axles for big payloads on tight sites.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-transfer.webp" alt="Walrath transfer trailers in the yard" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">03</div>
-              <h3>Transfer &amp; Belly Dump</h3>
-              <p>Transfer trailers and belly dumps for long hauls and even spreading.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-lowboy.webp" alt="Walrath lowboy hauling a large loader" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">04</div>
-              <h3>Lowboy / Heavy Haul</h3>
-              <p>Oversize equipment moves on lowboy trailers.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-log.webp" alt="Walrath self-loading log truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">05</div>
-              <h3>Self-Loading Log Truck &amp; Poles</h3>
-              <p>Logs, utility poles and long loads, loaded on site.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/fleet-dump.webp" alt="Walrath dump truck unloading" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">06</div>
-              <h3>Side Dump, End Dump &amp; Belt</h3>
-              <p>Side dumps, end dumps, belt trailers, cement tankers and flatbeds, including one with a Moffett.</p>
-              
-            </div>
-          </div>
+        <div class="sec-head" data-a="up"><div><div class="eyebrow">Equipment handling</div><h2>The fleet</h2></div><p class="sec-meta">Maintained in our own shop, run at maximum payloads.</p></div>
+        <div class="fleet-grid">
+          <ol class="fleet-list">
+            <li class="fleet-item" data-img="img/site/fleet-pup.webp"><span class="fleet-i">01</span><div><h3>Truck &amp; Pup</h3><p>Dump truck and pup trailer for high-volume aggregate, soil and bark.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-solo.webp"><span class="fleet-i">02</span><div><h3>Super Solo</h3><p>Multi-axle dump trucks with lift axles for big payloads on tight sites.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-transfer.webp"><span class="fleet-i">03</span><div><h3>Transfer &amp; Belly Dump</h3><p>Transfer trailers and bottom dumps for long hauls and even spreading.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-lowboy.webp"><span class="fleet-i">04</span><div><h3>Lowboy &amp; Heavy Haul</h3><p>Oversize equipment moves. Trailer lengths coming from Walrath.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-log.webp"><span class="fleet-i">05</span><div><h3>Self-Loading Log Truck</h3><p>Logs, utility poles and long loads, loaded on site.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-dump.webp"><span class="fleet-i">06</span><div><h3>End Dump &amp; Side Dump</h3><p>For job sites where the load needs to land in one spot, fast.</p></div></li>
+            <li class="fleet-item" data-img="img/site/fleet-yard.webp"><span class="fleet-i">07</span><div><h3>Belt, Tanker &amp; Flatbed</h3><p>Belt trailers, pneumatic cement tankers and flatbeds, including one with a Moffett.</p></div></li>
+          </ol>
+          <div class="fleet-view" aria-hidden="true"><div class="fleet-frame"><img src="img/site/fleet-pup.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" class="fleet-img is-on" /><img src="img/site/fleet-pup.webp" alt="" aria-hidden="true" width="1100" height="733" loading="lazy" decoding="async" class="fleet-img" /></div></div>
         </div>
       </div>
     </section>
-    <section class="block block--surface" data-reveal>
+    <section class="haul">
+      <div class="wrap haul-grid">
+        <div data-a="up">
+          <div class="eyebrow">Material hauling</div>
+          <h2>Aggregates, dirt, cement and construction material.</h2>
+        </div>
+        <div class="haul-copy" data-a="up">
+          <p>Our trucks deliver, offload and haul for contracted projects and current clients, and we take new work too. Customers count on us to haul material to site, haul it away, and move it between their locations and job sites.</p>
+          <p id="specialty"><strong>Specialty services.</strong> Equipment moves, electrical poles and custom jobs we&rsquo;ll review and quote. We don&rsquo;t haul asphalt.</p>
+        </div>
+      </div>
+    </section>
+    <section class="area">
       <div class="wrap">
-        <div class="split">
-          <div class="split-media"><img src="img/site/fleet-loader.webp" alt="Walrath loader filling a dump truck" width="1100" height="733" loading="lazy" decoding="async" /></div>
-          <div id="hauling">
-            <div class="eyebrow">Material hauling</div>
-            <h2>Aggregates, soil, custom blends and more.</h2>
-            <p>Customers count on us to haul aggregates, dirt, custom soil blends, cement and other construction and landscape materials. We also haul materials away from job sites and move them between your locations.</p>
-            <div class="eyebrow" id="specialty" style="margin-top:34px">Specialty services</div>
-            <p>Heavy equipment moves, electrical poles, pneumatic cement and other loads that need the right trailer and an experienced driver. Tell dispatch what you need moved.</p>
+        <div class="sec-head" data-a="up"><div><div class="eyebrow">Service area</div><h2>Where we haul</h2></div><p class="sec-meta">Not every truck serves outlying areas. A service map goes here once Walrath sends the truck list.</p></div>
+        <ul class="area-rows" data-a="up">
+          <li><span class="area-k">Greater Puget Sound</span><span class="area-v">Olympia and Tacoma north to the Canadian border</span></li>
+          <li><span class="area-k">East to Moses Lake</span><span class="area-v">Across the Cascades for scheduled jobs</span></li>
+          <li><span class="area-k">South to Portland</span><span class="area-v">Northern Oregon by job</span></li>
+          <li><span class="area-k">Anywhere else</span><span class="area-v">By special quote</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="feature">
+      <div class="feature-media" data-a="clip"><img src="img/site/proj-cheney-night.webp" alt="Walrath trucks inside Cheney Stadium at night" width="1200" height="622" loading="lazy" decoding="async" data-parallax="0.1" /></div>
+      <div class="wrap feature-copy" data-a="up">
+        <div class="eyebrow">On the job &middot; 2026</div>
+        <h2>Cheney Stadium, Tacoma</h2>
+        <p>Walrath trucks hauling material in and out for the field renovation at the home of the Tacoma Rainiers.</p>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="mgr" data-a="up">
+          <div class="mgr-photo" aria-hidden="true"><span>Manager photo</span></div>
+          <div class="mgr-body">
+            <div class="eyebrow">Trucking contact</div>
+            <h2 class="mgr-name">Name &amp; title from Walrath</h2>
+            <p>Tell dispatch what you need moved: material, equipment, poles or a custom load. We&rsquo;ll follow up with a quote.</p>
+            <a class="mgr-line" href="tel:2535317499">(253) 531-7499</a>
+            <a class="mgr-line" href="mailto:support@tewalrath.com">support@tewalrath.com</a>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="block" data-reveal>
-      <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Service area</div><h2>Where we haul</h2></div>
-          
-        </div>
-        <div class="area">
-          <ul class="area-list">
-            <li><strong>Greater Puget Sound</strong> Olympia and Tacoma north to the Canadian border</li>
-            <li><strong>East to Moses Lake</strong> Across the Cascades for scheduled jobs</li>
-            <li><strong>South to the Portland area</strong> Northern Oregon by job</li>
-            <li><strong>Other areas</strong> By special quote</li>
-          </ul>
-          <p class="area-note">Not every truck can serve outlying areas. Walrath is putting together the list of which trucks go where; a service map will go here.</p>
-        </div>
-      </div>
-    </section>
-    <section class="block" id="projects" data-reveal>
-      <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Projects</div><h2>Trucking on the job</h2></div>
-          
-        </div>
-        <div class="chips" role="group" aria-label="Filter projects"><button type="button" class="chip is-on" data-filter="all">All</button><button type="button" class="chip" data-filter="Sports fields">Sports fields</button><button type="button" class="chip" data-filter="Stormwater">Stormwater</button></div>
-        <div class="proj-grid">
-          <article class="proj" data-sector="Sports fields">
-            <div class="proj-media"><img src="img/site/proj-cheney-night.webp" alt="Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Sports fields</div>
-              <h3>Cheney Stadium</h3>
-              <div class="proj-meta">Tacoma, WA &middot; 2026</div>
-              <p>Field renovation at the home of the Tacoma Rainiers. Walrath supplied field material and ran the trucks in and out of the ballpark.</p>
-            </div>
-          </article>
-          <article class="proj" data-sector="Stormwater">
-            <div class="proj-media"><img src="img/site/proj-desmoines.webp" alt="Des Moines Marina Steps" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Stormwater</div>
-              <h3>Des Moines Marina Steps</h3>
-              <div class="proj-meta">Des Moines, WA &middot; 2026</div>
-              <p>Bioretention media delivered in super sacks and placed in the stormwater planters above the marina.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="block" id="quote" data-reveal>
-      <div class="wrap">
-        <div class="split split--form">
-          <div>
-            <div class="eyebrow">Request a quote</div>
-            <h2>Tell us what needs to move.</h2>
-            <p>Send the details and dispatch will follow up. For same-day needs, call dispatch at <a href="tel:2535317499">(253) 531-7499</a>.</p>
-            <div class="split-media" style="margin-top:26px"><img src="img/site/fleet-yard.webp" alt="Walrath trucks at the main yard" width="1100" height="733" loading="lazy" decoding="async" /></div>
-          </div>
-        <form class="lead-form" id="trucking-quote" data-form="trucking-quote" novalidate>
-          <h3>Trucking quote</h3>
+        <form class="lead-form" id="trucking-quote" data-form="trucking-quote" novalidate data-a="up">
           <div class="field-grid"><label class="field"><span>Name</span><input type="text" name="name" required /></label><label class="field"><span>Company (optional)</span><input type="text" name="company" /></label><label class="field"><span>Email</span><input type="email" name="email" required /></label><label class="field"><span>Phone</span><input type="tel" name="phone" required /></label><label class="field"><span>What are you moving?</span><select name="type" required><option value="">Choose one</option><option>Bulk material</option><option>Equipment</option><option>Poles / logs</option><option>Cement</option><option>Other</option></select></label><label class="field"><span>Pickup and delivery location</span><input type="text" name="route" required /></label><label class="field field--wide"><span>Details (optional)</span><textarea name="details" rows="4"></textarea></label></div>
-          <button type="submit" class="btn btn-primary">Send request</button>
-          <p class="form-note">Prototype form. It isn’t connected to dispatch yet.</p>
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="form-note">Prototype form. It will route to dispatch once connected; the dispatch email stays private.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
-        </div>
-      </div>
-    </section>
-    <section class="cta-band" data-reveal>
-      <img class="cta-bg" src="img/site/shop-bay.webp" alt="" aria-hidden="true" loading="lazy" />
-      <div class="wrap cta-inner">
-        <div>
-          <div class="eyebrow">Join the team</div>
-          <h2>Want to drive for Walrath?</h2>
-          <p>We’re always looking for drivers, operators and mechanics.</p>
-        </div>
-        <div class="cta-btns"><a class="btn btn-primary" href="about.html#join">Careers</a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="values-bar">
-      <div class="wrap values-inner">
-        <span class="values-purpose">Enhancing Lives by Serving Others</span>
-        <span>Dependable Service with Integrity</span>
-        <span>Accountable, Responsible Leadership</span>
-        <span>Equipping People for Success</span>
-        <span>Dedicated to Family and Community</span>
-      </div>
-    </div>
+    <div class="values-bar"><div class="wrap values-inner">
+      <span class="values-purpose">Enhancing Lives by Serving Others</span><span>Dependable Service with Integrity</span><span>Accountable, Responsible Leadership</span><span>Equipping People for Success</span><span>Dedicated to Family and Community</span>
+    </div></div>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">WALRATH</div>
-          <p class="footer-blurb">TE Walrath Trucking, Inc. Trucking, specialty materials, landscape supply and nursery out of Tacoma, Washington. Family owned and operated since 1968.</p>
+          <p class="footer-blurb">TE Walrath Trucking, Inc. Family owned and operated in Tacoma, Washington since 1968.</p>
           <div class="footer-line">Main Office (253) 531-7499</div>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
         </div>
-        <div>
-          <div class="footer-col-title">Divisions</div>
-          <div class="footer-links">
-            <a href="trucking.html">Trucking</a>
-            <a href="soil.html">Soil Technologies</a>
-            <a href="sand.html">Sand Products</a>
-            <a href="supply.html">Landscape Supply</a>
-            <a href="nursery.html">Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Locations</div>
-          <div class="footer-links">
-            <a href="supply.html#yards">Tacoma, (253) 472-1252</a>
-            <a href="supply.html#yards">Gig Harbor, (253) 858-8184</a>
-            <a href="supply.html#yards">Olympia, (360) 754-3722</a>
-            <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
-            <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Company</div>
-          <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="about.html#community">Community</a>
-            <a href="about.html#team">Meet the Team</a>
-            <a href="about.html#join">Join the Team</a>
-            <a href="supply.html#calc">Cubic Yard Calculator</a>
-          </div>
-        </div>
+        <div><div class="footer-col-title">Divisions</div><div class="footer-links">
+          <a href="trucking.html">Trucking</a><a href="soil.html">Soil Technologies</a><a href="sand.html">Sand Products</a><a href="supply.html">Landscape Supply</a><a href="nursery.html">Nursery</a></div></div>
+        <div><div class="footer-col-title">Order Now</div><div class="footer-links">
+          <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
+          <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
+        <div><div class="footer-col-title">Company</div><div class="footer-links">
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; TE Walrath. All rights reserved.</span>
-        <span>Tacoma &middot; Gig Harbor &middot; Olympia</span>
-      </div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
-  <script src="site.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>

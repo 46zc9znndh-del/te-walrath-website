@@ -8,221 +8,133 @@
   <meta name="theme-color" content="#0D0E10" />
   <meta property="og:title" content="Sand Products | TE Walrath" />
   <meta property="og:description" content="Specialty sand for golf courses and sports fields: fairway sand, green sand, infield mix and turf management blends." />
-  <meta property="og:image" content="img/site/sand-hero.webp" />
+  <meta property="og:image" content="img/site/sand-hero2.webp" />
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="page-sand">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
       <a href="index.html" class="wordmark">WALRATH</a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
       <div class="nav-panel" id="nav-panel">
-        <div class="nav-links">
-          <a href="about.html">About Us</a>
-          <a href="trucking.html">Trucking</a>
-          <a href="specialty.html" aria-current="page">Specialty Materials</a>
-          <a href="supply.html">Landscape Supply</a>
-          <a href="nursery.html">Nursery</a>
-        </div>
-        <a class="nav-order" href="supply.html#order">Order Home Delivery</a>
+        <div class="nav-links"><a href="about.html">About Us</a><a href="trucking.html">Trucking</a><a href="specialty.html" aria-current="page">Specialty Materials</a><a href="supply.html">Landscape Supply</a><a href="nursery.html">Nursery</a></div>
+        <div class="order-dd order-dd--nav"><button type="button" class="nav-order order-dd-btn" aria-haspopup="true" aria-expanded="false">Order Now<svg class="chev" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="order-dd-menu" role="menu"><div class="order-dd-head">Choose your yard</div><a role="menuitem" href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Gig Harbor</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Tacoma</span><em>Order online &rarr;</em></a><a role="menuitem" href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener"><span>Olympia</span><em>Order online &rarr;</em></a></div></div>
         <a class="nav-phone" href="tel:2535317499">(253) 531-7499</a>
       </div>
     </div>
   </nav>
 
   <main id="main">
-    <header class="band page-band">
-      <picture>
-        <source media="(max-width: 700px)" srcset="img/site/sand-hero-sm.webp" />
-        <img src="img/site/sand-hero.webp" alt="Laser grading a sports field rootzone" width="1920" height="1280" fetchpriority="high" />
-      </picture>
-      <div class="band-scrim" aria-hidden="true"></div>
-      <div class="band-content" data-reveal>
-        <div class="band-label">Specialty Materials &middot; Sand Products</div>
-        <h1>Sand for the fields people play on.</h1>
-        <p>Infield mix, rootzone sand, golf course sands and turf blends for pro and semi-pro stadiums, golf courses, little league fields and landscapers.</p>
-        <div class="band-ctas"><a class="btn btn-primary" href="#contact">Contact Sand Products</a><a class="btn btn-ghost" href="#projects">See projects</a></div>
+    <header class="ahero">
+      <picture><source media="(max-width: 700px)" srcset="img/site/sand-hero2-sm.webp" /><img src="img/site/sand-hero2.webp" alt="Practice fields at the Virginia Mason Athletic Center" width="1920" height="1078" fetchpriority="high" data-hero-zoom /></picture>
+      <div class="ahero-scrim" aria-hidden="true"></div>
+      <div class="wrap ahero-copy">
+        <div class="band-label" data-a="up">Specialty Materials &middot; Sand Products</div>
+        <h1 data-a="up">Sand for the fields people play on.</h1>
+        <div class="vhero-actions" data-a="up"><a class="btn btn-primary" href="#contact">Contact Sand Products</a><a class="btn btn-ghost" href="#cases">See the work</a></div>
       </div>
     </header>
-    <section class="overview" data-reveal>
-      <div class="wrap overview-grid">
-        <div>
-          <div class="eyebrow">Sand Products</div>
-          <h2>Pure sand, or sand blended to the spec.</h2>
-        </div>
-        <div><p>Most of our sand jobs are 100% sand or a blend with specialty sand: infield mix for ballfields, clay and sand mixes for turf management, USGA-spec golf sand, and sand blended with peat or compost.</p><p>Sand Products shares a blending yard and many customers with Soil Technologies, and Walrath trucks deliver it.</p></div>
+    <section class="sand-intro">
+      <div class="wrap sand-intro-grid">
+        <p class="sand-lede" data-a="up">Most of our sand jobs are 100% sand or a blend with specialty sand: infield mix for ballfields, clay and sand mixes for turf, USGA-spec golf sand, and sand blended with peat or compost.</p>
+        <p class="sand-note" data-a="up">Sand Products shares a blending yard and many customers with <a href="soil.html">Soil Technologies</a>, and Walrath trucks deliver it.</p>
       </div>
     </section>
-    <section class="block" data-reveal>
-      <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Services</div><h2>What we supply</h2></div>
-          
-        </div>
-        <div class="card-grid cols-3">
-          <a class="card" href="#projects">
-            <div class="card-media"><img src="img/site/svc-sports.webp" alt="Grounds crew at T-Mobile Park" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">01</div>
-              <h3>Professional Sports Fields</h3>
-              <p>Infield mix and field material for stadiums, including Cheney Stadium and T-Mobile Park.</p>
-              <span class="card-link">See projects &rarr;</span>
-            </div>
-          </a>
-          <div class="card">
-            <div class="card-media card-media--empty"><span>Photos coming</span></div>
-            <div class="card-body">
-              <div class="card-no">02</div>
-              <h3>Golf Course Materials</h3>
-              <p>Fairway sand, green sand, USGA-spec sand and divot mix.</p>
-              
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-media"><img src="img/site/svc-turf.webp" alt="New sod going down on a sand rootzone" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="card-body">
-              <div class="card-no">03</div>
-              <h3>Turf Management</h3>
-              <p>Topdressing and sand blends with peat or compost for healthy natural turf.</p>
-              
-            </div>
-          </div>
+    <section class="hscroll" aria-label="Sand Products services">
+      <div class="hscroll-pin">
+        <div class="wrap hscroll-head"><div class="eyebrow">Services</div><h2>What we supply</h2></div>
+        <div class="hscroll-track">
+            <article class="hpanel">
+              <div class="hpanel-media"><img src="img/site/svc-sports.webp" alt="Grounds crew at T-Mobile Park" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <span class="hpanel-no">01</span><h3>Professional Sports Fields</h3><p>Infield mix and field material for pro and semi-pro stadiums, including Cheney Stadium and T-Mobile Park.</p>
+            </article>
+            <article class="hpanel">
+              <div class="hpanel-media hpanel-media--empty"><span>Golf course photos from Walrath</span></div>
+              <span class="hpanel-no">02</span><h3>Golf Course Materials</h3><p>Fairway sand, green sand, USGA-spec sand and divot mix.</p>
+            </article>
+            <article class="hpanel">
+              <div class="hpanel-media"><img src="img/site/svc-turf.webp" alt="New sod going down on a sand rootzone" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <span class="hpanel-no">03</span><h3>Turf Management</h3><p>Topdressing, clay and sand mixes, and sand blended with peat or compost for natural turf.</p>
+            </article>
+            <article class="hpanel">
+              <div class="hpanel-media"><img src="img/site/proj-galaxy.webp" alt="Laser grading a natural grass field" width="1100" height="733" loading="lazy" decoding="async" /></div>
+              <span class="hpanel-no">04</span><h3>Little League to Landscapers</h3><p>The same specialty sands for community fields, parks, playfields and landscaping companies.</p>
+            </article>
         </div>
       </div>
     </section>
-    <section class="block" id="projects" data-reveal>
+    <section class="cases" id="cases">
       <div class="wrap">
-        <div class="sec-head">
-          <div><div class="eyebrow">Projects</div><h2>Sand Products projects</h2></div>
-          
-        </div>
-        
-        <div class="proj-grid">
-          <article class="proj" data-sector="Sports fields">
-            <div class="proj-media"><img src="img/site/proj-cheney-night.webp" alt="Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Sports fields</div>
-              <h3>Cheney Stadium</h3>
-              <div class="proj-meta">Tacoma, WA &middot; 2026</div>
-              <p>Field renovation at the home of the Tacoma Rainiers. Walrath supplied field material and ran the trucks in and out of the ballpark.</p>
-            </div>
-          </article>
-          <article class="proj" data-sector="Sports fields">
-            <div class="proj-media"><img src="img/site/proj-tmobile.webp" alt="T-Mobile Park" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Sports fields</div>
-              <h3>T-Mobile Park</h3>
-              <div class="proj-meta">Seattle, WA &middot; 2017</div>
-              <p>Field rebuild work at the Mariners’ ballpark, then Safeco Field. The scoreboard thanked the Walrath crew when it wrapped.</p>
-            </div>
-          </article>
-          <article class="proj" data-sector="Sports fields">
-            <div class="proj-media"><img src="img/site/proj-vmac.webp" alt="Virginia Mason Athletic Center" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Sports fields</div>
-              <h3>Virginia Mason Athletic Center</h3>
-              <div class="proj-meta">Renton, WA</div>
-              <p>Practice fields at the Seattle Seahawks training facility on Lake Washington.</p>
-            </div>
-          </article>
-          <article class="proj" data-sector="Sports fields">
-            <div class="proj-media"><img src="img/site/proj-galaxy.webp" alt="Galaxy Field" width="1100" height="733" loading="lazy" decoding="async" /></div>
-            <div class="proj-body">
-              <div class="proj-tag">Sports fields</div>
-              <h3>Galaxy Field</h3>
-              <div class="proj-meta">2026</div>
-              <p>Laser-graded rootzone and new sod for a natural-grass field build.</p>
-            </div>
-          </article>
+        <div class="sec-head" data-a="up"><div><div class="eyebrow">Projects</div><h2>Fields we&rsquo;ve built with</h2></div></div>
+        <div class="case-grid">
+        <article class="case" data-a="up">
+          <div class="case-media" data-a="clip"><img src="img/site/proj-cheney-truck.webp" alt="Walrath truck and loader on the Cheney Stadium field" width="1100" height="733" loading="lazy" decoding="async" /></div>
+          <div class="case-copy"><span class="case-year">2026</span><h3>Cheney Stadium</h3><span class="case-place">Tacoma, WA</span></div>
+        </article>
+        <article class="case" data-a="up">
+          <div class="case-media" data-a="clip"><img src="img/site/proj-tmobile.webp" alt="T-Mobile Park scoreboard thanking TE Walrath Trucking" width="1100" height="733" loading="lazy" decoding="async" /></div>
+          <div class="case-copy"><span class="case-year">2017</span><h3>T-Mobile Park</h3><span class="case-place">Seattle, WA</span></div>
+        </article>
+        <article class="case" data-a="up">
+          <div class="case-media" data-a="clip"><img src="img/site/proj-vmac.webp" alt="Seahawks practice fields" width="1100" height="733" loading="lazy" decoding="async" /></div>
+          <div class="case-copy"><span class="case-year">&mdash;</span><h3>Virginia Mason Athletic Center</h3><span class="case-place">Renton, WA</span></div>
+        </article>
         </div>
       </div>
     </section>
-    <section class="block" id="contact" data-reveal>
-      <div class="wrap">
-        <div class="split split--form">
-          <div>
-            <div class="eyebrow">Contact Sand Products</div>
-            <h2>Tell us about your field.</h2>
-            <p>Our sales team will follow up with options and pricing.</p>
-            <div class="split-media" style="margin-top:26px"><img src="img/site/proj-cheney-truck.webp" alt="Walrath truck and loader at Cheney Stadium" width="1100" height="733" loading="lazy" decoding="async" /></div>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="mgr" data-a="up">
+          <div class="mgr-photo" aria-hidden="true"><span>Manager photo</span></div>
+          <div class="mgr-body">
+            <div class="eyebrow">Sand Products contact</div>
+            <h2 class="mgr-name">Name &amp; title from Walrath</h2>
+            <p>Tell us about your field, course or project and our sales team will follow up with options and pricing.</p>
+            <a class="mgr-line" href="tel:2535317499">(253) 531-7499</a>
+            <a class="mgr-line" href="mailto:support@tewalrath.com">support@tewalrath.com</a>
           </div>
-        <form class="lead-form" id="sand-contact" data-form="sand-contact" novalidate>
-          <h3>Field inquiry</h3>
-          <div class="field-grid"><label class="field"><span>Name</span><input type="text" name="name" required /></label><label class="field"><span>Company</span><input type="text" name="company" required /></label><label class="field"><span>Email</span><input type="email" name="email" required /></label><label class="field"><span>Phone (optional)</span><input type="tel" name="phone" /></label><label class="field field--wide"><span>Project / spec details</span><textarea name="details" rows="4" required></textarea></label></div>
-          <button type="submit" class="btn btn-primary">Send request</button>
-          <p class="form-note">Prototype form. It isn’t connected yet.</p>
+        </div>
+        <form class="lead-form" id="sand-contact" data-form="sand-contact" novalidate data-a="up">
+          <div class="field-grid"><label class="field"><span>Name</span><input type="text" name="name" required /></label><label class="field"><span>Company (optional)</span><input type="text" name="company" /></label><label class="field"><span>Email</span><input type="email" name="email" required /></label><label class="field"><span>Phone (optional)</span><input type="tel" name="phone" /></label><label class="field field--wide"><span>Project details</span><textarea name="details" rows="4" required></textarea></label></div>
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="form-note">Prototype form. It will route privately to Sand Products; no individual email is published.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
-        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="values-bar">
-      <div class="wrap values-inner">
-        <span class="values-purpose">Enhancing Lives by Serving Others</span>
-        <span>Dependable Service with Integrity</span>
-        <span>Accountable, Responsible Leadership</span>
-        <span>Equipping People for Success</span>
-        <span>Dedicated to Family and Community</span>
-      </div>
-    </div>
+    <div class="values-bar"><div class="wrap values-inner">
+      <span class="values-purpose">Enhancing Lives by Serving Others</span><span>Dependable Service with Integrity</span><span>Accountable, Responsible Leadership</span><span>Equipping People for Success</span><span>Dedicated to Family and Community</span>
+    </div></div>
     <div class="wrap">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">WALRATH</div>
-          <p class="footer-blurb">TE Walrath Trucking, Inc. Trucking, specialty materials, landscape supply and nursery out of Tacoma, Washington. Family owned and operated since 1968.</p>
+          <p class="footer-blurb">TE Walrath Trucking, Inc. Family owned and operated in Tacoma, Washington since 1968.</p>
           <div class="footer-line">Main Office (253) 531-7499</div>
           <div class="footer-line muted">11405 24th Ave East, Tacoma, WA 98445</div>
           <a class="footer-line" href="mailto:support@tewalrath.com" style="display:inline-block;margin-top:5px">support@tewalrath.com</a>
         </div>
-        <div>
-          <div class="footer-col-title">Divisions</div>
-          <div class="footer-links">
-            <a href="trucking.html">Trucking</a>
-            <a href="soil.html">Soil Technologies</a>
-            <a href="sand.html">Sand Products</a>
-            <a href="supply.html">Landscape Supply</a>
-            <a href="nursery.html">Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Locations</div>
-          <div class="footer-links">
-            <a href="supply.html#yards">Tacoma, (253) 472-1252</a>
-            <a href="supply.html#yards">Gig Harbor, (253) 858-8184</a>
-            <a href="supply.html#yards">Olympia, (360) 754-3722</a>
-            <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a>
-            <a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a>
-          </div>
-        </div>
-        <div>
-          <div class="footer-col-title">Company</div>
-          <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="about.html#community">Community</a>
-            <a href="about.html#team">Meet the Team</a>
-            <a href="about.html#join">Join the Team</a>
-            <a href="supply.html#calc">Cubic Yard Calculator</a>
-          </div>
-        </div>
+        <div><div class="footer-col-title">Divisions</div><div class="footer-links">
+          <a href="trucking.html">Trucking</a><a href="soil.html">Soil Technologies</a><a href="sand.html">Sand Products</a><a href="supply.html">Landscape Supply</a><a href="nursery.html">Nursery</a></div></div>
+        <div><div class="footer-col-title">Order Now</div><div class="footer-links">
+          <a href="https://gigharbor.tewalrath.com/catalog" target="_blank" rel="noopener">Gig Harbor</a><a href="https://tacoma.tewalrath.com/catalog" target="_blank" rel="noopener">Tacoma</a><a href="https://olympia.tewalrath.com/catalog" target="_blank" rel="noopener">Olympia</a>
+          <a href="https://thebarnnurseryolympia.com/" target="_blank" rel="noopener">The Barn Nursery</a><a href="https://www.portlandavenursery.com/" target="_blank" rel="noopener">Portland Avenue Nursery</a></div></div>
+        <div><div class="footer-col-title">Company</div><div class="footer-links">
+          <a href="about.html">About Us</a><a href="about.html#community">Community</a><a href="about.html#team">Meet the Team</a><a href="about.html#join">Join the Team</a><a href="supply.html#calc">Cubic Yard Calculator</a></div></div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; TE Walrath. All rights reserved.</span>
-        <span>Tacoma &middot; Gig Harbor &middot; Olympia</span>
-      </div>
+      <div class="footer-bottom"><span>&copy; TE Walrath. All rights reserved.</span><span>Tacoma &middot; Gig Harbor &middot; Olympia</span></div>
     </div>
   </footer>
 
-  <script src="app.js?v=7"></script>
-  <script src="site.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="site.js?v=8"></script>
 </body>
 </html>

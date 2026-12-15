@@ -210,7 +210,7 @@ function results() {
       calc: true,
       primary: {
         href: yard.catalog,
-        label: isDelivery() ? "Order home delivery" : "View this yard’s catalog",
+        label: isDelivery() ? "Order now" : "View this yard’s catalog",
         external: true,
       },
       secondary: isDelivery()
