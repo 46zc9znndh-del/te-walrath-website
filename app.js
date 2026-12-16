@@ -187,8 +187,6 @@ function setupReveal() {
     });
   };
 
-  window.addEventListener("scroll", sweep, { passive: true });
-  window.addEventListener("resize", sweep);
   requestAnimationFrame(sweep);
 }
 

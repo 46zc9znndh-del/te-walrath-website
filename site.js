@@ -41,21 +41,16 @@
     if (sibs.length > 1) el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
   });
   const reveal = (el) => {
-    const go = () => { el.classList.add("in"); if (el.matches("[data-count]")) count(el); };
-    const im = el.matches('[data-a="clip"]') && el.querySelector("img");
-    // wait for the photo so it never pops in after the reveal
-    if (im && !im.complete) {
-      im.loading = "eager";
-      const t = setTimeout(go, 700);
-      im.addEventListener("load", () => { clearTimeout(t); go(); }, { once: true });
-    } else go();
+    el.classList.add("in");
+    if (el.matches("[data-count]")) count(el);
   };
   const watch = new Map();
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
-    (watch.get(en.target) || []).forEach(reveal);
+    const els = watch.get(en.target) || [];
+    requestAnimationFrame(() => els.forEach(reveal));
     io.unobserve(en.target);
-  }), { rootMargin: "0px 0px 8% 0px", threshold: 0 });
+  }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
   $$("[data-a], [data-count]").forEach((el) => {
     if (reduce || el.closest("header")) { el.classList.add("in"); if (!reduce && el.matches("[data-count]")) count(el); return; }
     const t = el.matches('[data-a="clip"]') ? el.parentElement : el;
@@ -67,30 +62,9 @@
     if (!e.isIntersecting) return;
     e.target.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
     pre.unobserve(e.target);
-  }), { rootMargin: "120% 0px" });
+  }), { rootMargin: "150% 0px" });
   $$('[data-a="clip"], .fcard, .tile, .tl-card').forEach((el) => pre.observe(el));
 
-
-  /* ---------- hero zoom + parallax fallback for browsers without CSS scroll timelines (Safari, Firefox) ---------- */
-  if (!reduce && !CSS.supports("animation-timeline: view()")) {
-    const zooms = $$("[data-hero-zoom]");
-    const para = $$("[data-parallax]");
-    para.forEach((el) => { el.style.height = "116%"; });
-    let ticking = false;
-    const frame = () => {
-      ticking = false;
-      const vh = innerHeight, y = scrollY;
-      if (y < vh) zooms.forEach((el) => { el.style.transform = `scale(${(1 + (y / vh) * 0.09).toFixed(4)})`; });
-      para.forEach((el) => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        const p = 1 - (r.bottom / (vh + r.height));
-        el.style.transform = `translate3d(0, ${(-9 + p * 9).toFixed(2)}%, 0)`;
-      });
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-    frame();
-  }
 
   /* ---------- counters ---------- */
   function count(el) {
