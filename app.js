@@ -64,19 +64,6 @@ const YARDS = [
       "House Blend potting soil",
     ],
   },
-  {
-    city: "NE Tacoma",
-    name: "Northeast Tacoma (closed to public)",
-    addr: "2244 Marine View Dr, Tacoma, WA 98422",
-    phone: "(253) 572-3009",
-    tel: "tel:2535723009",
-    email: "support@tewalrath.com",
-    hours: "Permanently closed to the public — no bulk yard at this time",
-    maps: "https://tewalrath.com/landscape-supply-2/northeast-tacoma/",
-    img: "img/yards/netacoma.jpg",
-    note: "Walrath has stopped selling bulk materials to the public at NE Tacoma while restructuring operations. Please visit Tacoma (4810 Portland Ave E) or Gig Harbor (4521 56th St NW) — and as always, we can deliver any size load. Portland Avenue Nursery is now part of the Walrath family; customers with a valid business license can get 20% off plant orders at any of their 3 nursery sites.",
-    stock: ["Delivery — any size load", "Redirect to Tacoma or Gig Harbor"],
-  },
 ];
 
 const state = {
@@ -108,7 +95,7 @@ function renderYard() {
   document.getElementById("yard-name").textContent = yard.name;
   const statusEl = document.getElementById("yard-status");
   statusEl.textContent = yard.hours;
-  statusEl.style.color = yard.city === "NE Tacoma" ? "#C62828" : "#6B7280";
+  statusEl.style.color = "#6B7280";
 
   document.getElementById("yard-addr").textContent = yard.addr;
   document.getElementById("yard-phone").textContent = yard.phone;
