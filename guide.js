@@ -6,8 +6,8 @@ const YARDS = {
     addr: "4810 Portland Ave E, Tacoma, WA 98404",
     phone: "(253) 472-1252",
     tel: "tel:2534721252",
-    catalog: "tacoma-catalog.html",
-    deliveryCatalog: "https://tacoma.tewalrath.com/catalog",
+    catalog: "https://tacoma.tewalrath.com/catalog",
+    login: "https://tacoma.tewalrath.com",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
     note: "Serving since 2000. Hours are on Google. Bagged mulch, compost, and soil in 40–50 lb bags; select aggregates in 50–60 lb bags.",
   },
@@ -17,8 +17,8 @@ const YARDS = {
     addr: "4521 56th St NW, Gig Harbor, WA 98335",
     phone: "(253) 858-8184",
     tel: "tel:2538588184",
-    catalog: "gigharbor-catalog.html",
-    deliveryCatalog: "https://gigharbor.tewalrath.com/catalog",
+    catalog: "https://gigharbor.tewalrath.com/catalog",
+    login: "https://gigharbor.tewalrath.com",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
     note: "Since 2014. Bulk materials, nursery, hardscape, and the only equipment rental.",
   },
@@ -28,8 +28,8 @@ const YARDS = {
     addr: "9418 Old Highway 99 SE, Olympia, WA 98501",
     phone: "(360) 754-3722",
     tel: "tel:3607543722",
-    catalog: "olympia/index.html",
-    deliveryCatalog: "https://olympia.tewalrath.com/catalog",
+    catalog: "https://olympia.tewalrath.com/catalog",
+    login: "https://olympia.tewalrath.com",
     maps: "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
     note: "Serving since 2023. Hours are on Google.",
   },
@@ -136,7 +136,7 @@ const steps = {
   "yard-outside": {
     key: "yard",
     question: "Which catalog should we open?",
-    help: "Delivery may still be available. Confirm your address and truck options when ordering.",
+    help: "Delivery may still be available. The yard confirms the zone and the truck in its catalog.",
     options: [
       { id: "tacoma", label: "Tacoma catalog", summary: "Tacoma catalog", next: "result-bulk" },
       { id: "gig", label: "Gig Harbor catalog", summary: "Gig Harbor catalog", next: "result-bulk" },
@@ -193,7 +193,7 @@ function bulkCopy(yard) {
     : "";
   const load = isDelivery() ? " We deliver any size load." : "";
   const pro = isContractor()
-    ? " Use the selected yard’s ordering link to verify your delivery zone."
+    ? " Delivery zones and contractor account login are in that yard’s catalog."
     : "";
   return `${project}${load}${zone}${pro} ${yard.name} — ${yard.area}.`;
 }
@@ -210,10 +210,11 @@ function results() {
       calc: true,
       primary: {
         href: yard.catalog,
-        label: "Browse this yard’s materials",
+        label: isDelivery() ? "Order now" : "View this yard’s catalog",
+        external: true,
       },
       secondary: isDelivery()
-        ? { href: yard.deliveryCatalog, label: "Order directly with Bulk Delivery PRO", external: true }
+        ? { href: yard.tel, label: `Call ${yard.phone}` }
         : { href: yard.maps, label: "Directions", external: true },
     },
     "result-nursery": nurseryResult(),
@@ -302,35 +303,35 @@ function linkAttrs(action) {
 }
 
 const SCENES = {
-  who: "img/hero/hero.webp",
-  "need-home": "img/bands/supply.webp",
-  "need-pro": "img/yards/gigharbor.webp",
-  "need-unsure": "img/hero/hero.webp",
-  project: "img/bands/supply.webp",
-  fulfill: "img/hero/hero.webp",
-  yard: "img/bands/supply.webp",
-  "yard-outside": "img/hero/hero.webp",
-  nursery: "img/bands/supply.webp",
-  other: "img/bands/trucking.webp",
-  spec: "img/soil/production.webp",
-  "result-rental": "img/rentals/17g.webp",
-  "result-trucking": "img/bands/trucking.webp",
-  "result-soil": "img/bands/soil.webp",
-  "result-sand": "img/bulk/aggregates.webp",
+  who: "img/hero/hero.jpg",
+  "need-home": "img/bands/supply.jpg",
+  "need-pro": "img/yards/gigharbor.jpg",
+  "need-unsure": "img/hero/hero.jpg",
+  project: "img/bands/supply.jpg",
+  fulfill: "img/hero/hero.jpg",
+  yard: "img/bands/supply.jpg",
+  "yard-outside": "img/hero/hero.jpg",
+  nursery: "img/bands/supply.jpg",
+  other: "img/bands/trucking.jpg",
+  spec: "img/soil/production.jpg",
+  "result-rental": "img/rentals/17g.jpg",
+  "result-trucking": "img/bands/trucking.jpg",
+  "result-soil": "img/bands/soil.jpg",
+  "result-sand": "img/bulk/aggregates.jpg",
 };
 
 const YARD_PHOTO = {
-  tacoma: "img/yards/tacoma.webp",
-  gig: "img/yards/gigharbor.webp",
-  olympia: "img/yards/olympia.webp",
+  tacoma: "img/yards/tacoma.jpg",
+  gig: "img/yards/gigharbor.jpg",
+  olympia: "img/yards/olympia.jpg",
 };
 
 const PROJECT_PHOTO = {
-  lawn: "img/bulk/soil.webp",
-  garden: "img/bulk/soil.webp",
-  drive: "img/bulk/aggregates.webp",
-  mulch: "img/bulk/mulches.webp",
-  unsure: "img/bands/supply.webp",
+  lawn: "img/bulk/soil.jpg",
+  garden: "img/bulk/soil.jpg",
+  drive: "img/bulk/aggregates.jpg",
+  mulch: "img/bulk/mulches.jpg",
+  unsure: "img/bands/supply.jpg",
 };
 
 function sceneSrc() {
@@ -339,33 +340,23 @@ function sceneSrc() {
     return PROJECT_PHOTO[choice("project")?.id] || SCENES[id];
   }
   if (id === "result-bulk") {
-    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.webp";
+    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.jpg";
   }
   if (id === "result-nursery") {
-    return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.webp";
+    return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.jpg";
   }
-  return SCENES[id] || "img/hero/hero.webp";
+  return SCENES[id] || "img/hero/hero.jpg";
 }
 
 let shown = "a";
 let sceneToken = 0;
-
-function updateSceneImage(image, src) {
-  if (src === SCENES.who) {
-    image.sizes = "100vw";
-    image.srcset = "img/hero/hero-mobile.webp 1050w, img/hero/hero.webp 1800w";
-  } else {
-    image.removeAttribute("srcset");
-  }
-  image.src = src;
-}
 
 function setScene(src) {
   const current = document.getElementById(`hero-${shown}`);
   if (!current || current.dataset.src === src) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
-    updateSceneImage(current, src);
+    current.src = src;
     current.dataset.src = src;
     return;
   }
@@ -374,7 +365,7 @@ function setScene(src) {
   const photos = document.querySelector(".hero-photos");
   if (!next || !photos) return;
   const token = ++sceneToken;
-  updateSceneImage(next, src);
+  next.src = src;
   next.dataset.src = src;
   next.classList.remove("is-settled");
   photos.classList.remove("is-forward", "is-back");
@@ -390,8 +381,20 @@ function setScene(src) {
   }, 1150);
 }
 
+function preloadScenes() {
+  const srcs = new Set([
+    ...Object.values(SCENES),
+    ...Object.values(YARD_PHOTO),
+    ...Object.values(PROJECT_PHOTO),
+  ]);
+  srcs.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
 function optionButton(opt, i) {
-  return `<button type="button" class="guide-option" data-index="${i}"><span class="guide-label">${opt.label}</span></button>`;
+  return `<button type="button" class="guide-option" data-index="${i}"><span class="guide-label">${opt.label}</span><span class="guide-go" aria-hidden="true">→</span></button>`;
 }
 
 let motion = "forward";
@@ -499,7 +502,6 @@ function openGuide() {
   const hero = document.querySelector(".hero");
   if (!hero || hero.classList.contains("is-open")) return;
   hero.classList.add("is-open");
-  document.getElementById("guide-open")?.setAttribute("aria-expanded", "true");
   firstPaint = false;
   motion = "forward";
   render();
@@ -513,8 +515,7 @@ function closeGuide() {
   motion = "back";
   const hero = document.querySelector(".hero");
   hero?.classList.remove("is-open", "is-started");
-  setScene(SCENES.who);
-  document.getElementById("guide-open")?.setAttribute("aria-expanded", "false");
+  setScene("img/hero/hero.jpg");
   document.getElementById("guide-open")?.focus({ preventScroll: true });
 }
 
@@ -581,5 +582,6 @@ document.addEventListener("DOMContentLoaded", () => {
       buttons[(index - 1 + buttons.length) % buttons.length].focus();
     }
   });
+  preloadScenes();
 });
 })();

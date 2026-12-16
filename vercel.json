@@ -13,6 +13,24 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -110,6 +128,16 @@
       "source": "/rooflite-certified-blender",
       "destination": "/soil#blends",
       "permanent": false
+    },
+    {
+      "source": "/specialty",
+      "destination": "/specialty-materials",
+      "permanent": true
+    },
+    {
+      "source": "/specialty.html",
+      "destination": "/specialty-materials",
+      "permanent": true
     }
   ]
 }

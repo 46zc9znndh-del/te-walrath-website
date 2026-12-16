@@ -294,3 +294,57 @@ should stay sparse): `Truck` (trucking), `Layers` (soil), `Sprout` (supply), `An
    sells bulk to the public — the stat and the yard list disagree slightly on their own site.
 5. Licensed photography; the gallery images are 2019-era and fairly low-resolution.
 6. Contractor login: wire to the existing per-yard catalog accounts rather than building new auth.
+
+---
+
+## v5: client meeting changes (Dec 2026)
+
+Shared shell on every page: nav, **Order Now** dropdown, type, buttons, division contact block, footer, motion (`site.js`).
+Each division has its own layout:
+
+| Page | Identity |
+|---|---|
+| Home | Original hero + start guide (hero zoomed to the trucks and Mt. Rainier), then "What are you working on?", animated stats, "It started with one truck" link to About. Division boxes removed. |
+| Trucking | Dark and cinematic. Full-screen video hero (poster until the video arrives), counting stats, sticky fleet viewer that swaps photos as you scroll, service area, Cheney Stadium feature, dispatch contact + quote form. |
+| Specialty Materials | Two full-height "doors" (Soil / Sand) that widen on hover. |
+| Soil Technologies | White, technical. Split hero, 3-step process line that draws on scroll, alternating service rows, project list with cursor image preview, spec downloads, specialist contact. |
+| Sand Products | Warm sand tone. Aerial hero, services scroll sideways while you scroll down, featured fields grid, sales contact. |
+| Landscape Supply | Order Now dropdowns only (no order cards, no Olympia default), products, delivery, yard tabs, calculator, rentals. |
+| About | Timeline scrolls sideways while you scroll down, built only from Rebecca's **Key Milestones** doc (Drive > Business Timeline info, Dec 8). |
+
+### Ordering
+- Every order entry point is the **Order Now** dropdown: Gig Harbor / Tacoma / Olympia, each linking straight to that yard's online catalog.
+- No "Buy", no "Order Home Delivery", no third-party platform name anywhere (Olympia product pages' "Order on BDP" → "Order now").
+- Bulk product tiles on Landscape Supply no longer link into the Olympia product pages.
+
+### Motion (all in `site.js`, all off under prefers-reduced-motion)
+Scroll reveals (rise, clip-path image reveal), counting stats, subtle parallax, slow hero zoom on scroll,
+trucking fleet viewer, pinned horizontal scroll (Sand services, About timeline), cursor-following image previews,
+Order Now dropdown easing. On phones the pinned sections become swipeable rows.
+
+### Still waiting on Walrath
+- **Trucking videos.** Only a 254 MB drone clip is in Drive (too big for the connector). When received, encode to
+  `video/trucking-hero.mp4` (1920px, H.264, ~6–8 MB, no audio) and uncomment the `<source>` in trucking.html.
+- Manager name, title and photo for Trucking, Soil Technologies and Sand Products (contact blocks show placeholders),
+  and the private email each division form should route to (only support@ is public).
+- Golf course photos, service-area truck list / map, spec PDFs, Paylocity careers URL, Klaviyo form.
+- Better Landscape Supply hero (Rebecca plans to find one).
+- Admin panel photo upload: size guide is in `IMAGE-SIZES.md`.
+
+## v6: polish + wireframe pass (Dec 2026)
+Heroes unchanged from v5. Below them:
+- No section numbering anywhere. Hero buttons share one height. "7 ac" now reads "7 · Acre production blending yard".
+- About timeline: native sideways scroller (arrows, drag, swipe, keyboard, progress bar). The pinned scroll-jack is gone.
+- Motion rebuilt: heroes animate on load; sections reveal earlier and faster; photos load a screen ahead so reveals don't pop;
+  hero zoom and parallax use CSS scroll timelines (no scroll listeners); fonts self-hosted and preloaded.
+- Trucking (wireframe): stats 65 trucks / 90,000 tons / years since 1968 (from the wireframe, please confirm), "what sets us apart",
+  service-area map (WA/OR, Canadian border, Moses Lake, Portland), fleet photo grid with services on hover/tap,
+  dark "Your point of contact" card. Hero video = media/trucking/fleet-reel.mp4 from flagship-polish.
+- Soil + Sand (wireframes): service tiles → 6 service pages (stormwater-media, green-roof-media, custom-blending,
+  golf-course-materials, sports-field-materials, turf-management), partner logo strips (Drive "partner logo assets").
+- Landscape Supply rebuilt: yard strip, "What are you building?" project picker, full material lists, delivery steps,
+  calculator / yards / rentals, delivery FAQ. 32 yard-neutral material pages in /materials (data from olympia/products.json).
+- Nursery blog + newsletter signup (Klaviyo placeholder). Careers page join.html (roles from flagship-polish).
+- Cookie consent banner; GTM loads only after Accept (set GTM_ID in site.js).
+
+Still needed: manager names/photos/quotes, confirmation of trucking stats, GTM ID, Klaviyo list, form routing, spec PDFs, value examples.

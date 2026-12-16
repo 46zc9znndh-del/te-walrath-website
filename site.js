@@ -1,0 +1,251 @@
+// TE Walrath v6: shared behaviour. Kept small and event-driven so scrolling stays smooth.
+// Order Now dropdowns · reveals · counters · fleet taps · timeline scroller · project tabs ·
+// cursor previews · project filters · hero video · cookie consent gating analytics · prototype forms.
+(() => {
+  const doc = document.documentElement;
+  doc.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (min-width: 901px)").matches;
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------- Order Now dropdowns: the only way into the yard catalogs ---------- */
+  const dds = $$(".order-dd");
+  const closeAll = (except) => dds.forEach((d) => {
+    if (d === except) return;
+    d.classList.remove("is-open");
+    d.querySelector(".order-dd-btn")?.setAttribute("aria-expanded", "false");
+  });
+  dds.forEach((dd) => {
+    const b = dd.querySelector(".order-dd-btn");
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !dd.classList.contains("is-open");
+      closeAll(dd);
+      dd.classList.toggle("is-open", open);
+      b.setAttribute("aria-expanded", String(open));
+      if (open && e.detail === 0) dd.querySelector(".order-dd-menu a")?.focus({ preventScroll: true });
+    });
+    dd.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAll(); b.focus(); } });
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".order-dd")) closeAll(); });
+  $$("[data-open-order]").forEach((el) => el.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const target = document.querySelector(".hero .order-dd") || document.querySelector(".order-dd--nav");
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    setTimeout(() => target.querySelector(".order-dd-btn").click(), reduce ? 0 : 420);
+  }));
+
+  /* ---------- reveals (heroes animate on load via CSS, never wait on scroll) ---------- */
+  $$("[data-a]").forEach((el) => {
+    const sibs = Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-a"));
+    if (sibs.length > 1) el.style.setProperty("--i", Math.min(sibs.indexOf(el), 5));
+  });
+  const reveal = (el) => {
+    el.classList.add("in");
+    if (el.matches("[data-count]")) count(el);
+  };
+  const watch = new Map();
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const els = watch.get(en.target) || [];
+    requestAnimationFrame(() => els.forEach(reveal));
+    io.unobserve(en.target);
+  }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+  $$("[data-a], [data-count]").forEach((el) => {
+    if (reduce || el.closest("header")) { el.classList.add("in"); if (!reduce && el.matches("[data-count]")) count(el); return; }
+    const t = el.matches('[data-a="clip"]') ? el.parentElement : el;
+    if (!watch.has(t)) { watch.set(t, []); io.observe(t); }
+    watch.get(t).push(el);
+  });
+  // load photos a screen ahead so reveals are instant
+  const pre = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
+    pre.unobserve(e.target);
+  }), { rootMargin: "150% 0px" });
+  $$('[data-a="clip"], .fcard, .tile, .tl-card').forEach((el) => pre.observe(el));
+
+
+  /* ---------- counters ---------- */
+  function count(el) {
+    if (el.dataset.yearsSince) el.dataset.count = new Date().getFullYear() - +el.dataset.yearsSince;
+    if (!el.dataset.count) return;
+    const to = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || "";
+    const fmt = (n) => (el.hasAttribute("data-comma") ? n.toLocaleString("en-US") : String(n)) + suf;
+    if (reduce) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- trucking fleet cards: hover on desktop, tap on touch ---------- */
+  $$(".fcard").forEach((c) => {
+    const list = c.querySelector(".fcard-list");
+    const setLh = () => c.style.setProperty("--lh", `${list.offsetHeight + 10}px`);
+    setLh(); addEventListener("resize", setLh, { passive: true });
+    c.addEventListener("click", () => { if (!fine) { $$(".fcard.is-tapped").forEach((x) => x !== c && x.classList.remove("is-tapped")); c.classList.toggle("is-tapped"); } });
+  });
+
+  /* ---------- About timeline: native scroller + arrows + drag + progress ---------- */
+  $$(".timeline-sec").forEach((sec) => {
+    const track = sec.querySelector(".tl-track");
+    const bar = sec.querySelector(".tl-bar span");
+    const btns = $$(".tl-btn", sec);
+    const step = () => (track.querySelector(".tl-card")?.offsetWidth || 300) + 20;
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const vis = track.clientWidth / track.scrollWidth;
+      const p = max > 0 ? track.scrollLeft / max : 0;
+      if (bar) { bar.style.setProperty("--w", `${(vis * 100).toFixed(1)}%`); bar.style.setProperty("--x", `${(p * (1 / vis - 1) * 100).toFixed(1)}%`); }
+      btns.forEach((b) => (b.disabled = +b.dataset.dir < 0 ? track.scrollLeft < 4 : track.scrollLeft > max - 4));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => track.scrollBy({ left: +b.dataset.dir * step() * (innerWidth > 1200 ? 2 : 1) })));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    addEventListener("resize", update, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: step() }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    if (fine) {
+      let x0 = 0, s0 = 0, down = false, moved = false;
+      track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = track.scrollLeft; });
+      addEventListener("pointermove", (e) => {
+        if (!down) return;
+        const dx = e.clientX - x0;
+        if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add("is-drag"); }
+        if (moved) track.scrollLeft = s0 - dx;
+      });
+      addEventListener("pointerup", () => {
+        if (!down) return; down = false;
+        if (moved) { track.classList.remove("is-drag"); const i = Math.round(track.scrollLeft / step()); track.scrollTo({ left: i * step() }); }
+      });
+    }
+    update(); addEventListener("load", update);
+  });
+
+  /* ---------- Landscape Supply project tabs + yard strip ---------- */
+  $$(".ptabs").forEach((tabs) => {
+    const panes = $$(".ppane", tabs.parentElement);
+    tabs.addEventListener("click", (e) => {
+      const t = e.target.closest(".ptab"); if (!t) return;
+      $$(".ptab", tabs).forEach((x) => { x.classList.toggle("is-on", x === t); x.setAttribute("aria-selected", String(x === t)); });
+      panes.forEach((p) => p.classList.toggle("is-on", p.dataset.pane === t.dataset.tab));
+    });
+  });
+  $$(".yardstrip [data-yard]").forEach((a) => a.addEventListener("click", () => {
+    document.querySelector(`.yard-tab[data-index="${a.dataset.yard}"]`)?.click();
+  }));
+
+  /* ---------- cursor-following previews (desktop only) ---------- */
+  $$(".plist-float").forEach((fl) => {
+    if (!fine || reduce) return;
+    const im = fl.querySelector("img");
+    const rows = $$("[data-img]", fl.parentElement);
+    rows.forEach((r) => { const i = new Image(); i.src = r.dataset.img; }); // warm cache so previews never flash
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => { x += (tx - x) * 0.2; y += (ty - y) * 0.2; fl.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`; raf = requestAnimationFrame(loop); };
+    rows.forEach((r) => {
+      r.addEventListener("mouseenter", (e) => { im.src = r.dataset.img; tx = x = e.clientX + 170; ty = y = e.clientY; fl.classList.add("on"); if (!raf) loop(); });
+      r.addEventListener("mousemove", (e) => { tx = e.clientX + 170; ty = e.clientY; });
+      r.addEventListener("mouseleave", () => { fl.classList.remove("on"); cancelAnimationFrame(raf); raf = 0; });
+    });
+  });
+
+  /* ---------- project filters ---------- */
+  $$(".chips").forEach((group) => {
+    const list = group.closest("section").querySelector(".plist");
+    group.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      $$(".chip", group).forEach((c) => c.classList.toggle("is-on", c === b));
+      $$(".plist-row", list).forEach((r) => { r.hidden = b.dataset.filter !== "all" && r.dataset.sector !== b.dataset.filter; });
+    });
+  });
+
+  /* ---------- hero video: play only while visible, never under reduced motion ---------- */
+  $$("video").forEach((v) => {
+    if (reduce || !v.querySelector("source")) return;
+    // fade in only once real frames are playing, so the poster never jumps or flashes black
+    v.addEventListener("playing", () => requestAnimationFrame(() => v.classList.add("is-playing")), { once: true });
+    new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+  });
+
+  /* ---------- cookie consent → analytics only after "Accept" ---------- */
+  const GTM_ID = ""; // e.g. "GTM-XXXXXXX" once Walrath shares it
+  const KEY = "walrath-consent";
+  const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: (v) => { try { localStorage.setItem(KEY, v); } catch {} } };
+  const loadGTM = () => {
+    if (!GTM_ID || window.__gtm) return; window.__gtm = 1;
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const s = document.createElement("script"); s.async = true; s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`; document.head.append(s);
+  };
+  const showConsent = () => {
+    if (document.querySelector(".consent")) return;
+    const el = document.createElement("div");
+    el.className = "consent"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Cookie preferences");
+    el.innerHTML = '<p>We use cookies to understand how the site is used and improve it. You can accept or decline analytics cookies.</p><div class="consent-btns"><button type="button" class="btn btn-primary" data-c="yes">Accept</button><button type="button" class="btn btn-outline" data-c="no" style="color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)">Decline</button></div>';
+    document.body.append(el); requestAnimationFrame(() => el.classList.add("on"));
+    el.addEventListener("click", (e) => {
+      const c = e.target.closest("[data-c]"); if (!c) return;
+      store.set(c.dataset.c); if (c.dataset.c === "yes") loadGTM();
+      el.classList.remove("on"); setTimeout(() => el.remove(), 500);
+    });
+  };
+  const choice = store.get();
+  if (choice === "yes") loadGTM(); else if (!choice) setTimeout(showConsent, 1200);
+  $$("[data-cookie-settings]").forEach((b) => b.addEventListener("click", showConsent));
+
+  /* ---------- prototype forms ---------- */
+  $$("form[data-form]").forEach((form) => form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.querySelector(".form-status").textContent = "Thanks. This prototype form isn’t connected yet, so nothing was sent.";
+  }));
+})();
+
+/* ===== v8 · remember my yard, mini calculator, map routes ===== */
+(function () {
+  var KEY = 'tew-yard', NAMES = { gigharbor: 'Gig Harbor', tacoma: 'Tacoma', olympia: 'Olympia' };
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+  function paint() {
+    var y = get();
+    document.querySelectorAll('.order-dd [role="menu"], .order-dd-menu').forEach(function (menu) {
+      var mine = y && menu.querySelector('a[data-yard="' + y + '"]');
+      menu.querySelectorAll('a[data-yard]').forEach(function (a) { a.classList.toggle('is-mine', a === mine); });
+      var first = menu.querySelector('a[data-yard]');
+      if (mine && first !== mine) menu.insertBefore(mine, first);
+    });
+    document.querySelectorAll('[data-my-yard-line]').forEach(function (el) {
+      el.hidden = !y || !NAMES[y];
+      var n = el.querySelector('[data-my-yard-name]'); if (n && y) n.textContent = NAMES[y] || '';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-yard]');
+    if (a) { set(a.getAttribute('data-yard')); setTimeout(paint, 300); }
+    if (e.target.closest && e.target.closest('[data-yard-reset]')) { set(null); paint(); }
+  });
+  paint();
+
+  document.querySelectorAll('[data-calc]').forEach(function (f) {
+    var out = f.querySelector('[data-c="out"]');
+    function calc() {
+      var v = function (k) { return parseFloat(f.querySelector('[data-c="' + k + '"]').value) || 0; };
+      var cy = v('l') * v('w') * (v('d') / 12) / 27;
+      out.textContent = cy >= 10 ? Math.round(cy) : cy.toFixed(1);
+    }
+    f.addEventListener('input', calc); calc();
+  });
+
+  var maps = document.querySelectorAll('.map-routes');
+  if ('IntersectionObserver' in window && maps.length) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.25 });
+    maps.forEach(function (m) { io.observe(m.closest('svg') || m); });
+  } else maps.forEach(function (m) { m.classList.add('is-in'); });
+})();
