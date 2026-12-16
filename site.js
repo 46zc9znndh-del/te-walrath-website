@@ -249,3 +249,22 @@
     maps.forEach(function (m) { io.observe(m.closest('svg') || m); });
   } else maps.forEach(function (m) { m.classList.add('is-in'); });
 })();
+
+/* ===== v8.2 · fleet explorer ===== */
+(function () {
+  document.querySelectorAll('[data-fx-root]').forEach(function (root) {
+    var tabs = [].slice.call(root.querySelectorAll('.fx-tab'));
+    function show(slug) {
+      tabs.forEach(function (t) { var on = t.getAttribute('data-fx') === slug; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
+      root.querySelectorAll('.fx-panel').forEach(function (p) { p.classList.toggle('is-on', p.getAttribute('data-fx-panel') === slug); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-fx')); });
+      t.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) show(t.getAttribute('data-fx')); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (d) { e.preventDefault(); var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.getAttribute('data-fx')); }
+      });
+    });
+  });
+})();
