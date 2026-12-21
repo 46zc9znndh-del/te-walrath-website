@@ -270,3 +270,51 @@
     });
   });
 })();
+
+/* ===== v8.4 · meandering timeline: a road through every dot, drawn as you scroll ===== */
+(function () {
+  var root = document.querySelector('[data-mz]'); if (!root) return;
+  var svg = root.querySelector('.mz-svg'), track = svg.querySelector('.mz-track'), line = svg.querySelector('.mz-line');
+  var items = [].slice.call(root.querySelectorAll('.mz-item, .mz-end'));
+  var len = 0, ticking = false, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function c(el, b) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top, r.top - b.top, r.bottom - b.top]; }
+  function f(n) { return n.toFixed(1); }
+  function build() {
+    var b = root.getBoundingClientRect(), mobile = innerWidth <= 820;
+    svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
+    var dots = items.map(function (it) { return c(it.querySelector('.mz-dot'), b); });
+    var boxes = items.map(function (it) { var r = it.getBoundingClientRect(); return [r.top - b.top, r.bottom - b.top]; });
+    var d = 'M' + f(dots[0][0]) + ' ' + f(Math.max(0, dots[0][1] - 140)) + ' L' + f(dots[0][0]) + ' ' + f(dots[0][1]);
+    for (var i = 1; i < dots.length; i++) {
+      var a = dots[i - 1], z = dots[i];
+      if (mobile || Math.abs(a[0] - z[0]) < 4) { d += ' L' + f(z[0]) + ' ' + f(z[1]); continue; }
+      // run down the outer lane, cross the page in the gap between the two years, then down the other lane
+      var gy = (boxes[i - 1][1] + boxes[i][0]) / 2, r = Math.min(56, (boxes[i][0] - boxes[i - 1][1]) / 2 - 4, Math.abs(z[0] - a[0]) / 2);
+      var dir = z[0] > a[0] ? 1 : -1, sag = 10;
+      d += ' L' + f(a[0]) + ' ' + f(gy - r) +
+           ' Q' + f(a[0]) + ' ' + f(gy) + ' ' + f(a[0] + dir * r) + ' ' + f(gy) +
+           ' C' + f(a[0] + dir * (r + (Math.abs(z[0] - a[0]) - 2 * r) * .35)) + ' ' + f(gy + sag) + ' ' + f(z[0] - dir * (r + (Math.abs(z[0] - a[0]) - 2 * r) * .35)) + ' ' + f(gy - sag) + ' ' + f(z[0] - dir * r) + ' ' + f(gy) +
+           ' Q' + f(z[0]) + ' ' + f(gy) + ' ' + f(z[0]) + ' ' + f(gy + r) +
+           ' L' + f(z[0]) + ' ' + f(z[1]);
+    }
+    track.setAttribute('d', d); line.setAttribute('d', d);
+    len = line.getTotalLength();
+    line.style.strokeDasharray = len + ' ' + len;
+    draw();
+  }
+  function draw() {
+    ticking = false;
+    var b = root.getBoundingClientRect(), target = innerHeight * .6 - b.top;
+    var p = reduce ? 1 : Math.min(1, Math.max(0, target / b.height));
+    // follow the road: find the length whose point sits at the reading line
+    var lo = 0, hi = len;
+    if (!reduce && p > 0 && p < 1) { for (var k = 0; k < 18; k++) { var mid = (lo + hi) / 2; if (line.getPointAtLength(mid).y < target) lo = mid; else hi = mid; } } else lo = p * len;
+    line.style.strokeDashoffset = f(len - lo);
+    items.forEach(function (it) { var r = it.querySelector('.mz-dot').getBoundingClientRect(); it.classList.toggle('is-lit', r.top + r.height / 2 - b.top <= target + 2 || reduce); });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 120); });
+  root.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', function () { clearTimeout(rt); rt = setTimeout(build, 80); }, { once: true }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  build();
+})();
