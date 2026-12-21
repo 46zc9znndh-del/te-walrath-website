@@ -71,12 +71,14 @@
     if (el.dataset.yearsSince) el.dataset.count = new Date().getFullYear() - +el.dataset.yearsSince;
     if (!el.dataset.count) return;
     const to = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || "";
-    const fmt = (n) => (el.hasAttribute("data-comma") ? n.toLocaleString("en-US") : String(n)) + suf;
+    const dec = +(el.dataset.dec || 0);
+    const fmt = (n) => (el.hasAttribute("data-comma") ? n.toLocaleString("en-US") : n.toFixed(dec)) + suf;
     if (reduce) { el.textContent = fmt(to); return; }
     const t0 = performance.now(), dur = 1400;
     const step = (t) => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(Math.round(from + (to - from) * e));
+      const v = from + (to - from) * e;
+      el.textContent = fmt(dec ? v : Math.round(v));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
