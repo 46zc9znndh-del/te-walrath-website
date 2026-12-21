@@ -3112,3 +3112,15 @@ html, body { max-width: 100%; overflow-x: hidden; }
 /* v8.5 · stand-in truck photos are labeled until Walrath's own photos arrive */
 .fx-media { position: relative; }
 .fx-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(13, 14, 16, .78); color: #fff; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; }
+/* v8.6 · Trucking uses the same light header as every page, so the real (black-outlined) logo reads */
+.page-trucking .nav { background: rgba(255,255,255,.97); border-bottom-color: rgba(0,0,0,.08); }
+.page-trucking .nav-links a, .page-trucking .nav-phone { color: var(--ink); }
+.page-trucking .nav-toggle { border-color: rgba(0,0,0,.18); }
+.page-trucking .nav-toggle span { background: var(--ink); }
+@media (max-width: 1000px) { .page-trucking .nav-panel { background: #fff; } .page-trucking .nav-panel a { color: var(--ink); } }
+/* v8.6 · phone menu drops below the logo instead of squeezing beside it */
+@media (max-width: 900px) {
+  .nav-inner { flex-wrap: wrap; row-gap: 0; }
+  .nav-panel { order: 3; flex-basis: 100%; width: 100%; }
+  .nav.is-open .nav-panel { padding: 14px 0 22px; }
+}
