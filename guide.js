@@ -303,14 +303,14 @@ function linkAttrs(action) {
 }
 
 const SCENES = {
-  who: "img/hero/hero.jpg",
+  who: "img/hero/hero.webp",
   "need-home": "img/bands/supply.jpg",
-  "need-pro": "img/yards/gigharbor.jpg",
-  "need-unsure": "img/hero/hero.jpg",
+  "need-pro": "img/yards/gigharbor.webp",
+  "need-unsure": "img/hero/hero.webp",
   project: "img/bands/supply.jpg",
-  fulfill: "img/hero/hero.jpg",
+  fulfill: "img/hero/hero.webp",
   yard: "img/bands/supply.jpg",
-  "yard-outside": "img/hero/hero.jpg",
+  "yard-outside": "img/hero/hero.webp",
   nursery: "img/bands/supply.jpg",
   other: "img/bands/trucking.jpg",
   spec: "img/soil/production.jpg",
@@ -321,8 +321,8 @@ const SCENES = {
 };
 
 const YARD_PHOTO = {
-  tacoma: "img/yards/tacoma.jpg",
-  gig: "img/yards/gigharbor.jpg",
+  tacoma: "img/yards/tacoma.webp",
+  gig: "img/yards/gigharbor.webp",
   olympia: "img/yards/olympia.jpg",
 };
 
@@ -340,12 +340,12 @@ function sceneSrc() {
     return PROJECT_PHOTO[choice("project")?.id] || SCENES[id];
   }
   if (id === "result-bulk") {
-    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.jpg";
+    return YARD_PHOTO[choice("yard")?.id] || PROJECT_PHOTO[choice("project")?.id] || "img/hero/hero.webp";
   }
   if (id === "result-nursery") {
     return YARD_PHOTO[choice("nursery")?.id] || "img/bands/supply.jpg";
   }
-  return SCENES[id] || "img/hero/hero.jpg";
+  return SCENES[id] || "img/hero/hero.webp";
 }
 
 let shown = "a";
@@ -356,6 +356,7 @@ function setScene(src) {
   if (!current || current.dataset.src === src) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
+    current.removeAttribute('srcset');
     current.src = src;
     current.dataset.src = src;
     return;
@@ -365,6 +366,7 @@ function setScene(src) {
   const photos = document.querySelector(".hero-photos");
   if (!next || !photos) return;
   const token = ++sceneToken;
+  next.removeAttribute('srcset');
   next.src = src;
   next.dataset.src = src;
   next.classList.remove("is-settled");
@@ -515,7 +517,7 @@ function closeGuide() {
   motion = "back";
   const hero = document.querySelector(".hero");
   hero?.classList.remove("is-open", "is-started");
-  setScene("img/hero/hero.jpg");
+  setScene("img/hero/hero.webp");
   document.getElementById("guide-open")?.focus({ preventScroll: true });
 }
 
@@ -582,6 +584,11 @@ document.addEventListener("DOMContentLoaded", () => {
       buttons[(index - 1 + buttons.length) % buttons.length].focus();
     }
   });
-  preloadScenes();
+  // load the guide's scene photos only when someone is about to use it (or once the page is idle), not on first paint
+  let warmed = false;
+  const warm = () => { if (warmed) return; warmed = true; preloadScenes(); };
+  const opener = document.getElementById('guide-open');
+  if (opener) ['pointerenter', 'focus', 'touchstart'].forEach((ev) => opener.addEventListener(ev, warm, { once: true, passive: true }));
+  if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(warm) : warm()), 6000);
 });
 })();

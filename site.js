@@ -50,7 +50,7 @@
     const els = watch.get(en.target) || [];
     requestAnimationFrame(() => els.forEach(reveal));
     io.unobserve(en.target);
-  }), { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+  }), { rootMargin: "0px 0px 8% 0px", threshold: 0 });
   $$("[data-a], [data-count]").forEach((el) => {
     if (reduce || el.closest("header")) { el.classList.add("in"); if (!reduce && el.matches("[data-count]")) count(el); return; }
     const t = el.matches('[data-a="clip"]') ? el.parentElement : el;
@@ -63,7 +63,8 @@
     e.target.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
     pre.unobserve(e.target);
   }), { rootMargin: "150% 0px" });
-  $$('[data-a="clip"], .fcard, .tile, .tl-card').forEach((el) => pre.observe(el));
+  // every section with lazy photos starts loading them well before it scrolls in (including hidden truck panels)
+  $$('section').forEach((el) => { if (el.querySelector('img[loading="lazy"]')) pre.observe(el); });
 
 
   /* ---------- counters ---------- */

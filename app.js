@@ -8,7 +8,7 @@ const YARDS = [
     email: "wlst@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
-    img: "img/yards/tacoma.jpg",
+    img: "img/yards/tacoma.webp",
     note: "Family-owned and operated, proudly serving the Tacoma community since 2000. Bulk materials for commercial and residential projects — topsoil, medium and fine bark, compost, and aggregates. Select mulch, compost and soil products in 40–50 lb bags; select aggregates in 50–60 lb bags. We deliver any size load.",
     stock: [
       "Topsoil",
@@ -30,7 +30,7 @@ const YARDS = [
     email: "wlsg@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://goo.gl/maps/4PNUB9agf6U2",
-    img: "img/yards/gigharbor.jpg",
+    img: "img/yards/gigharbor.webp",
     note: "Proudly serving Gig Harbor since 2014. Bulk materials and nursery plants for landscapers and homeowners, plus hardscape (flagstone, pavers, brick, steps, patios, walls, benches, fire kits — including Castohn®), Aquascapes® pond supplies, outdoor furniture, and John Deere equipment rental by the day, week, or month.",
     stock: [
       "Bulk materials",
