@@ -3177,3 +3177,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
 @media (max-width: 820px) { .svbody-grid { grid-template-columns: 1fr; } .svtiles { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .svtiles { grid-template-columns: 1fr; } }
 .phero-copy { width: 100%; }
+/* v8.9 · Order Now menu flips upward when there isn't room below (hero bottom, small screens) */
+.order-dd--up .order-dd-menu { top: auto; bottom: calc(100% + 8px); transform-origin: bottom left; }
+/* v8.10 · service intro: heading + paragraph on the left, the list on the right (no empty column) */
+.svbody-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.svbody-grid h2 { margin: 0 0 18px; }
+.svbody-lede { max-width: 52ch; }
+.svbody-grid .spec-list { margin: 0; }
+@media (max-width: 820px) { .svbody-grid { grid-template-columns: 1fr; } .svbody-grid .spec-list { margin-top: 8px; } }

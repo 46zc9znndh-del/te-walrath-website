@@ -21,6 +21,17 @@
       e.stopPropagation();
       const open = !dd.classList.contains("is-open");
       closeAll(dd);
+      if (open) {
+        // open upward when the menu would be cut off by the hero or the bottom of the screen
+        const m = dd.querySelector(".order-dd-menu"), r = b.getBoundingClientRect();
+        let floor = window.innerHeight;
+        for (let p = dd.parentElement; p && p !== document.body; p = p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (cs.overflowY !== "visible" || cs.overflow !== "visible") { floor = Math.min(floor, p.getBoundingClientRect().bottom); break; }
+        }
+        const need = (m ? m.scrollHeight : 0) + 12;
+        dd.classList.toggle("order-dd--up", r.bottom + need > floor && r.top - need > 70);
+      }
       dd.classList.toggle("is-open", open);
       b.setAttribute("aria-expanded", String(open));
       if (open && e.detail === 0) dd.querySelector(".order-dd-menu a")?.focus({ preventScroll: true });
