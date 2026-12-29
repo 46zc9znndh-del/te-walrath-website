@@ -12,13 +12,13 @@ norm = lambda p, u: os.path.normpath(os.path.join(os.path.dirname(p), u)).replac
 made = {}
 def ladder(src):
     if src in made: return made[src]
-    im = ImageOps.exif_transpose(Image.open(src)); im = im.convert("RGB"); w0, h0 = im.size
+    im = ImageOps.exif_transpose(Image.open(src)); clear = "A" in im.convert("RGBA" if im.mode in ("P", "LA", "RGBA") else im.mode).mode and im.convert("RGBA").getextrema()[3][0] < 255; im = im.convert("RGBA" if clear else "RGB"); w0, h0 = im.size
     tag = hashlib.sha1(open(src, "rb").read()).hexdigest()[:6]; base = os.path.splitext(src[4:])[0].replace("/", "-"); out = []
     for w in [w for w in (480, 800, 1200, 1600, 2000) if w < w0 * .92] + [min(w0, 2400)]:
         f = f"img/w/{base}-{tag}-{w}.webp"
-        if not os.path.exists(f): im.resize((w, round(h0 * w / w0)), Image.LANCZOS).save(f, quality=63 if w <= 800 else 60, method=6)
+        if not os.path.exists(f): im.resize((w, round(h0 * w / w0)), Image.LANCZOS).save(f, quality=84 if clear else 72 if w <= 800 else 68, method=6)
         out.append((f, w))
-    made[src] = (w0, h0, out); return made[src]
+    made[src] = (w0, h0, out, clear); return made[src]
 async def measure(port):
     from playwright.async_api import async_playwright
     res = {}
@@ -42,12 +42,12 @@ def main(port):
         def fix(m):
             t = m[0]; u = att(t, "src")
             if not u or SKIP.search(u) or not os.path.exists(norm(pg, u)): return t
-            w0, h0, L = ladder(norm(pg, u)); rel = "../" * pg.count("/"); need = {}
+            w0, h0, L, clear = ladder(norm(pg, u)); rel = "../" * pg.count("/"); need = {}
             for vw in look:
                 q = look[vw].get(u) or []; w, h, fit = q.pop(0) if q else (0, 0, "cover"); need[vw] = max(w, h * w0 / h0) if fit == "cover" and h else w
             v = lambda vw, cap: (f"{max(1, round(min(need[vw], vw * cap) / vw * 100))}vw") if need[vw] else {390: "70vw", 820: "60vw", 1440: "50vw"}[vw]
             # phones have very dense screens; two pixels per point is as sharp as the eye can see
-            ph = min(need[390] or 390, 568) * .7; sizes = f"(max-width: 600px) {round(ph / 3.9)}vw, (max-width: 1000px) {v(820, 1.5)}, {v(1440, 1.25)}"
+            ph = min(need[390] or 390, 568) * (1 if clear else .7); sizes = f"(max-width: 600px) {round(ph / 3.9)}vw, (max-width: 1000px) {v(820, 1.5)}, {v(1440, 1.25)}"
             for k in ("srcset", "sizes"): t = re.sub(rf'\s{k}="[^"]*"', "", t)
             used.update(f for f, _ in L)
             if 'fetchpriority="high"' in t: t = t.replace('decoding="async"', 'decoding="sync"')

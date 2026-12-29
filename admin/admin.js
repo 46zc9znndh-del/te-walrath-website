@@ -23,19 +23,20 @@ window.WA = { h, toast };
 
 /* ---------- drafts live in this browser until published ---------- */
 let DB; const S = { configured: false, user: null, files: new Map(), cache: new Map(), drafts: new Map(), ups: new Map(), url: new Map() };
-const idb = (mode, fn) => new Promise((ok, no) => { const t = DB.transaction("kv", mode), r = fn(t.objectStore("kv")); t.oncomplete = () => ok(r?.result); t.onerror = () => no(t.error); });
+const idb = (mode, fn) => new Promise((ok, no) => { const t = DB.transaction("kv", mode), r = fn(t.objectStore("kv")); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error || new Error("storage")); });
 async function openDB() {
   DB = await new Promise((ok, no) => { const r = indexedDB.open(S.configured ? "walrath-admin" : "walrath-admin-demo", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const keys = await idb("readonly", (s) => s.getAllKeys()), vals = await idb("readonly", (s) => s.getAll());
-  keys.forEach((k, i) => (k.startsWith("d:") ? S.drafts.set(k.slice(2), vals[i]) : k.startsWith("u:") && S.ups.set(k.slice(2), vals[i])));
+  keys.forEach((k, i) => (k.startsWith("d:") ? S.drafts.set(k.slice(2), vals[i]) : k.startsWith("u:") && S.ups.set(k.slice(2), vals[i].buf ? new Blob([vals[i].buf], { type: vals[i].type }) : vals[i])));
 }
 async function putDraft(path, content, extra = {}) {
   const old = S.drafts.get(path), src = S.cache.get(path), d = { content, baseSha: old ? old.baseSha : src?.sha || null, at: Date.now(), ...(old?.template ? { template: old.template } : {}), ...extra };
   if (src && content === src.content && !d.remove) return dropDraft(path);
   S.drafts.set(path, d); bar(); try { await idb("readwrite", (s) => s.put(d, "d:" + path)); } catch { toast("This browser is out of space, so the draft may not be kept. Publish soon.", "bad"); }
 }
-async function dropDraft(path) { S.drafts.delete(path); bar(); await idb("readwrite", (s) => s.delete("d:" + path)); }
-async function putUp(path, blob) { S.ups.set(path, blob); await idb("readwrite", (s) => s.put(blob, "u:" + path)); }
+async function dropDraft(path) { S.drafts.delete(path); bar(); try { await idb("readwrite", (s) => s.delete("d:" + path)); } catch {} }
+async function putUp(path, blob) { // Safari can't always keep files in its storage, so keep the raw bytes, and never lose the edit if that fails
+  S.ups.set(path, blob); try { const buf = await blob.arrayBuffer(); await idb("readwrite", (s) => s.put({ buf, type: blob.type }, "u:" + path)); } catch { toast("This photo is in your draft, but this browser may not keep it if you close the page. Publish soon.", "bad"); } }
 const upUrl = (p) => { if (!S.ups.has(p)) return null; if (!S.url.has(p)) S.url.set(p, URL.createObjectURL(S.ups.get(p))); return S.url.get(p); };
 const uploadsIn = (s) => [...new Set(s.match(/(?:img|docs)\/uploads\/[a-z0-9-]+\.[a-z]+/g) || [])];
 
@@ -141,7 +142,7 @@ let ED = null;
 const STRIP = ["data-adm-hover", "data-adm-sel", "data-adm-item", "contenteditable", "spellcheck", "data-adm-ghost"];
 function frameHtml(src, path, live) {
   let s = live ? src : src.replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, "");
-  s = s.replace(/<head>/, `<head><base href="${location.origin}/${dirOf(path)}">`); if (!live) s = s.replace("</head>", '<link rel="stylesheet" href="/admin/frame.css?v=2"></head>');
+  s = s.replace(/<head>/, `<head><base href="${location.origin}/${dirOf(path)}">`); if (!live) s = s.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="script-src 'none'; frame-src 'none'; object-src 'none'">`).replace("</head>", '<link rel="stylesheet" href="/admin/frame.css?v=3"></head>'); // Safari drops taps in a frame that bans all scripts, so only the page's own are banned
   if (live) for (const u of uploadsIn(s)) if (upUrl(u)) s = s.replace(new RegExp(`(?:\\.\\./)*${u.replace(/[.]/g, "\\.")}`, "g"), upUrl(u));
   return s;
 }
@@ -170,7 +171,7 @@ V.edit = async (path) => {
   if (!pages().includes(path)) { location.hash = "#pages"; return; }
   crumbs({ t: "Pages", href: "#pages" }, nice(path)); body.replaceChildren(h("p", { class: "boot" }, "Opening the page…")); body.classList.add("flush");
   const src = await read(path); if (cur !== `edit/${path}`) return;
-  const frame = h("iframe", { class: "page", sandbox: "allow-same-origin", title: `Editing ${nice(path)}` }), pane = h("div", { class: "pane" }, frame), panel = h("aside", { class: "panel", "aria-label": "Edit" });
+  const frame = h("iframe", { class: "page", sandbox: "allow-same-origin allow-scripts", title: `Editing ${nice(path)}` }), pane = h("div", { class: "pane" }, frame), panel = h("aside", { class: "panel", "aria-label": "Edit" });
   const E = (ED = { path, src, frame, pane, panel, undo: [], redo: [], sel: null, width: innerWidth < 700 ? 390 : 1440 });
   const w = (n, t) => h("button", { type: "button", "aria-pressed": String(n === E.width), onclick: (e) => { $$("button", e.target.parentNode).forEach((b) => b.setAttribute("aria-pressed", String(b === e.target))); E.width = n; fit(); } }, t);
   E.ub = h("button", { type: "button", class: "btn sm", disabled: true, onclick: () => step("undo", "redo") }, "Undo"); E.rb = h("button", { type: "button", class: "btn sm", disabled: true, onclick: () => step("redo", "undo") }, "Redo");
@@ -195,7 +196,8 @@ function hit(x, y) { // looks through shading and invisible link layers to find 
 }
 function wire(E) {
   let last; const d = E.doc;
-  d.addEventListener("mousemove", (e) => { const t = hit(e.clientX, e.clientY); if (t === last) return; last?.removeAttribute("data-adm-hover"); last = t; if (t && t !== E.sel) t.setAttribute("data-adm-hover", ""); });
+  E.main.addEventListener("click", () => {}); // iPhones only send taps when something on the page itself listens
+  if (matchMedia("(hover: hover)").matches) d.addEventListener("mousemove", (e) => { const t = hit(e.clientX, e.clientY); if (t === last) return; last?.removeAttribute("data-adm-hover"); last = t; if (t && t !== E.sel) t.setAttribute("data-adm-hover", ""); });
   d.addEventListener("mouseleave", () => last?.removeAttribute("data-adm-hover"));
   d.addEventListener("click", (e) => { if (E.sel?.isContentEditable && E.sel.contains(e.target)) { if (e.target.closest("a, summary, button")) e.preventDefault(); return; } e.preventDefault(); e.stopPropagation(); const t = hit(e.clientX, e.clientY); select(t, e); }, true);
   d.addEventListener("submit", (e) => e.preventDefault(), true);
@@ -215,14 +217,14 @@ function select(t) {
   const E = ED; typing.now(); if (E.sel) { E.sel.removeAttribute("data-adm-sel"); if (E.sel.isContentEditable) { E.sel.removeAttribute("contenteditable"); E.sel.removeAttribute("spellcheck"); if (!E.sel.textContent.trim()) toast("That text is empty now, so it won't show on the page.", "", ["Undo", () => step("undo", "redo")]); } commit(); }
   $$("[data-adm-item]", E.doc).forEach((x) => x.removeAttribute("data-adm-item")); E.sel = t; if (!t) return overview(); t.removeAttribute("data-adm-hover"); t.setAttribute("data-adm-sel", "");
   const L = lock(t); if (L) return E.panel.replaceChildren(back(), h("h2", {}, "This part is set elsewhere"), h("p", {}, L[1]), L[2] && h("a", { class: "btn primary", href: `#${L[2]}` }, "Open it"));
-  t.tagName === "IMG" ? photoPanel(t) : textPanel(t);
+  E.panel.scrollTop = 0; t.tagName === "IMG" ? photoPanel(t) : textPanel(t);
 }
-const back = () => h("button", { type: "button", class: "backb", onclick: () => select(null) }, "‹ Whole page");
+const back = () => h("div", { class: "backrow" }, h("button", { type: "button", class: "backb", onclick: () => select(null) }, "‹ Whole page"), h("button", { type: "button", class: "btn sm done", onclick: () => select(null) }, "Done"));
 const KIND = (e) => (e.closest("a.btn, button.btn") ? "Button" : e.matches("h1") ? "Main heading" : e.matches("h2, h3, h4") ? "Heading" : e.matches("[data-count]") ? "Number" : e.closest("a") ? "Link" : e.closest("summary") ? "Question" : "Words");
 function textPanel(t) {
   const E = ED, k = KIND(t), a = t.closest("a"), cmd = (c) => () => { E.frame.contentWindow.focus(); E.doc.execCommand(c); typing(); };
   t.setAttribute("contenteditable", "true"); t.setAttribute("spellcheck", "true"); t.focus();
-  E.panel.replaceChildren(back(), h("h2", {}, k), h("p", { class: "hint" }, "Type right on the page. Press Esc when you're done."),
+  E.panel.replaceChildren(back(), h("h2", {}, k), h("p", { class: "hint" }, matchMedia("(hover: hover)").matches ? "Type right on the page. Press Esc when you're done." : "Type right on the page. Tap Done when you're finished."),
     t.matches("p, li, dd") && h("div", { class: "row" }, h("button", { type: "button", class: "btn sm", onmousedown: (e) => e.preventDefault(), onclick: cmd("bold") }, h("b", {}, "Bold")), h("button", { type: "button", class: "btn sm", onmousedown: (e) => e.preventDefault(), onclick: cmd("italic") }, h("i", {}, "Italic")), h("button", { type: "button", class: "btn sm", onmousedown: (e) => e.preventDefault(), onclick: () => addLink(t) }, "Add link")),
     a && linkBox(a), !a && $$("a", t).map((x) => linkBox(x, `Link: ${x.textContent.trim().slice(0, 30)}`)), itemBox(t), docBox(t));
 }
@@ -246,7 +248,7 @@ function addLink(t) {
   E.doc.execCommand("createLink", false, "contact.html"); const a = $$("a", t).find((x) => x.getAttribute("href") === "contact.html"); if (a) a.setAttribute("href", rel(E.path, "contact.html")); commit(); textPanel(t); toast("Link added. Choose where it goes on the right.");
 }
 function pickPdf() {
-  return new Promise((ok) => { const f = h("input", { type: "file", accept: "application/pdf", onchange: async () => { const x = f.files[0]; if (!x) return ok(null); if (x.size > 3.2e6) { toast("That PDF is over 3 MB. Save a smaller copy and try again.", "bad"); return ok(null); } const sig = new TextDecoder().decode(await x.slice(0, 5).arrayBuffer()); if (sig !== "%PDF-") { toast("That file isn't a PDF.", "bad"); return ok(null); } const p = `docs/uploads/${slug(x.name.replace(/\.pdf$/i, "")) || "document"}-${Date.now().toString(36)}.pdf`; await putUp(p, x); ok(p); } }); f.addEventListener("cancel", () => ok(null)); f.click(); });
+  return new Promise((ok) => { const f = h("input", { type: "file", accept: "application/pdf", onchange: async () => { const x = f.files[0]; if (!x) return ok(null); if (x.size > 3.2e6) { toast("That PDF is over 3 MB. Save a smaller copy and try again.", "bad"); return ok(null); } const sig = new TextDecoder().decode(await x.slice(0, 5).arrayBuffer()); if (sig !== "%PDF-") { toast("That file isn't a PDF.", "bad"); return ok(null); } const p = `docs/uploads/${slug(x.name.replace(/\.pdf$/i, "")) || "document"}-${Date.now().toString(36)}.pdf`; await putUp(p, x); ok(p); } }); f.hidden = true; document.body.append(f); f.addEventListener("cancel", () => { f.remove(); ok(null); }); f.addEventListener("change", () => f.remove()); f.click(); });
 }
 // "PDF from Walrath" rows on the Soil page
 function docBox(t) { const r = t.closest(".doc-rows li"); if (!r || $("a", r)) return null; return h("fieldset", {}, h("legend", {}, "Document"), h("button", { type: "button", class: "btn sm", onclick: async () => { const p = await pickPdf(); if (!p) return; const em = $("em", r); em.replaceChildren(Object.assign(ED.doc.createElement("a"), { textContent: "Download PDF" })); const a = $("a", em); a.setAttribute("href", rel(ED.path, p)); a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); commit(); select(a); } }, "Upload the PDF")); }
@@ -282,7 +284,7 @@ function overview() {
   const E = ED; if (!E) return; const secs = [...E.main.children].filter((s) => !s.matches("script, style")), imgs = $$("img", E.main).filter((i) => i.getAttribute("src") && !lock(i));
   const row = (s, i) => { const top = s.matches("header"), b = (l, t, f, d) => h("button", { type: "button", class: "ic", title: t, "aria-label": `${t}: ${secName(s)}`, disabled: d, onclick: f }, l), re = () => { commit(); overview(); };
     return h("li", { class: s.hidden ? "off" : "" }, h("button", { type: "button", class: "nm", onclick: () => s.scrollIntoView({ block: "start" }) }, secName(s)), top ? null : [b("↑", "Move up", () => { secs[i - 1].before(s); re(); s.scrollIntoView({ block: "center" }); }, secs[i - 1]?.matches("header") || !i), b("↓", "Move down", () => { secs[i + 1].after(s); re(); s.scrollIntoView({ block: "center" }); }, i === secs.length - 1), b(s.hidden ? "Show" : "Hide", s.hidden ? "Show" : "Hide", () => { s.hidden = !s.hidden; re(); }), s.hasAttribute("data-added") && b("×", "Delete", () => { s.remove(); re(); toast("Section deleted.", "", ["Undo", () => step("undo", "redo")]); })]); };
-  E.panel.replaceChildren(h("h2", {}, nice(E.path)), h("p", { class: "hint" }, "Click any words or photo on the page. Or use these:"), h("h3", {}, "Sections"), h("ol", { class: "secs" }, secs.map(row)), h("button", { type: "button", class: "btn", onclick: addSection }, "Add a section"),
+  E.panel.replaceChildren(h("h2", {}, nice(E.path)), h("p", { class: "hint" }, "Tap any words or photo on the page. Or use these:"), h("h3", {}, "Sections"), h("ol", { class: "secs" }, secs.map(row)), h("button", { type: "button", class: "btn", onclick: addSection }, "Add a section"),
     h("h3", {}, `Photos (${imgs.length})`), h("div", { class: "phs" }, imgs.map((i) => h("button", { type: "button", "aria-label": `Edit photo: ${i.alt || "no description"}`, onclick: () => { i.scrollIntoView({ block: "center" }); select(i); } }, h("img", { src: i.currentSrc || new URL(i.getAttribute("src"), E.doc.baseURI).href, alt: "", loading: "lazy" })))),
     S.drafts.has(E.path) && h("button", { type: "button", class: "btn danger", onclick: async () => { if (await confirmBox("Throw away your changes?", `${nice(E.path)} goes back to what's live now.`, "Throw away", "danger")) { await dropDraft(E.path); route(); } } }, "Throw away changes to this page"),
     /name="generator" content="walrath-admin"/.test(E.src) && h("button", { type: "button", class: "btn danger", onclick: delPage }, "Delete this page"));
@@ -439,6 +441,7 @@ async function review() {
 /* ---------- start ---------- */
 let cur = "";
 async function route() { typing.now(); const id = decodeURIComponent(location.hash.slice(1)) || "home", [k, ...r] = id.split("/"); cur = id; ED = null; body.className = "view"; $(".layout").classList.remove("open"); $$(".side a[data-k]").forEach((a) => (a.dataset.k === (k === "edit" ? "pages" : k) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"))); window.scrollTo(0, 0); try { await (V[k] || V.home)(r.join("/")); } catch (e) { console.error(e); body.replaceChildren(h("p", { class: "card" }, e.message || "That didn't open. Try again.")); } }
+window.addEventListener("unhandledrejection", (e) => { console.error(e.reason); toast("That didn't work. Your other changes are safe. Please try again.", "bad"); });
 window.addEventListener("beforeunload", () => typing.now());
 (async () => {
   try { const s = await fetch("/api/admin?action=status").then((r) => (r.ok ? r.json() : { configured: false })).catch(() => ({ configured: false })); Object.assign(S, { configured: s.configured, user: s.user, local: s.local }); if (S.configured && !S.user) await signIn(); await openDB(); await loadTree(); shell(); addEventListener("hashchange", route); route(); }

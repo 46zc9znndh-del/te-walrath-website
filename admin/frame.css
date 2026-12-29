@@ -4,7 +4,7 @@
 .nav { position: relative !important; }
 .nav, footer.site-footer, .site-footer { pointer-events: none; }
 .vhero-media { display: none !important; }
-main { cursor: default; }
+main, main * { cursor: pointer; -webkit-tap-highlight-color: rgba(31,111,235,.18); }
 main [hidden][data-adm-ghost] { display: revert !important; }
 main > [hidden], main [hidden]:not(.fx-panel):not(input) { display: block !important; position: relative; opacity: .42; outline: 2px dashed #7a828c; outline-offset: -2px; }
 main [hidden]::after { content: "Hidden from visitors"; position: absolute; top: 8px; left: 8px; z-index: 90; background: #24292f; color: #fff; font: 600 14px/1 system-ui, sans-serif; padding: 8px 11px; border-radius: 4px; }

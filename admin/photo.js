@@ -54,7 +54,7 @@
     return at;
   }
   function sharpen(c, amt) {
-    if (amt <= 0) return c; const w = c.width, h = c.height, x = ctx(c, { willReadFrequently: true }), im = x.getImageData(0, 0, w, h), d = im.data, b = C(w, h), bx = ctx(b); bx.filter = "blur(1.1px)"; bx.drawImage(c, 0, 0);
+    if (amt <= 0) return c; const w = c.width, h = c.height, x = ctx(c, { willReadFrequently: true }), im = x.getImageData(0, 0, w, h), d = im.data, b = C(w, h), bx = ctx(b); bx.imageSmoothingQuality = "high"; const half = C(Math.max(1, w >> 1), Math.max(1, h >> 1)); ctx(half).drawImage(c, 0, 0, half.width, half.height); bx.drawImage(half, 0, 0, w, h); /* a soft copy, made in a way Safari supports */
     if (bx.filter !== "blur(1.1px)") { const t = resize(c, w / 2, h / 2); bx.drawImage(t, 0, 0, w, h); }
     const s = bx.getImageData(0, 0, w, h).data;
     for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) { const v = d[i + k] - s[i + k]; if (v > 2 || v < -2) d[i + k] = d[i + k] + v * amt; }
