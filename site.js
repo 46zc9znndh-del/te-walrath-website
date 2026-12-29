@@ -61,7 +61,7 @@
     const els = watch.get(en.target) || [];
     requestAnimationFrame(() => els.forEach(reveal));
     io.unobserve(en.target);
-  }), { rootMargin: "0px 0px 8% 0px", threshold: 0 });
+  }), { rootMargin: "0px 0px 15% 0px", threshold: 0 });
   $$("[data-a], [data-count]").forEach((el) => {
     if (reduce || el.closest("header")) { el.classList.add("in"); if (!reduce && el.matches("[data-count]")) count(el); return; }
     const t = el.matches('[data-a="clip"]') ? el.parentElement : el;
@@ -73,10 +73,23 @@
     if (!e.isIntersecting) return;
     e.target.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = "eager"));
     pre.unobserve(e.target);
-  }), { rootMargin: "150% 0px" });
+  }), { rootMargin: "80% 0px" });
   // every section with lazy photos starts loading them well before it scrolls in (including hidden truck panels)
   $$('section').forEach((el) => { if (el.querySelector('img[loading="lazy"]')) pre.observe(el); });
 
+
+  // fetch the next page as soon as someone reaches for its link, so it opens almost instantly
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const r = document.createElement("script"); r.type = "speculationrules";
+    r.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/admin*" } }, { not: { href_matches: "/*.pdf" } }] }, eagerness: "moderate" }] });
+    document.head.append(r);
+  } else {
+    const seen = new Set();
+    ["touchstart", "pointerover"].forEach((ev) => document.addEventListener(ev, (e) => {
+      const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin || a.pathname === location.pathname || /\.pdf$|^\/admin/.test(a.pathname) || seen.has(a.pathname)) return;
+      seen.add(a.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.href; document.head.append(l);
+    }, { passive: true }));
+  }
 
   /* ---------- counters ---------- */
   function count(el) {
@@ -184,7 +197,10 @@
     if (reduce || !v.querySelector("source")) return;
     // fade in only once real frames are playing, so the poster never jumps or flashes black
     v.addEventListener("playing", () => requestAnimationFrame(() => v.classList.add("is-playing")), { once: true });
-    new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+    // the photo shows first; the clip starts downloading only after the page has finished loading
+    const c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ""))) return;
+    const start = () => new IntersectionObserver(([en]) => { en.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.25 }).observe(v);
+    document.readyState === "complete" ? start() : window.addEventListener("load", start, { once: true });
   });
 
   /* ---------- cookie consent → analytics only after "Accept" ---------- */

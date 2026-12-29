@@ -17,3 +17,4 @@ img[data-adm-sel] { outline-offset: -3px; }
 [contenteditable] { cursor: text !important; caret-color: #1f6feb; min-width: 1ch; }
 [data-adm-item] { box-shadow: 0 0 0 2px rgba(31,111,235,.35) !important; }
 .hero-img { transform: none !important; }
+.panel { position: relative !important; top: 0 !important; height: 620px !important; } .panel-link::after { display: none; } .pband { height: 620px !important; } .svhero { min-height: 620px !important; }

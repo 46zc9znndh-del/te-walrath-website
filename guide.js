@@ -379,7 +379,7 @@ function setScene(src) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce) {
     current.removeAttribute('srcset');
-    current.src = src;
+    current.src = lite(src);
     current.dataset.src = src;
     return;
   }
@@ -389,7 +389,7 @@ function setScene(src) {
   if (!next || !photos) return;
   const token = ++sceneToken;
   next.removeAttribute('srcset');
-  next.src = src;
+  next.src = lite(src);
   next.dataset.src = src;
   next.classList.remove("is-settled");
   photos.classList.remove("is-forward", "is-back");
@@ -405,6 +405,9 @@ function setScene(src) {
   }, 1150);
 }
 
+// the guide's backgrounds sit behind text, so lighter copies are plenty
+const lite = (src) => (/^img\/(?!uploads)/.test(src) ? `img/scene/${src.slice(4).replace(/\.\w+$/, "").replace(/\//g, "-")}.webp` : src);
+
 function preloadScenes() {
   const srcs = new Set([
     ...Object.values(SCENES),
@@ -413,7 +416,7 @@ function preloadScenes() {
   ]);
   srcs.forEach((src) => {
     const img = new Image();
-    img.src = src;
+    img.src = lite(src);
   });
 }
 
