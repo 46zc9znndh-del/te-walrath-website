@@ -1,0 +1,201 @@
+{
+  "announcement": {
+    "on": false,
+    "text": "",
+    "linkText": "",
+    "link": "",
+    "start": "",
+    "end": "",
+    "tone": "dark"
+  },
+  "office": {
+    "phone": "(253) 531-7499",
+    "email": "support@tewalrath.com",
+    "address": "11405 24th Ave East, Tacoma, WA 98445"
+  },
+  "yards": [
+    {
+      "id": "tacoma",
+      "city": "Tacoma",
+      "name": "Walrath Landscape Supply — Tacoma",
+      "addr": "4810 Portland Ave E, Tacoma, WA 98404",
+      "phone": "(253) 472-1252",
+      "tel": "tel:2534721252",
+      "email": "wlst@tewalrath.com",
+      "hours": "See our Google page for the most up-to-date hours",
+      "maps": "https://goo.gl/maps/d4XXSGqsRHw",
+      "img": "img/yards/tacoma-yard.webp",
+      "note": "Family-owned and operated, proudly serving the Tacoma community since 2000. Bulk materials for commercial and residential projects — topsoil, medium and fine bark, compost, and aggregates. Select mulch, compost and soil products in 40–50 lb bags; select aggregates in 50–60 lb bags. We deliver any size load.",
+      "stock": [
+        "Topsoil",
+        "Medium & fine bark",
+        "Compost",
+        "Utility sand",
+        "Pea gravel",
+        "Drain rock",
+        "Bagged materials",
+        "House Blend potting soil"
+      ],
+      "order": "https://tacoma.tewalrath.com/catalog"
+    },
+    {
+      "id": "gigharbor",
+      "city": "Gig Harbor",
+      "name": "Walrath Landscape Supply — Gig Harbor",
+      "addr": "4521 56th St NW, Gig Harbor, WA 98335",
+      "phone": "(253) 858-8184",
+      "tel": "tel:2538588184",
+      "email": "wlsg@tewalrath.com",
+      "hours": "See our Google page for the most up-to-date hours",
+      "maps": "https://goo.gl/maps/4PNUB9agf6U2",
+      "img": "img/yards/gigharbor.webp",
+      "note": "Proudly serving Gig Harbor since 2014. Bulk materials and nursery plants for landscapers and homeowners, plus hardscape (flagstone, pavers, brick, steps, patios, walls, benches, fire kits — including Castohn®), Aquascapes® pond supplies, outdoor furniture, and John Deere equipment rental by the day, week, or month.",
+      "stock": [
+        "Bulk materials",
+        "Nursery plants",
+        "Mulches & bark",
+        "Sand & gravel",
+        "Soils & amendments",
+        "Hardscape & pavers",
+        "Equipment rental",
+        "Bagged goods"
+      ],
+      "order": "https://gigharbor.tewalrath.com/catalog"
+    },
+    {
+      "id": "olympia",
+      "city": "Olympia",
+      "name": "Walrath Landscape Supply — Olympia",
+      "addr": "9418 Old Highway 99 SE, Olympia, WA 98501",
+      "phone": "(360) 754-3722",
+      "tel": "tel:3607543722",
+      "email": "wlso@tewalrath.com",
+      "hours": "See our Google page for the most up-to-date hours",
+      "maps": "https://www.google.com/maps/place/Walrath+Landscape+Supply/@46.9514699,-122.8622127,553m",
+      "img": "img/yards/olympia.jpg",
+      "note": "Proudly serving the Olympia community since 2023. Large selection of bulk materials for residential and commercial customers — topsoil, mulch, soil amendments, compost, and aggregates. Bagged House Blend, mushroom compost, utility sand, pea gravel, drain rock, and more. We deliver any size load.",
+      "stock": [
+        "Topsoil",
+        "Mulch",
+        "Soil amendments",
+        "Compost",
+        "Aggregates",
+        "Bagged materials",
+        "House Blend potting soil"
+      ],
+      "order": "https://olympia.tewalrath.com/catalog"
+    }
+  ],
+  "guide": {
+    "who": {
+      "question": "Who is this for?",
+      "help": "Answer a few questions. We’ll send you to order delivery, visit a yard, or the right Walrath division.",
+      "options": {
+        "homeowner": "Homeowner or renter",
+        "contractor": "Landscape contractor or builder",
+        "unsure": "I’m not sure"
+      }
+    },
+    "need-home": {
+      "question": "What do you need?",
+      "help": "Most yard projects start with bulk material. Plants and equipment rental are separate.",
+      "options": {
+        "bulk": "Bulk material for a yard project",
+        "plants": "Plants or nursery",
+        "rental": "Equipment rental",
+        "other": "Something else"
+      }
+    },
+    "need-pro": {
+      "question": "What is the job?",
+      "help": "Retail yards handle bulk material and plants. Specialty specs go to another division.",
+      "options": {
+        "bulk": "Bulk material, pickup or delivery",
+        "plants": "Plants for a job",
+        "rental": "Equipment rental",
+        "specialty": "Specialty work, not a retail yard order"
+      }
+    },
+    "need-unsure": {
+      "question": "Which of these sounds closest?",
+      "help": "Pick the nearest match. You can go back if it is wrong.",
+      "options": {
+        "bulk": "I need dirt, bark, rock, or compost",
+        "plants": "I need plants",
+        "truck": "I need a truck to haul something",
+        "spec": "I have a technical soil or sand spec"
+      }
+    },
+    "project": {
+      "question": "What are you working on?",
+      "help": "You don’t need the product name. We’ll match the project to a material.",
+      "options": {
+        "lawn": "New or patched lawn",
+        "garden": "Garden beds or pots",
+        "drive": "Driveway, path, or drainage",
+        "mulch": "Cover beds or a play area",
+        "unsure": "I’m not sure"
+      }
+    },
+    "fulfill": {
+      "question": "Pickup or delivery?",
+      "help": "Delivery is available from each yard. The catalog shows that yard’s zone.",
+      "options": {
+        "delivery": "Deliver it",
+        "pickup": "I’ll pick it up"
+      }
+    },
+    "yard": {
+      "question": "Which area are you in?",
+      "help": "Choose the closest yard. If you are farther out, we can still open a catalog — that yard confirms the delivery zone.",
+      "options": {
+        "tacoma": "Tacoma and greater Tacoma",
+        "gig": "Gig Harbor",
+        "olympia": "Olympia and Tumwater",
+        "outside": "Somewhere else"
+      }
+    },
+    "yard-outside": {
+      "question": "Which catalog should we open?",
+      "help": "Delivery may still be available. The yard confirms the zone and the truck in its catalog.",
+      "options": {
+        "tacoma": "Tacoma catalog",
+        "gig": "Gig Harbor catalog",
+        "olympia": "Olympia catalog"
+      }
+    },
+    "nursery": {
+      "question": "Where do you need plants?",
+      "help": "Gig Harbor, The Barn Nursery, and Portland Avenue Nursery are the three nursery locations. Plants are not in the bulk catalogs.",
+      "options": {
+        "gig": "Gig Harbor",
+        "olympia": "Olympia",
+        "tacoma": "Tacoma"
+      }
+    },
+    "other": {
+      "question": "Which of these is it?",
+      "help": "These are not retail yard orders.",
+      "options": {
+        "truck": "Hauling, moving equipment, poles, or cement",
+        "soil": "Green roof, stormwater, or a custom soil spec",
+        "sand": "Golf course or sports-field sand"
+      }
+    },
+    "spec": {
+      "question": "Which spec is it?",
+      "help": "Soil Technologies and Sand Products are separate from the retail yards.",
+      "options": {
+        "soil": "Green roof, stormwater, bioretention, or a custom soil blend",
+        "sand": "Golf course sand, divot mix, or sports-field infield"
+      }
+    }
+  },
+  "projects": {
+    "lawn": "For a new or patched lawn, start with soil and amendments. TURF Booster Mix is the blend for topdressing and new lawn installation.",
+    "garden": "For beds and pots, start with soil and amendments. Premium Garden Blend is for raised beds. House Blend potting soil is for containers.",
+    "drive": "For a driveway, path, or drainage, start with aggregates.",
+    "mulch": "To cover beds or a play area, start with mulch.",
+    "unsure": "Aggregates, mulches, and soil and amendments are all stocked. The yard can confirm the right product."
+  }
+}

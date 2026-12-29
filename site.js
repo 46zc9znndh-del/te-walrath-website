@@ -330,3 +330,14 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
   build();
 })();
+
+/* ===== v10 · announcement bar, controlled from /admin ===== */
+window.WSITE?.then((d) => {
+  const a = d && d.announcement; if (!a || !a.on || !a.text) return;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+  if ((a.start && today < a.start) || (a.end && today > a.end)) return;
+  const bar = document.createElement("div"); bar.className = `site-note site-note--${a.tone === "red" ? "red" : "dark"}`; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Announcement");
+  const p = document.createElement("p"); p.textContent = a.text;
+  if (a.link && /^(https?:|tel:|mailto:|[\w/#.-]+$)/i.test(a.link) && !/^javascript/i.test(a.link)) { const l = document.createElement("a"); l.href = /^(https?:|tel:|mailto:|\/)/i.test(a.link) ? a.link : `/${a.link}`; l.textContent = a.linkText || "Learn more"; p.append(" ", l); }
+  bar.append(p); document.querySelector(".skip-link")?.after(bar);
+});

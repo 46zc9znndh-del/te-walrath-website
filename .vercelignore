@@ -1,0 +1,9 @@
+tools
+.admin-local
+node_modules
+.vercel
+.env*
+HANDOFF.md
+IMAGE-SIZES.md
+ADMIN-SETUP.md
+_build-olympia.mjs

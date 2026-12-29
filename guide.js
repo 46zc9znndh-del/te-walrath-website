@@ -174,6 +174,28 @@ const steps = {
   },
 };
 
+// wording the Walrath team edits in /admin (falls back to the text above)
+window.WSITE?.then((d) => {
+  if (!d) return;
+  const g = d.guide || {};
+  Object.keys(steps).forEach((k) => {
+    const e = g[k];
+    if (!e) return;
+    if (e.question) steps[k].question = e.question;
+    if (e.help) steps[k].help = e.help;
+    steps[k].options.forEach((o) => { if (e.options?.[o.id]) o.label = e.options[o.id]; });
+  });
+  Object.keys(PROJECTS).forEach((k) => { if (d.projects?.[k]) PROJECTS[k] = d.projects[k]; });
+  const id = { tacoma: "tacoma", gigharbor: "gig", olympia: "olympia" };
+  (d.yards || []).forEach((y) => { const m = YARDS[id[y.id]]; if (m) Object.assign(m, { name: y.name, addr: y.addr, phone: y.phone, tel: y.tel, maps: y.maps, catalog: y.order || m.catalog }); });
+  const q = document.getElementById("guide-question");
+  if (q && trail.length === 1) {
+    q.textContent = steps.who.question;
+    document.getElementById("guide-help").textContent = steps.who.help;
+    document.querySelectorAll("#guide-options .guide-label").forEach((el, i) => { if (steps.who.options[i]) el.textContent = steps.who.options[i].label; });
+  }
+});
+
 function stepId() {
   return trail[trail.length - 1].id;
 }
@@ -321,7 +343,7 @@ const SCENES = {
 };
 
 const YARD_PHOTO = {
-  tacoma: "img/yards/tacoma.webp",
+  tacoma: "img/yards/tacoma-yard.webp",
   gig: "img/yards/gigharbor.webp",
   olympia: "img/yards/olympia.jpg",
 };

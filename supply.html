@@ -16,14 +16,14 @@
   <link rel="icon" type="image/png" href="img/brand/logo.png" />
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=dcffc434" />
+  <link rel="stylesheet" href="styles.css?v=dec30b" />
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-supply">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Primary">
     <div class="nav-inner">
-      <a href="index.html" class="wordmark wordmark--logo"><img src="img/brand/walrath-logo-header.webp" alt="Walrath" width="147" height="34" /></a>
+      <a href="index.html" class="wordmark wordmark--logo"><img src="img/brand/walrath-logo-outline.webp" alt="Walrath" width="152" height="34" /></a>
       <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu"><span></span><span></span></button>
       <div class="nav-panel" id="nav-panel">
         <div class="nav-links"><a href="about.html">About Us</a><a href="trucking.html">Trucking</a><a href="specialty-materials.html">Specialty Materials</a><a href="supply.html" aria-current="page">Landscape Supply</a><a href="nursery.html">Nursery</a></div>
@@ -120,27 +120,28 @@
           <div>
             <div class="eyebrow" style="letter-spacing:.22em">Cubic yard calculator</div>
             <h2>Know your yardage before you call.</h2>
+            <p class="calc-hint">Type your measurements or drag the sliders.</p>
             <div class="sliders">
               <div>
                 <div class="slider-head">
-                  <span class="label">Length (ft)</span>
-                  <span class="value" id="len-display">24 ft</span>
+                  <label class="label" for="len-num">Length</label>
+                  <span class="calc-num"><input id="len-num" type="number" inputmode="decimal" min="0" step="any" value="24" /><span aria-hidden="true">ft</span></span>
                 </div>
-                <input id="len" type="range" min="1" max="200" step="1" value="24" aria-label="Length in feet" />
+                <input id="len" type="range" min="1" max="200" step="1" value="24" aria-label="Length slider, in feet" />
               </div>
               <div>
                 <div class="slider-head">
-                  <span class="label">Width (ft)</span>
-                  <span class="value" id="wid-display">14 ft</span>
+                  <label class="label" for="wid-num">Width</label>
+                  <span class="calc-num"><input id="wid-num" type="number" inputmode="decimal" min="0" step="any" value="14" /><span aria-hidden="true">ft</span></span>
                 </div>
-                <input id="wid" type="range" min="1" max="200" step="1" value="14" aria-label="Width in feet" />
+                <input id="wid" type="range" min="1" max="200" step="1" value="14" aria-label="Width slider, in feet" />
               </div>
               <div>
                 <div class="slider-head">
-                  <span class="label">Depth (inches)</span>
-                  <span class="value" id="depth-display">3 in</span>
+                  <label class="label" for="depth-num">Depth</label>
+                  <span class="calc-num"><input id="depth-num" type="number" inputmode="decimal" min="0" step="any" value="3" /><span aria-hidden="true">in</span></span>
                 </div>
-                <input id="depth" type="range" min="1" max="24" step="0.5" value="3" aria-label="Depth in inches" />
+                <input id="depth" type="range" min="1" max="24" step="0.5" value="3" aria-label="Depth slider, in inches" />
               </div>
             </div>
           </div>
@@ -190,7 +191,7 @@
           </div>
           <div>
             <div class="yard-photo">
-              <img id="yard-img" src="img/yards/tacoma.jpg" alt="Tacoma location" width="900" height="675" />
+              <img id="yard-img" src="img/yards/tacoma-yard.webp" alt="Tacoma location" width="900" height="675" />
             </div>
             <div class="stock-label">Products at this location</div>
             <div class="stock-chips" id="yard-stock"></div>
@@ -208,21 +209,36 @@
           <h2>Equipment rental — Gig Harbor</h2>
           <span class="block-meta">Day · week · month · call Gig Harbor for pricing</span>
         </div>
-        <div class="rental-grid">
+        <div class="rental-grid rental-grid--5">
           <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/17g.webp" alt="John Deere 17G Compact Excavator" width="480" height="360" /></div>
-            <div class="name">John Deere 17G Compact Excavator</div>
-            <div class="rental-meta">7′2″ dig depth</div>
+            <div class="thumb thumb--clear"><img src="img/rentals/333g-clear.webp" alt="John Deere 333G Track Skid Steer" width="900" height="604" loading="lazy" decoding="async" /></div>
+            <div class="name">John Deere 333G Track Skid Steer</div>
+            <div class="rental-meta">100 gross HP</div>
+            <a class="rental-spec" href="docs/equipment/deere-333g.pdf" target="_blank" rel="noopener" aria-label="John Deere 333G Track Skid Steer spec sheet, PDF">Spec sheet (PDF)</a>
           </div>
           <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/35g.jpg" alt="John Deere 35G Compact Excavator" width="480" height="360" /></div>
-            <div class="name">John Deere 35G Compact Excavator</div>
-            <div class="rental-meta">11′4″ dig depth</div>
-          </div>
-          <div class="rental-tile">
-            <div class="thumb"><img src="img/rentals/323e.webp" alt="John Deere 323E Track Skid Steer" width="480" height="360" /></div>
+            <div class="thumb thumb--clear"><img src="img/rentals/323e-clear.webp" alt="John Deere 323E Track Skid Steer" width="900" height="659" loading="lazy" decoding="async" /></div>
             <div class="name">John Deere 323E Track Skid Steer</div>
             <div class="rental-meta">70 HP</div>
+            <a class="rental-spec" href="docs/equipment/deere-323e.pdf" target="_blank" rel="noopener" aria-label="John Deere 323E Track Skid Steer spec sheet, PDF">Spec sheet (PDF)</a>
+          </div>
+          <div class="rental-tile">
+            <div class="thumb thumb--clear"><img src="img/rentals/50g-clear.webp" alt="John Deere 50G Compact Excavator" width="900" height="604" loading="lazy" decoding="async" /></div>
+            <div class="name">John Deere 50G Compact Excavator</div>
+            <div class="rental-meta">35.9 HP</div>
+            <a class="rental-spec" href="docs/equipment/deere-50g.pdf" target="_blank" rel="noopener" aria-label="John Deere 50G Compact Excavator spec sheet, PDF">Spec sheet (PDF)</a>
+          </div>
+          <div class="rental-tile">
+            <div class="thumb thumb--clear"><img src="img/rentals/35g-clear.webp" alt="John Deere 35G Compact Excavator" width="900" height="651" loading="lazy" decoding="async" /></div>
+            <div class="name">John Deere 35G Compact Excavator</div>
+            <div class="rental-meta">Up to 11′4″ dig depth</div>
+            <a class="rental-spec" href="docs/equipment/deere-35g.pdf" target="_blank" rel="noopener" aria-label="John Deere 35G Compact Excavator spec sheet, PDF">Spec sheet (PDF)</a>
+          </div>
+          <div class="rental-tile">
+            <div class="thumb thumb--clear"><img src="img/rentals/17g-clear.webp" alt="John Deere 17G Compact Excavator" width="900" height="626" loading="lazy" decoding="async" /></div>
+            <div class="name">John Deere 17G Compact Excavator</div>
+            <div class="rental-meta">7′2″ dig depth</div>
+            <a class="rental-spec" href="docs/equipment/deere-17g.pdf" target="_blank" rel="noopener" aria-label="John Deere 17G Compact Excavator spec sheet, PDF">Spec sheet (PDF)</a>
           </div>
         </div>
         <p class="yard-note" style="margin-top:22px">Equipment is available to rent by the day, week, or month at Walrath Landscape Supply in Gig Harbor. Please call <a href="tel:2538588184">(253) 858-8184</a> for pricing and reservations. Dozer and loader rental with operator is also available through material handling.</p>
@@ -233,8 +249,9 @@
       <div class="wrap blog-grid">
         <div data-a="up"><div class="eyebrow">Stay in the loop</div><h2>Seasonal deals, new materials and project tips.</h2></div>
         <form class="news" data-form="newsletter" novalidate data-a="up">
-          <label class="field"><span>Email</span><input type="email" name="email" required placeholder="you@example.com" /></label>
-          <button type="submit" class="btn btn-primary">Sign up</button>
+          <label class="field"><span>Subscribe to our email list</span><input type="email" name="email" required placeholder="you@example.com" /></label>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+          <p class="form-consent">By subscribing, you agree to receive marketing emails from Walrath. You can unsubscribe anytime.</p>
           <p class="form-note">Prototype. Connects to Walrath&rsquo;s Klaviyo list once it&rsquo;s shared.</p>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -243,7 +260,7 @@
     <section class="faq">
       <div class="wrap faq-grid">
         <div data-a="up"><div class="eyebrow">Delivery FAQ</div><h2>Good to know before you order</h2></div>
-        <div class="faq-list" data-a="up"><details class="faq-item"><summary>How do I order delivery?<span aria-hidden="true"></span></summary><p>Choose Order Now, pick the yard closest to you (Gig Harbor, Tacoma or Olympia) and place your order in that yard&rsquo;s online catalog. You can also call the yard and we&rsquo;ll set it up.</p></details><details class="faq-item"><summary>How big a load can you deliver?<span aria-hidden="true"></span></summary><p>Any size load, from a small home project to a full commercial job.</p></details><details class="faq-item"><summary>Do you deliver to my area?<span aria-hidden="true"></span></summary><p>Each yard&rsquo;s online catalog shows its delivery zones when you enter your address.</p></details><details class="faq-item"><summary>How much material do I need?<span aria-hidden="true"></span></summary><p>Use the cubic yard calculator above for volume. Weight varies by product and moisture, so your yard confirms tonnage and the right truck for the load.</p></details><details class="faq-item"><summary>Do you work with contractors?<span aria-hidden="true"></span></summary><p>Yes. Landscapers, builders and commercial job sites order from us every day, and each yard&rsquo;s catalog has an account login.</p></details><details class="faq-item"><summary>Can I pick up instead?<span aria-hidden="true"></span></summary><p>Yes. Visit any of our three yards. Hours are on each yard&rsquo;s Google listing; the yard tabs above have addresses and directions.</p></details></div>
+        <div class="faq-list" data-a="up"><details class="faq-item"><summary>How do I order delivery?<span aria-hidden="true"></span></summary><p>Choose Order Now, pick the yard closest to you (Gig Harbor, Tacoma or Olympia) and place your order in that yard&rsquo;s online catalog. You can also call the yard and we&rsquo;ll set it up.</p></details><details class="faq-item"><summary>How big a load can you deliver?<span aria-hidden="true"></span></summary><p>Any size load, from a small home project to a full commercial job.</p></details><details class="faq-item"><summary>Do you deliver to my area?<span aria-hidden="true"></span></summary><p>Choose the yard closest to you and enter your address in its online catalog. It will show whether you&rsquo;re in the delivery zone and price the delivery. Not sure, or just outside the zone? Call that yard and we&rsquo;ll help.</p></details><details class="faq-item"><summary>How much material do I need?<span aria-hidden="true"></span></summary><p>Use the cubic yard calculator above for volume. Weight varies by product and moisture, so your yard confirms tonnage and the right truck for the load.</p></details><details class="faq-item"><summary>Do you work with contractors?<span aria-hidden="true"></span></summary><p>Yes. Landscapers, builders and commercial job sites order from us every day, and each yard&rsquo;s catalog has an account login.</p></details><details class="faq-item"><summary>Can I pick up instead?<span aria-hidden="true"></span></summary><p>Yes. Visit any of our three yards. Hours are on each yard&rsquo;s Google listing; the yard tabs above have addresses and directions.</p></details></div>
       </div>
     </section>
     <section class="cta-band">
@@ -252,9 +269,6 @@
         <div><div class="eyebrow">Garden &amp; nursery</div><h2>Plants, pots and garden supplies too.</h2><p>Our Gig Harbor location is a full nursery and garden store, and The Barn and Portland Avenue nurseries are part of the family.</p></div>
         <div class="cta-btns"><a class="btn btn-primary" href="nursery.html">Visit the nursery</a></div>
       </div>
-    </section>
-    <section class="dmark" aria-label="Walrath Landscape Supply">
-      <div class="wrap"><img src="img/brand/walrath-landscape-supply.webp" alt="Walrath Landscape Supply" width="520" height="312" loading="lazy" decoding="async" data-a="up" /></div>
     </section>
   </main>
 
@@ -283,7 +297,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=dcffc434" defer></script>
-  <script src="site.js?v=dcffc434" defer></script>
+  <script src="app.js?v=dec30b" defer></script>
+  <script src="site.js?v=dec30b" defer></script>
 </body>
 </html>

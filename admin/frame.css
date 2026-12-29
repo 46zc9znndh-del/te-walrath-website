@@ -1,0 +1,19 @@
+/* only used while a page is open in the editor */
+*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+[data-a], [data-reveal], .mz-dot { opacity: 1 !important; transform: none !important; clip-path: none !important; visibility: visible !important; }
+.nav { position: relative !important; }
+.nav, footer.site-footer, .site-footer { pointer-events: none; }
+.vhero-media { display: none !important; }
+main { cursor: default; }
+main [hidden][data-adm-ghost] { display: revert !important; }
+main > [hidden], main [hidden]:not(.fx-panel):not(input) { display: block !important; position: relative; opacity: .42; outline: 2px dashed #7a828c; outline-offset: -2px; }
+main [hidden]::after { content: "Hidden from visitors"; position: absolute; top: 8px; left: 8px; z-index: 90; background: #24292f; color: #fff; font: 600 14px/1 system-ui, sans-serif; padding: 8px 11px; border-radius: 4px; }
+.fx { display: block !important; } .fx-list { display: none !important; } .fx-stage { display: grid !important; gap: 48px; } .fx-panel { grid-area: auto !important; opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.ppane { display: grid !important; } details > * { content-visibility: visible; }
+[data-adm-hover] { outline: 3px solid #1f6feb !important; outline-offset: 3px; cursor: pointer !important; }
+img[data-adm-hover] { outline-offset: -3px; }
+[data-adm-sel] { outline: 3px solid #1f6feb !important; outline-offset: 3px; }
+img[data-adm-sel] { outline-offset: -3px; }
+[contenteditable] { cursor: text !important; caret-color: #1f6feb; min-width: 1ch; }
+[data-adm-item] { box-shadow: 0 0 0 2px rgba(31,111,235,.35) !important; }
+.hero-img { transform: none !important; }

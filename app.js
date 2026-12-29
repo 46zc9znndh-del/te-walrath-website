@@ -8,7 +8,7 @@ const YARDS = [
     email: "wlst@tewalrath.com",
     hours: "See our Google page for the most up-to-date hours",
     maps: "https://goo.gl/maps/d4XXSGqsRHw",
-    img: "img/yards/tacoma.webp",
+    img: "img/yards/tacoma-yard.webp",
     note: "Family-owned and operated, proudly serving the Tacoma community since 2000. Bulk materials for commercial and residential projects — topsoil, medium and fine bark, compost, and aggregates. Select mulch, compost and soil products in 40–50 lb bags; select aggregates in 50–60 lb bags. We deliver any size load.",
     stock: [
       "Topsoil",
@@ -66,6 +66,14 @@ const YARDS = [
   },
 ];
 
+// content the Walrath team edits in /admin; the values above are the fallback
+window.WSITE = fetch("/data/site.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+window.WSITE.then((d) => {
+  if (!d || !Array.isArray(d.yards)) return;
+  d.yards.forEach((y) => { const mine = YARDS.find((x) => x.city === y.city); if (mine) Object.assign(mine, y); });
+  if (document.readyState !== "loading") renderYard();
+});
+
 const state = {
   yard: 0,
   len: 24,
@@ -104,11 +112,11 @@ function renderYard() {
   document.getElementById("yard-note").textContent = yard.note;
 
   const img = document.getElementById("yard-img");
-  img.src = yard.img;
+  img.src = /^(https?:|\/)/.test(yard.img) ? yard.img : `/${yard.img}`;
   img.alt = `${yard.city} location`;
 
   const stock = document.getElementById("yard-stock");
-  stock.innerHTML = yard.stock.map((s) => `<span>${s}</span>`).join("");
+  stock.replaceChildren(...yard.stock.map((s) => Object.assign(document.createElement("span"), { textContent: s })));
 
   const call = document.getElementById("yard-call");
   call.href = yard.tel;
@@ -124,10 +132,7 @@ function renderYard() {
 function renderCalc() {
   if (!document.getElementById("cubic-yards")) return;
   const cy = cubicYards(state.len, state.wid, state.depth);
-  document.getElementById("len-display").textContent = `${state.len} ft`;
-  document.getElementById("wid-display").textContent = `${state.wid} ft`;
-  document.getElementById("depth-display").textContent = `${state.depth} in`;
-  document.getElementById("cubic-yards").textContent = cy.toFixed(1);
+  document.getElementById("cubic-yards").textContent = cy.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   document.getElementById("coverage").textContent =
     `${(state.len * state.wid).toLocaleString()} ft²`;
   document.getElementById("cubic-feet").textContent = Math.round(
@@ -206,12 +211,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // each measurement has a slider and a number box that stay in step;
+  // the box accepts values past the end of the slider
   const bindSlider = (id, key) => {
     const el = document.getElementById(id);
-    if (!el) return;
+    const num = document.getElementById(`${id}-num`);
+    if (!el || !num) return;
     el.addEventListener("input", () => {
       state[key] = Number(el.value);
+      num.value = el.value;
       renderCalc();
+    });
+    num.addEventListener("input", () => {
+      const v = parseFloat(num.value);
+      state[key] = v > 0 ? v : 0;
+      if (v > 0) el.value = v;
+      renderCalc();
+    });
+    num.addEventListener("focus", () => num.select());
+    num.addEventListener("blur", () => {
+      if (!(parseFloat(num.value) > 0)) {
+        state[key] = Number(el.value);
+        num.value = el.value;
+        renderCalc();
+      }
     });
   };
   bindSlider("len", "len");
