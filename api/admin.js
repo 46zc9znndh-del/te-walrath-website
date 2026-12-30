@@ -38,7 +38,7 @@ module.exports = async (req, res) => {
       const t = (tries.get(key) || []).filter((x) => x > Date.now() - 9e5); if (t.length >= 8) return send(429, { error: "Too many tries. Wait 15 minutes and try again." });
       const u = users().find((x) => x.email.toLowerCase() === email), [salt, hash] = (u?.hash || `${"00".repeat(16)}:${"00".repeat(64)}`).split(":");
       const good = crypto.timingSafeEqual(await scrypt(String(b.password || "").slice(0, 200), salt), Buffer.from(hash, "hex"));
-      if (!u || !good) { tries.set(key, [...t, Date.now()]); return send(401, { error: "That email and password don't match." }); }
+      if (!u || !good) { await new Promise((r) => setTimeout(r, 700)); tries.set(key, [...t, Date.now()]); return send(401, { error: "That email and password don't match." }); }
       tries.delete(key);
       const p = Buffer.from(JSON.stringify({ email, fp: fp(u), exp: Date.now() + HOURS * 36e5 })).toString("base64url");
       res.setHeader("set-cookie", cookie(`${p}.${mac(p)}`, HOURS * 3600)); return send(200, { user: { email: u.email, name: u.name } });

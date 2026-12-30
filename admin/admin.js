@@ -64,7 +64,7 @@ const site = async () => JSON.parse(await read("data/site.json"));
 const saveSite = async (o) => { await source("data/site.json"); await putDraft("data/site.json", JSON.stringify(o, null, 2) + "\n"); };
 
 /* ---------- pages ---------- */
-const NAMES = { "index.html": "Home", "about.html": "About Us", "trucking.html": "Trucking", "specialty-materials.html": "Specialty Materials", "soil.html": "Soil Technologies", "sand.html": "Sand Products", "supply.html": "Landscape Supply", "nursery.html": "Nursery", "contact.html": "Contact", "join.html": "Careers", "order.html": "Order Now", "accounts.html": "Accounts", "blog.html": "Blog", "olympia/index.html": "Olympia catalog" };
+const NAMES = { "index.html": "Home", "about.html": "About Us", "trucking.html": "Trucking", "specialty-materials.html": "Specialty Materials", "soil.html": "Soil Technologies", "sand.html": "Sand Products", "supply.html": "Landscape Supply", "nursery.html": "Nursery", "contact.html": "Contact", "join.html": "Careers", "order.html": "Order Now", "accounts.html": "Accounts", "blog.html": "Blog", "olympia/index.html": "Olympia catalog", "404.html": "Page not found" };
 const MAIN = ["index.html", "about.html", "trucking.html", "specialty-materials.html", "soil.html", "sand.html", "supply.html", "nursery.html", "order.html", "join.html", "contact.html"];
 const nice = (p) => NAMES[p] || p.split("/").pop().replace(".html", "").replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 const titleOf = (src, p) => NAMES[p] || plain((/<title>([\s\S]*?)<\/title>/.exec(src) || [])[1] || "").split(" | ")[0] || nice(p);
@@ -96,7 +96,7 @@ function setHead(s, { title, desc, canon, image }) {
   const put = (re, v) => { s = s.replace(re, (_, a, b) => a + esc(v) + b); };
   if (title != null) { put(/(<title>)[\s\S]*?(<\/title>)/, title); put(/(<meta property="og:title" content=")[^"]*(")/, title); }
   if (desc != null) { put(/(<meta name="description" content=")[^"]*(")/, desc); put(/(<meta property="og:description" content=")[^"]*(")/, desc); }
-  if (canon) put(/(<link rel="canonical" href=")[^"]*(")/, canon); if (image) put(/(<meta property="og:image" content=")[^"]*(")/, image); return s;
+  if (canon) put(/(<link rel="canonical" href=")[^"]*(")/, canon); if (image) image = image.replace(/^(\.\.\/)*(?!https?:)/, "https://www.tewalrath.com/"); if (image) put(/(<meta property="og:image" content=")[^"]*(")/, image); return s;
 }
 
 /* ---------- frame + layout ---------- */

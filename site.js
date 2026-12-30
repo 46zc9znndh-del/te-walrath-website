@@ -292,6 +292,7 @@
       var cy = v('l') * v('w') * (v('d') / 12) / 27;
       out.textContent = cy >= 10 ? Math.round(cy) : cy.toFixed(1);
     }
+    f.addEventListener('submit', function (e) { e.preventDefault(); });
     f.addEventListener('input', calc); calc();
   });
 
