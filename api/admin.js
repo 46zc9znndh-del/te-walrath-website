@@ -45,11 +45,12 @@ module.exports = async (req, res) => {
     }
     if (a === "logout" && post) { res.setHeader("set-cookie", cookie("", 0)); return send(200, {}); }
     const user = session(req) || (isLocal && !users().length ? { email: "preview@local", name: "Local preview" } : null);
-    if (a === "status") return send(200, { configured: true, user, local: isLocal });
+    if (a === "status") return send(200, { configured: true, user, local: isLocal, mail: !!(env.RESEND_API_KEY && env.FORM_FROM) });
     if (!user) return send(401, { error: "Please sign in again.", signin: true });
 
     if (a === "tree") return send(200, { files: (await store().list()).filter((f) => /\.html$/.test(f.path) ? rules.canRead(f.path) : /^(img|docs)\//.test(f.path) || f.path === "data/site.json" || f.path === "sitemap.xml") });
     if (a === "file") { const p = q.get("path"), ref = q.get("ref"); if (!rules.canRead(p) || (ref && !/^[\w-]{4,64}$/.test(ref))) return send(400, { error: "That file can't be opened." }); const f = await store().read(p, ref); return send(200, { path: p, sha: f.sha, content: f.buf.toString("utf8") }); }
+    if (a === "files" && post) { const { paths } = await body(req); if (!Array.isArray(paths) || paths.length > 40 || !paths.every(rules.canRead)) return send(400, { error: "Those files can't be opened." }); return send(200, { files: await store().readMany(paths) }); }
     if (a === "history") { const p = q.get("path"); if (p && !rules.canRead(p)) return send(400, { error: "Unknown page." }); return send(200, { items: (await store().history(p)).map((c) => ({ id: c.id, when: c.when, admin: c.message.startsWith("[admin]"), message: c.message.split("\n")[0].replace(/^\[admin\] /, ""), by: (/Published by ([^<]+) </.exec(c.message) || [])[1] || "" })) }); }
     if (a === "upload" && post) { const b = await body(req); if (!/^(img|docs)\/uploads\//.test(b.path || "") || !rules.canWrite(b.path)) return send(400, { error: "That file name isn't allowed." }); const buf = Buffer.from(b.data || "", "base64"), bad = rules.checkUpload(b.path, buf); if (bad) return send(400, { error: bad }); return send(200, { blob: await store().blob(buf) }); }
     if (a === "publish" && post) {
@@ -61,10 +62,11 @@ module.exports = async (req, res) => {
         if (f.remove) { const o = (await store().read(f.path)).buf.toString(); if (!rules.isHtml(f.path) || !o.includes('<meta name="generator" content="walrath-admin"')) return send(400, { error: "Only pages made in the admin can be deleted." }); continue; }
         if (up !== !!f.blob || (f.blob && !/^[0-9a-f]{40}$/.test(f.blob)) || (!up && typeof f.content !== "string")) return send(400, { error: "Something was missing from that change." });
         if (rules.isHtml(f.path)) { const from = f.baseSha ? f.path : f.template; if (!rules.isHtml(from || "")) return send(400, { error: "A new page needs a starting page." }); checks.push([f, from]); }
-        if (f.path === "data/site.json") JSON.parse(f.content);
+        if (f.path === "data/site.json") JSON.parse(f.content); if (f.path === "api/_lib/forms.json") { const bad = rules.checkForms(f.content); if (bad) return send(400, { error: bad }); }
       }
+      const had = checks.length > 3 ? await store().readMany([...new Set(checks.map(([, from]) => from))]) : {};
       for (let i = 0; i < checks.length; i += 12) { // a menu or phone change touches every page, so compare them in groups
-        const bad = (await Promise.all(checks.slice(i, i + 12).map(async ([f, from]) => rules.checkHtml(f.content, (await store().read(from)).buf.toString())))).find(Boolean); if (bad) return send(400, { error: bad });
+        const bad = (await Promise.all(checks.slice(i, i + 12).map(async ([f, from]) => rules.checkHtml(f.content, had[from]?.content ?? (await store().read(from)).buf.toString())))).find(Boolean); if (bad) return send(400, { error: bad });
       }
       const msg = String(b.message || "Site update").replace(/[\r\n]+/g, " ").slice(0, 140);
       return send(200, await store().publish(files, msg, user));

@@ -1,6 +1,6 @@
 // What the admin may change. Everything else in the project is off limits, even with a valid login.
 const HTML = /^(?:(?:projects|materials|olympia|blog)\/)?[a-z0-9][a-z0-9-]*\.html$/;
-const OK = [HTML, /^data\/site\.json$/, /^sitemap\.xml$/, /^img\/uploads\/[a-z0-9][a-z0-9-]*\.(?:webp|jpg|png)$/, /^docs\/uploads\/[a-z0-9][a-z0-9-]*\.pdf$/];
+const OK = [HTML, /^data\/site\.json$/, /^sitemap\.xml$/, /^api\/_lib\/forms\.json$/, /^img\/uploads\/[a-z0-9][a-z0-9-]*\.(?:webp|jpg|png)$/, /^docs\/uploads\/[a-z0-9][a-z0-9-]*\.pdf$/];
 const canWrite = (p) => typeof p === "string" && p.length < 160 && OK.some((r) => r.test(p));
 const canRead = (p) => canWrite(p);
 const isHtml = (p) => HTML.test(p);
@@ -31,4 +31,6 @@ function checkUpload(path, b) {
   const ok = x === "webp" ? b.slice(0, 4).toString() === "RIFF" && b.slice(8, 12).toString() === "WEBP" : x === "png" ? b.slice(0, 4).toString("hex") === "89504e47" : x === "jpg" ? b.slice(0, 3).toString("hex") === "ffd8ff" : x === "pdf" ? b.slice(0, 5).toString() === "%PDF-" : false;
   return ok ? null : "That file doesn't match its type.";
 }
-module.exports = { canWrite, canRead, isHtml, checkHtml, checkUpload };
+const KEYS = ["trucking", "soil", "sand", "tacoma", "gigharbor", "olympia", "general"];
+function checkForms(s) { const o = JSON.parse(s); return o && typeof o === "object" && Object.entries(o).every(([k, v]) => KEYS.includes(k) && typeof v === "string" && v.split(",").every((x) => !x.trim() || /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(x.trim()))) ? null : "One of those form emails doesn't look right."; }
+module.exports = { checkForms, canWrite, canRead, isHtml, checkHtml, checkUpload };

@@ -204,7 +204,8 @@
   });
 
   /* ---------- cookie consent → analytics only after "Accept" ---------- */
-  const GTM_ID = ""; // e.g. "GTM-XXXXXXX" once Walrath shares it
+  let GTM_ID = ""; // set in /admin > Tracking and email list
+  const track = (event, o = {}) => { if (window.__gtm) window.dataLayer.push({ event, ...o }); };
   const KEY = "walrath-consent";
   const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: (v) => { try { localStorage.setItem(KEY, v); } catch {} } };
   const loadGTM = () => {
@@ -225,15 +226,38 @@
     });
   };
   const choice = store.get();
-  if (choice === "yes") loadGTM(); else if (!choice) setTimeout(showConsent, 1200);
+  window.WSITE?.then((d) => { const id = d?.tracking?.gtm || ""; if (/^GTM-[A-Z0-9]+$/.test(id)) GTM_ID = id; if (store.get() === "yes") loadGTM(); });
+  if (!choice) setTimeout(showConsent, 1200);
+  // the actions Walrath asked to measure, sent to Tag Manager only after a visitor accepts cookies
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a[href]"); if (!a) return; const u = a.href, yard = a.dataset.yard || (/^https:\/\/(tacoma|olympia|gigharbor)\.tewalrath/.exec(u) || [])[1];
+    if (/\.tewalrath\.com\/(catalog|product|category)/.test(u)) track("order_click", { yard, link: u }); else if (/^tel:/.test(u)) track("phone_click", { phone: u.slice(4) }); else if (/^mailto:/.test(u)) track("email_click"); else if (/google\.[a-z]+\/maps|goo\.gl\/maps|maps\.app/.test(u)) track("directions_click", { link: u }); else if (/\.pdf($|\?)/.test(u)) track("document_download", { file: u.split("/").pop() }); else if (a.closest(".job, .jobs-all")) track("job_apply_click", { job: a.closest(".job")?.querySelector(".job-t")?.textContent });
+  });
   $$("[data-cookie-settings]").forEach((b) => b.addEventListener("click", showConsent));
 
-  /* ---------- prototype forms ---------- */
-  $$("form[data-form]").forEach((form) => form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    form.querySelector(".form-status").textContent = "Thanks. This prototype form isn’t connected yet, so nothing was sent.";
-  }));
+/* ---------- contact forms and email signup ---------- */
+  const opened = Date.now();
+  $$("form[data-form]").forEach((form) => {
+    const hp = document.createElement("input"); hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true"); hp.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px"; form.append(hp);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); if (!form.checkValidity()) { form.reportValidity(); return; }
+      const say = form.querySelector(".form-status"), btn = form.querySelector("[type=submit]"), d = await window.WSITE, phone = d?.office?.phone || "(253) 531-7499", v = (n) => form.elements[n]?.value || "", kind = form.dataset.form; if (btn.disabled) return;
+      const news = kind === "newsletter", k = d?.klaviyo || {}, sorry = news ? "Email signup isn’t open yet. Please check back soon." : `We couldn’t send that. Please call ${phone}.`;
+      btn.disabled = true; say.textContent = "Sending…";
+      try {
+        let ok;
+        if (news) {
+          if (!k.key || !k.list) throw 0; if (hp.value) return;
+          ok = (await fetch(`https://a.klaviyo.com/client/subscriptions?company_id=${encodeURIComponent(k.key)}`, { method: "POST", headers: { "content-type": "application/vnd.api+json", revision: "2024-10-15" }, body: JSON.stringify({ data: { type: "subscription", attributes: { profile: { data: { type: "profile", attributes: { email: v("email") } } } }, relationships: { list: { data: { type: "list", id: k.list } } } } }) })).ok;
+        } else {
+          const fields = [...form.querySelectorAll(".field")].map((l) => { const i = l.querySelector("input, select, textarea"); return [l.querySelector("span").textContent.replace(" (optional)", ""), i.tagName === "SELECT" ? i.selectedOptions[0].textContent : i.value]; });
+          const r = await fetch("/api/form", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ form: kind, topic: v("topic"), name: v("name"), email: v("email"), website: hp.value, took: Date.now() - opened, page: location.pathname, fields }) });
+          if (r.status === 400) { say.textContent = (await r.json()).error; return; } ok = r.ok;
+        }
+        if (!ok) throw 0; form.reset(); say.textContent = news ? "Thanks for signing up. If you get a confirmation email, click the link in it." : "Thanks, your message was sent. We’ll be in touch."; track(news ? "newsletter_signup" : "form_submit", { form: kind });
+      } catch { say.textContent = sorry; } finally { btn.disabled = false; }
+    });
+  });
 })();
 
 /* ===== v8 · remember my yard, mini calculator, map routes ===== */
@@ -356,4 +380,12 @@ window.WSITE?.then((d) => {
   const p = document.createElement("p"); p.textContent = a.text;
   if (a.link && /^(https?:|tel:|mailto:|[\w/#.-]+$)/i.test(a.link) && !/^javascript/i.test(a.link)) { const l = document.createElement("a"); l.href = /^(https?:|tel:|mailto:|\/)/i.test(a.link) ? a.link : `/${a.link}`; l.textContent = a.linkText || "Learn more"; p.append(" ", l); }
   bar.append(p); document.querySelector(".skip-link")?.after(bar);
+});
+
+/* ===== v11 · customer reviews, added in /admin. Nothing shows until there is one ===== */
+window.WSITE?.then((d) => {
+  const L = d && d.reviews, box = document.querySelector("[data-reviews]"); if (!box || !Array.isArray(L) || !L.length) return;
+  const ul = box.querySelector(".rev-list"), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; n.textContent = x || ""; return n; };
+  L.slice(0, 6).forEach((r) => { const li = document.createElement("li"), s = el("div", "rev-stars", "★★★★★"); s.setAttribute("role", "img"); s.setAttribute("aria-label", "5 out of 5 stars"); li.append(s, el("blockquote", "", r.text), el("p", "rev-by", [r.name, r.from].filter(Boolean).join(", "))); ul.append(li); });
+  if (/^https:\/\//.test(d.reviewsLink || "")) { const a = box.querySelector(".rev-more"); a.href = d.reviewsLink; a.hidden = false; } box.hidden = false;
 });

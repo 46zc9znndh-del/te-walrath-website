@@ -3388,3 +3388,10 @@ main [hidden] { display: none !important; }
 /* small labels sitting on photos: white, so they read on any picture */
 :is(.page-soil, .page-sand, .page-specialty, .page-svc-soil, .page-svc-sand) main :is(.panel-k, .ahero .band-label, .door .band-label, .pband .eyebrow) { color: #fff; }
 .door-go { color: #fff; }
+
+/* ===== v11 · reviews, general contact form, all-jobs link ===== */
+.revs { padding: clamp(56px, 8vw, 110px) 0; background: #f6f7f7; }
+.rev-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: clamp(26px, 4vw, 54px); }
+.rev-list blockquote { margin: 12px 0 14px; font-size: 18px; line-height: 1.55; } .rev-stars { color: var(--accent, #c62828); letter-spacing: .12em; } .rev-by { margin: 0; color: #4a5057; }
+.inquiry .lead-form { margin: 22px 0 46px; } .jobs-all { margin-top: 26px; }
+.svhero .shero-specs + .shero-actions { margin-top: 26px; }

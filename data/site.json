@@ -197,5 +197,14 @@
     "drive": "For a driveway, path, or drainage, start with aggregates.",
     "mulch": "To cover beds or a play area, start with mulch.",
     "unsure": "Aggregates, mulches, and soil and amendments are all stocked. The yard can confirm the right product."
-  }
+  },
+  "tracking": {
+    "gtm": ""
+  },
+  "klaviyo": {
+    "key": "",
+    "list": ""
+  },
+  "reviews": [],
+  "reviewsLink": ""
 }

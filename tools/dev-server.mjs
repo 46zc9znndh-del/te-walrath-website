@@ -6,6 +6,7 @@ const api = createRequire(import.meta.url)("../api/admin.js");
 const T = { html: "text/html; charset=utf-8", css: "text/css", js: "text/javascript", json: "application/json", webp: "image/webp", png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml", woff2: "font/woff2", mp4: "video/mp4", pdf: "application/pdf", xml: "application/xml", avif: "image/avif", bin: "application/octet-stream" };
 http.createServer((q, r) => {
   const u = decodeURIComponent(new URL(q.url, "http://x").pathname); if (u === "/api/admin") return api(q, r);
+  if (u === "/api/form") return createRequire(import.meta.url)("../api/form.js")(q, r);
   let f = path.join(root, u); if (!f.startsWith(root) || /\/(\.|api\/|tools\/|node_modules)/.test(u)) { r.statusCode = 404; return r.end(); }
   for (const c of [f, f + ".html", path.join(f, "index.html")]) if (fs.existsSync(c) && fs.statSync(c).isFile()) { r.setHeader("content-type", T[c.split(".").pop()] || "application/octet-stream"); r.setHeader("cache-control", "no-store"); return fs.createReadStream(c).pipe(r); }
   r.statusCode = 404; r.end("Not found");

@@ -32,6 +32,16 @@ function github(env) {
       const b = f.content ? f : await call(`/git/blobs/${f.sha}`);
       return { sha: f.sha, buf: Buffer.from(b.content, "base64") };
     },
+    // many pages in one request, so site-wide changes don't wait on 90 separate downloads
+    readMany: async (paths) => {
+      const [owner, name] = repo.split("/"), out = {};
+      for (let i = 0; i < paths.length; i += 30) {
+        const part = paths.slice(i, i + 30), vars = Object.fromEntries(part.map((p, n) => [`p${n}`, `${branch}:${p}`]));
+        const r = await fetch("https://api.github.com/graphql", { method: "POST", headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, "content-type": "application/json", "user-agent": "walrath-admin" }, body: JSON.stringify({ query: `query($o:String!,$r:String!,${part.map((_, n) => `$p${n}:String!`).join(",")}){repository(owner:$o,name:$r){${part.map((_, n) => `f${n}:object(expression:$p${n}){...on Blob{oid text isTruncated}}`).join(" ")}}}`, variables: { o: owner, r: name, ...vars } }) }).then((x) => (x.ok ? x.json() : {})).catch(() => ({}));
+        part.forEach((p, n) => { const f = r.data?.repository?.[`f${n}`]; if (f && f.text != null && !f.isTruncated) out[p] = { sha: f.oid, content: f.text }; });
+      }
+      return out;
+    },
     blob: async (buf) => (await call("/git/blobs", { method: "POST", body: { content: buf.toString("base64"), encoding: "base64" } })).sha,
     publish: async (files, message, user) => {
       const t = await tree(), now = new Map(t.files.map((f) => [f.path, f.sha]));
@@ -59,6 +69,7 @@ function local(root) {
       if (ref) { const b = fs.readFileSync(P.join(dir, ref.replace(/\W/g, ""), path)); return { sha: gitSha(b), buf: b }; }
       const b = get(path); if (!b) { const e = new Error("missing"); e.status = 404; throw e; } return { sha: gitSha(b), buf: b };
     },
+    readMany: async (paths) => Object.fromEntries(paths.map((p) => [p, get(p)]).filter(([, b]) => b).map(([p, b]) => [p, { sha: gitSha(b), content: b.toString("utf8") }])),
     blob: async (buf) => { const s = gitSha(buf); blobs.set(s, buf); return s; },
     publish: async (files, message, user) => {
       const bad = files.filter((f) => { const b = get(f.path); return (b ? gitSha(b) : null) !== (f.baseSha || null); }).map((f) => f.path);

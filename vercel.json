@@ -95,17 +95,17 @@
     },
     {
       "source": "/contact-us/career-opportunities/dump-and-pup-driver",
-      "destination": "/dump-and-pup-driver",
+      "destination": "/join",
       "permanent": false
     },
     {
       "source": "/contact-us/career-opportunities/pneumatic-cement-tanker-driver",
-      "destination": "/pneumatic-cement-tanker-driver",
+      "destination": "/join",
       "permanent": false
     },
     {
       "source": "/contact-us/career-opportunities/landscape-supply-director",
-      "destination": "/landscape-supply-director",
+      "destination": "/join",
       "permanent": false
     },
     {
@@ -182,6 +182,21 @@
       "source": "/specialty.html",
       "destination": "/specialty-materials",
       "permanent": true
+    },
+    {
+      "source": "/dump-and-pup-driver",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/pneumatic-cement-tanker-driver",
+      "destination": "/join",
+      "permanent": false
+    },
+    {
+      "source": "/landscape-supply-director",
+      "destination": "/join",
+      "permanent": false
     }
   ]
 }
